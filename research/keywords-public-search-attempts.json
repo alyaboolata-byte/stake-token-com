@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-10-23",
+  "attempt": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Internal Error ()\n【turn20view0】 [wordlim: 200] Source: open({\"ref_id\":\"https://www.google.com/search?q=stake+casino&gl=us&hl=en\",\"lineno\":null}); Total lines: 1\nL0: URL https://www.google.com/search?gl=us&hl=en&q=stake+casino is not accessible via this tool.\n\n--------------------------------------------------------------------------------\nInternal Error ()\n【turn20view1】 [wordlim: 200] Source: open({\"ref_id\":\"https://www.bing.com/search?q=stake+casino&cc=us&setlang=en\",\"lineno\":null}); Total lines: 1\nL0: URL https://www.bing.com/search?cc=us&q=stake+casino&setlang=en is not accessible via this tool.\n\n--------------------------------------------------------------------------------\nInternal Error ()\n【turn20view2】 [wordlim: 200] Source: open({\"ref_id\":\"https://yandex.ru/search/?text=stake%20%D0%B7%D0%B5%D1%80%D0%BA%D0%B0%D0%BB%D0%BE&lr=213\",\"lineno\":null}); Total lines: 1\nL0: URL https://yandex.ru/search/?lr=213&text=stake+%D0%B7%D0%B5%D1%80%D0%BA%D0%B0%D0%BB%D0%BE is not accessible via this tool.\n"
+      }
+    ],
+    "isError": false
+  },
+  "regional_top10_obtained": false
+}

@@ -1,0 +1,143 @@
+from pathlib import Path
+import sys,json,html,shutil,base64,textwrap,re
+sys.path.insert(0,str(Path(__file__).parent/'src'))
+from locales import UI
+from content import COPY
+from games import GAMES,GAME_COPY
+from faq import FAQ
+
+ROOT=Path(__file__).parent
+OUT=ROOT/'dist'
+DOMAIN='https://stake-token.com'
+AFF='https://r1wbjhb.com/?p=xvb7'
+E=html.escape
+ROUTES={'casino':'casino','sports':'sports','payments':'payments','registration':'registration','login':'login','mirror':'mirror','bonus':'bonus','vip':'vip','app':'app','pulse':'esports/stake-pulse','high':'casino/high-stakes','fairness':'casino/provably-fair'}
+PROVIDERS={'pragmatic-play':'Pragmatic Play','hacksaw-gaming':'Hacksaw Gaming','evolution':'Evolution'}
+CATEGORY={'originals':'Stake Originals','slots':'Slots','live':'Live Casino'}
+CAT_LABELS={
+'en':['Stake Originals','Slots','Live Casino'],'ru':['Stake Originals','Слоты','Live-казино'],'pl':['Stake Originals','Automaty','Kasyno na żywo'],'pt':['Stake Originals','Slots','Casino ao vivo'],'uk':['Stake Originals','Слоти','Live-казино'],'hi':['Stake Originals','स्लॉट','लाइव कैसीनो'],'uz':['Stake Originals','Slotlar','Jonli kazino'],'kk':['Stake Originals','Слоттар','Тікелей казино'],'tg':['Stake Originals','Слотҳо','Казинои зинда'],'de':['Stake Originals','Slots','Live-Casino'],'it':['Stake Originals','Slot','Casinò live'],'es':['Stake Originals','Tragaperras','Casino en vivo'],'tr':['Stake Originals','Slotlar','Canlı casino'],'az':['Stake Originals','Slotlar','Canlı kazino'],'hy':['Stake Originals','Սլոթեր','Ուղիղ կազինո'],'ro-MD':['Stake Originals','Sloturi','Cazinou live'],'fr':['Stake Originals','Machines à sous','Casino en direct']}
+def catlabel(lang,cat):return CAT_LABELS[lang][list(CATEGORY).index(cat)]
+MANIFEST=[]
+
+def url(lang,path=''):
+ return '/'+lang+'/'+(path.strip('/')+'/' if path else '')
+def a(lang,path,title,cls=''):
+ return f'<a class="{cls}" href="{url(lang,path)}">{E(title)}</a>'
+def cta(u,label=None,cls=''):
+ return f'<a class="btn {cls}" href="{E(AFF)}" rel="sponsored noopener" target="_blank">{E(label or u["register"])} <span aria-hidden="true">↗</span></a>'
+def heading(u,k):
+ return {'fairness':'Provably Fair'}.get(k,u.get(k,k))
+def language(lang,path):
+ u=UI[lang]
+ return '<details class="language"><summary aria-label="'+E(u['language'])+'">'+E(u['name'])+'</summary><div class="language-panel">'+''.join(f'<a href="{url(l,path)}" lang="{l}" hreflang="{l}"'+(' aria-current="true"' if l==lang else '')+'>'+E(v['name'])+'</a>' for l,v in UI.items())+'</div></details>'
+def cards(lang,subset=None):
+ u=UI[lang];items=GAMES if subset is None else subset
+ return '<div class="games">'+''.join(f'<article class="gamecard" data-game-name="{E(name+" "+provider)}"><a class="gamecover" href="{url(lang,"casino/games/"+slug)}"><img src="/assets/games/{slug}.webp" width="300" height="400" alt="{E(name)} — {E(provider)}" loading="lazy"></a><h3>{a(lang,"casino/games/"+slug,name)}</h3><p>{E(provider)}</p>{a(lang,"casino/games/"+slug,u["details"],"textlink")}{cta(u,cls="card-cta")}</article>' for slug,name,provider,cat in items)+'</div>'
+def paragraph(text):return '<p>'+E(text)+'</p>'
+def topic(lang,key):
+ u=UI[lang];t=COPY[lang]
+ return f'<article class="topic"><h3>{E(heading(u,key))}</h3>{paragraph(t[key])}{a(lang,ROUTES[key],u["details"],"textlink")}{cta(u,cls="card-cta")}</article>'
+def promo(lang):
+ return f'<a class="promo" href="{E(AFF)}" target="_blank" rel="sponsored noopener"><picture><source media="(max-width:760px)" srcset="/assets/banners/{lang}-mobile.webp"><img src="/assets/banners/{lang}-desktop.webp" width="1200" height="630" alt="{E(UI[lang]["hero"])} — {E(UI[lang]["register"])}" loading="lazy"></picture></a>'
+def provider_cards(lang):
+ u=UI[lang]
+ return '<div class="providers">'+''.join('<article class="provider">'+a(lang,'providers/'+slug,f'{name}')+f'<a href="{url(lang,"providers/"+slug)}"><img src="/assets/providers/{slug}.webp" alt="{name}" width="300" height="80" loading="lazy"></a><h3>'+E(name)+'</h3>'+paragraph(' · '.join(g[1] for g in GAMES if g[2]==name))+a(lang,'providers/'+slug,u['details'],'textlink')+'</article>' for slug,name in PROVIDERS.items())+'</div>'
+def faq(lang,keys):
+ u=UI[lang];t=COPY[lang]
+ return '<section class="section faq"><h2>'+E(u['faq'])+'</h2>'+''.join('<details><summary>'+E(heading(u,k))+'</summary>'+paragraph(t[k])+a(lang,ROUTES[k],u['details'],'textlink')+'</details>' for k in keys)+'</section>'
+def header(lang,path):
+ u=UI[lang]
+ return '<a class="skip" href="#content">'+E(u['explore'])+'</a><header class="header"><div class="wrap header-inner"><a class="brand" href="'+url(lang)+'" aria-label="Stake"><img src="/assets/stake-logo.png" width="2025" height="1154" alt="Stake"></a><nav class="nav">'+''.join(a(lang,ROUTES[k],u[k]) for k in ['casino','sports','bonus','payments'])+'</nav><div class="actions">'+language(lang,path)+f'<a class="login small" href="{E(AFF)}" rel="sponsored noopener" target="_blank">{E(u["login"])}</a>'+cta(u)+'</div></div></header>'
+def footer(lang,path):
+ u=UI[lang]
+ groups=[['casino','high','fairness'],['sports','pulse','vip'],['registration','login','payments','mirror','app']]
+ return '<footer class="footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="'+url(lang)+'"><img src="/assets/stake-logo.png" alt="Stake" width="2025" height="1154"></a><p>stake-token.com</p></div>'+''.join('<div><h3>'+E(heading(u,g[0]))+'</h3>'+''.join(a(lang,ROUTES[k],heading(u,k)) for k in g)+'</div>' for g in groups)+'</div><div class="footer-languages">'+''.join(a(l,path,v['name']) for l,v in UI.items())+'</div></div></footer>'
+def document(lang,path,title,h1,description,body,kind='WebPage',faqdata=None):
+ u=UI[lang];canonical=DOMAIN+url(lang,path)
+ if path:description=h1+'. '+description
+ alternates=''.join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN+url(l,path)}">' for l in UI)+f'<link rel="alternate" hreflang="x-default" href="{DOMAIN+url("en",path)}">'
+ schema=[{'@context':'https://schema.org','@type':kind,'name':h1,'description':description,'url':canonical,'inLanguage':lang,'isPartOf':{'@type':'WebSite','name':'Stake','url':DOMAIN+url(lang)}}]
+ if path:schema.append({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Stake','item':DOMAIN+url(lang)},{'@type':'ListItem','position':2,'name':h1,'item':canonical}]})
+ locales={'en':'en_US','ru':'ru_RU','pl':'pl_PL','pt':'pt_PT','uk':'uk_UA','hi':'hi_IN','uz':'uz_UZ','kk':'kk_KZ','tg':'tg_TJ','de':'de_DE','it':'it_IT','es':'es_ES','tr':'tr_TR','az':'az_AZ','hy':'hy_AM','ro-MD':'ro_MD','fr':'fr_FR'}
+ og=DOMAIN+'/assets/banners/'+lang+'-social.webp'
+ meta=f'<title>{E(title)}</title><meta name="description" content="{E(description)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{canonical}">{alternates}<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="Stake"><meta property="og:locale" content="{locales[lang]}"><meta property="og:image" content="{og}"><meta property="og:image:type" content="image/webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{E(u["hero"])}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(description)}"><meta name="twitter:image" content="{og}"><meta name="twitter:image:alt" content="{E(u["hero"])}">'+''.join(f'<meta property="og:locale:alternate" content="{v}">' for k,v in locales.items() if k!=lang)
+ out='<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+meta+'<link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script><script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False).replace('</', '<' + chr(92) + '/')+'</script></head><body>'+header(lang,path)+'<main id="content">'+body+'</main>'+footer(lang,path)+'</body></html>'
+ dest=OUT/lang/path/'index.html';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(out)
+ MANIFEST.append({'lang':lang,'path':path,'url':canonical,'title':title,'h1':h1,'description':description,'file':str(dest.relative_to(OUT))})
+def home(lang):
+ u=UI[lang];t=COPY[lang]
+ hero='<section class="hero-banner"><h1 class="sr-only">'+E(u['hero'])+'</h1><a href="'+E(AFF)+'" target="_blank" rel="sponsored noopener"><picture><source media="(max-width:760px)" srcset="/assets/banners/'+lang+'-mobile.webp"><img src="/assets/banners/'+lang+'-desktop.webp" width="1200" height="630" alt="'+E(u['hero'])+' — '+E(u['register'])+'" fetchpriority="high"></picture></a><div class="wrap hero-description">'+paragraph(u['intro'])+'</div></section>'
+ ribbon='<div class="ribbon"><nav class="wrap">'+''.join(a(lang,p,label) for p,label in [('casino/originals','Stake Originals'),('casino/slots',catlabel(lang,'slots')),('casino/live',catlabel(lang,'live')),('esports/stake-pulse','Stake Pulse'),('casino/high-stakes',u['high'])])+'</nav></div>'
+ casino='<section class="section wrap"><div class="section-head"><div><h2>'+E(u['choose'])+'</h2>'+paragraph(t['casino'])+'</div>'+a(lang,'casino',u['allgames'],'textlink')+'</div><label><span class="small">'+E(u['search'])+'</span><input class="search" data-game-search type="search" placeholder="'+E(u['search'])+'"></label><span class="small muted" data-search-status role="status" aria-live="polite"></span>'+cards(lang,[g for g in GAMES if g[3]=='originals'])+'</section>'
+ feature='<section class="section feature"><div class="wrap feature-grid"><div><h2>Stake Originals</h2>'+''.join('<h3>'+g[1]+'</h3>'+paragraph(GAME_COPY[lang][g[0]]) for g in GAMES[:2])+'<div class="listlinks">'+''.join(a(lang,'casino/'+k,catlabel(lang,k),'pill') for k in CATEGORY)+'</div>'+cta(u)+'</div><div class="feature-img"><img src="/assets/games/sweet-bonanza.webp" width="300" height="400" alt="Sweet Bonanza — Pragmatic Play" loading="lazy"></div></div></section>'
+ slots='<section class="section wrap"><div class="section-head"><h2>'+E(catlabel(lang,'slots'))+' & '+E(catlabel(lang,'live'))+'</h2>'+a(lang,'casino/slots',u['explore'],'textlink')+'</div>'+cards(lang,[g for g in GAMES if g[3] in ['slots','live']])+'</section>'
+ sport='<section class="wrap"><div class="sport-box"><div><h2>'+E(u['sports'])+'</h2>'+paragraph(t['sports'])+a(lang,'sports',u['details'],'textlink')+'</div><div><h3>Stake Pulse</h3>'+paragraph(t['pulse'])+a(lang,'esports/stake-pulse',u['details'],'textlink')+'</div></div></section>'
+ topics='<section class="section wrap"><h2>'+E(u['about'])+'</h2><div class="topic-grid">'+''.join(topic(lang,k) for k in ['registration','login','payments','bonus','vip','app','mirror','high','fairness'])+'</div></section>'
+ providers='<section class="section wrap"><h2>'+E(u['provider'])+'</h2>'+provider_cards(lang)+'</section>'
+ body=hero+ribbon+casino+feature+slots+sport+topics+'<section class="wrap">'+promo(lang)+'</section>'+providers+'<section class="section wrap faq"><h2>'+E(u['faq'])+'</h2>'+''.join('<details><summary>'+E(q)+'</summary>'+paragraph(ans)+'</details>' for q,ans in FAQ[lang])+'</section>'
+ document(lang,'','Stake — '+u['casino']+', '+u['sports']+' & Originals',u['hero'],u['intro'],body)
+def article(lang,path,name,lead,content,image=None):
+ u=UI[lang]
+ body='<div class="wrap"><nav class="crumb">'+a(lang,'','Stake')+' / '+E(name)+'</nav><header class="article-head"><h1>'+E(name)+'</h1>'+paragraph(lead)+'</header><div class="article-layout"><article class="article">'+content+'<div class="bottom-cta"><h2>'+E(u['register'])+'</h2>'+cta(u)+'</div></article><aside class="side">'+(f'<img src="{image}" alt="{E(name)}" width="300" height="400">' if image else '')+cta(u)+''.join(a(lang,ROUTES[k],heading(u,k)) for k in ['casino','payments','registration','vip','mirror'])+'</aside></div></div>'
+ document(lang,path,name+' — Stake',name,lead,body)
+def category_page(lang,cat):
+ u=UI[lang];t=COPY[lang];items=[g for g in GAMES if g[3]==cat]
+ content='<h2>'+E(u['choose'])+'</h2>'+cards(lang,items)+'<h2>'+E(u['check'])+'</h2>'+''.join('<h3>'+E(g[1])+'</h3>'+paragraph(GAME_COPY[lang][g[0]]) for g in items)+'<h2>Provably Fair</h2>'+paragraph(t['fairness'])+'<h2>'+E(u['payments'])+'</h2>'+paragraph(t['payments'])
+ article(lang,'casino/'+cat,catlabel(lang,cat),t['casino'],content)
+def topic_page(lang,key):
+ u=UI[lang];t=COPY[lang];name=heading(u,key)
+ sets={'casino':['fairness','high'],'sports':['pulse','high'],'payments':['registration','login'],'registration':['login','payments'],'login':['mirror','registration'],'mirror':['login','app'],'bonus':['vip','registration'],'vip':['bonus','fairness'],'app':['login','mirror'],'pulse':['sports'],'high':['casino','fairness'],'fairness':['casino','high']}
+ content=''
+ if key=='casino':content=cards(lang)+''.join('<h2>'+E(catlabel(lang,k))+'</h2>'+a(lang,'casino/'+k,u['details'],'textlink') for k in CATEGORY)
+ elif key=='pulse':content='<div class="table-wrap"><table><tr><th>Stake Pulse</th><th>Beat III</th></tr><tr><td>CS2</td><td>12–17.10.2026</td></tr><tr><td>USD</td><td>80 000</td></tr></table></div>'+a(lang,'esports/stake-pulse/beat-iii-2026','Stake Pulse Beat III — 2026','textlink')
+ elif key=='high':content='<div class="table-wrap"><table><tr><th>'+E(u['game'])+'</th><th>'+E(u['check'])+'</th></tr>'+''.join('<tr><td>'+a(lang,'casino/games/'+g[0],g[1])+'</td><td>'+E(GAME_COPY[lang][g[0]])+'</td></tr>' for g in GAMES[:3])+'</table></div>'
+ elif key=='sports':content='<div class="listlinks">'+a(lang,'esports/stake-pulse','Stake Pulse','pill')+'</div>'
+ for k in sets[key]:content+='<h2>'+E(heading(u,k))+'</h2>'+paragraph(t[k])+a(lang,ROUTES[k],u['details'],'textlink')
+ content+='<h2>'+E(u['related'])+'</h2><div class="listlinks">'+''.join(a(lang,ROUTES[k],heading(u,k),'pill') for k in sets[key])+'</div>'
+ article(lang,ROUTES[key],('Stake '+name if 'Stake' not in name else name),t[key],content)
+def game_page(lang,g):
+ slug,name,provider,cat=g;u=UI[lang];t=COPY[lang];copy=GAME_COPY[lang][slug]
+ parts=re.split(r'(?<=[.!?।։])\s+',copy,maxsplit=1);lead=parts[0];copy=parts[1] if len(parts)>1 else ''
+ content='<div class="game-info"><img src="/assets/games/'+slug+'.webp" alt="'+E(name)+'" width="300" height="400"><div><h2>'+E(u['how'])+'</h2>'+paragraph(copy)+'</div></div><div class="table-wrap"><table><tr><th>'+E(u['game'])+'</th><td>'+E(name)+'</td></tr><tr><th>'+E(u['provider'])+'</th><td>'+E(provider)+'</td></tr><tr><th>'+E(u['casino'])+'</th><td>'+a(lang,'casino/'+cat,catlabel(lang,cat))+'</td></tr></table></div><h2>'+E(u['check'])+'</h2>'+paragraph(t['high'])+'<h2>'+('Provably Fair' if cat=='originals' else E(u['casino']))+'</h2>'+paragraph(t['fairness'] if cat=='originals' else t['casino'])+'<h2>'+E(u['payments'])+'</h2>'+paragraph(t['payments'])+'<h2>'+E(u['related'])+'</h2>'+cards(lang,[x for x in GAMES if x[3]==cat and x[0]!=slug][:3])
+ article(lang,'casino/games/'+slug,name+' — '+provider,lead,content)
+def provider_page(lang,slug,name):
+ u=UI[lang];t=COPY[lang];items=[g for g in GAMES if g[2]==name]
+ content='<img src="/assets/providers/'+slug+'.webp" alt="'+E(name)+'" width="300" height="80"><h2>'+E(u['allgames'])+'</h2>'+cards(lang,items)+''.join('<h2>'+E(g[1])+'</h2>'+paragraph(GAME_COPY[lang][g[0]])+a(lang,'casino/games/'+g[0],u['details'],'textlink') for g in items)+'<h2>'+E(u['check'])+'</h2>'+paragraph(t['high'])
+ article(lang,'providers/'+slug,name,t['casino'],content)
+def beat_page(lang):
+ u=UI[lang];t=COPY[lang]
+ content='<div class="table-wrap"><table><tr><th>Stake Pulse</th><td>Beat III</td></tr><tr><th>CS2</th><td>12–17.10.2026</td></tr><tr><th>USD</th><td>80 000</td></tr></table></div><h2>'+E(u['sports'])+'</h2>'+paragraph(t['sports'])+'<h2>'+E(u['related'])+'</h2>'+a(lang,'esports/stake-pulse','Stake Pulse','textlink')
+ article(lang,'esports/stake-pulse/beat-iii-2026','Stake Pulse Beat III — 2026',t['pulse'],content)
+def banners():
+ dest=ROOT/'public/assets/banners';dest.mkdir(exist_ok=True)
+ hero='data:image/png;base64,'+base64.b64encode((ROOT/'public/assets/hero-source.png').read_bytes()).decode()
+ logo='data:image/png;base64,'+base64.b64encode((ROOT/'public/assets/stake-logo.png').read_bytes()).decode()
+ for lang,u in UI.items():
+  for form,w,h in [('desktop',1200,630),('mobile',720,900),('social',1200,630)]:
+   mobile=form=='mobile';tx=50;ty=135 if not mobile else 135;lines=textwrap.wrap(u['hero'],width=22 if not mobile else 23);font=52 if not mobile else 48
+   headingtext=''.join(f'<tspan x="{tx}" dy="{font*1.12}">{E(line)}</tspan>' for line in lines)
+   # A newly authored vector composition embeds the approved brand asset and artwork.
+   svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}"><defs><linearGradient id="shade"><stop stop-color="#052c34"/><stop offset="1" stop-color="#052c34" stop-opacity="0"/></linearGradient></defs><rect width="100%" height="100%" fill="#052c34"/><image href="{hero}" x="{0 if mobile else 250}" y="{320 if mobile else 0}" width="{720 if mobile else 950}" height="{600 if mobile else 634}" preserveAspectRatio="xMaxYMid slice"/><rect width="{w}" height="{420 if mobile else h}" fill="url(#shade)"/><rect x="50" y="35" width="138" height="75" rx="6" fill="#f5f5ef"/><image href="{logo}" x="65" y="43" width="108" height="59"/><text x="{tx}" y="{ty}" font-family="Arial,Noto Sans,Noto Sans Devanagari,Noto Sans Armenian" font-size="{font}" font-weight="700" fill="#f4f4e7">{headingtext}</text><rect x="50" y="{330 if mobile else 450}" width="{min(570,max(200,len(u['register'])*14))}" height="64" rx="5" fill="#d5f36b"/><text x="76" y="{371 if mobile else 491}" font-family="Arial,Noto Sans,Noto Sans Devanagari,Noto Sans Armenian" font-size="24" font-weight="700" fill="#12392c">{E(u['register'])}</text></svg>'''
+   (dest/f'{lang}-{form}.svg').write_text(svg)
+def main():
+ if OUT.exists():shutil.rmtree(OUT)
+ OUT.mkdir();shutil.copytree(ROOT/'public',OUT,dirs_exist_ok=True)
+ for lang in UI:
+  home(lang)
+  for key in ROUTES:topic_page(lang,key)
+  for cat in CATEGORY:category_page(lang,cat)
+  for g in GAMES:game_page(lang,g)
+  for slug,name in PROVIDERS.items():provider_page(lang,slug,name)
+  beat_page(lang)
+ urls=[x['url'] for x in MANIFEST]
+ sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+E(x)+'</loc></url>' for x in urls)+'</urlset>'
+ (OUT/'sitemap.xml').write_text(sitemap)
+ (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+DOMAIN+'/sitemap.xml\n')
+ root='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Stake</title><script>const supported='''+json.dumps(list(UI))+''';let locale='en';for(const raw of navigator.languages||[navigator.language]){let l=raw.toLowerCase();if(l.startsWith('ro')){locale='ro-MD';break;}let found=supported.find(x=>x.toLowerCase()===l)||supported.find(x=>x===l.split('-')[0]);if(found){locale=found;break;}}location.replace('/'+locale+'/');</script></head><body><a href="/en/">Stake</a></body></html>'''
+ (OUT/'index.html').write_text(root)
+ (OUT/'404.html').write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 — Stake</title></head><body><h1>404</h1><a href="/en/">Stake</a></body></html>')
+ (ROOT/'research/url-manifest.json').write_text(json.dumps(MANIFEST,ensure_ascii=False,indent=2))
+ print(f'Built {len(MANIFEST)} localized pages across {len(UI)} locales')
+if __name__=='__main__':
+ if '--banners' in sys.argv:banners()
+ else:main()

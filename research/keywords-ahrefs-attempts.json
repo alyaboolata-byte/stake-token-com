@@ -1,0 +1,103 @@
+{
+  "checked_at": "2026-10-23",
+  "keywords": [
+    "stake",
+    "stake casino",
+    "high stakes",
+    "stake pulse",
+    "stake pulse beat",
+    "stake com",
+    "stake зеркало"
+  ],
+  "method": "Ahrefs API v3; docs read before first endpoint use",
+  "requests": [
+    {
+      "endpoint": "keywords-explorer-overview",
+      "country": "us",
+      "language_filter_supported": false,
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "McpServerError: { \"error\": \"Insufficient plan\" }"
+            }
+          ],
+          "structuredContent": {
+            "error": "McpServerError: { \"error\": \"Insufficient plan\" }",
+            "error_code": "UNAVAILABLE",
+            "error_data": {
+              "type": "json_rpc_error",
+              "code": -32001,
+              "message": "{ \"error\": \"Insufficient plan\" }",
+              "data": {
+                "x-request-id": "acf739070eab3ae49cad1fa316684322"
+              }
+            }
+          },
+          "isError": true
+        }
+      }
+    },
+    {
+      "endpoint": "keywords-explorer-overview",
+      "country": "ru",
+      "language_filter_supported": false,
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "McpServerError: { \"error\": \"Insufficient plan\" }"
+            }
+          ],
+          "structuredContent": {
+            "error": "McpServerError: { \"error\": \"Insufficient plan\" }",
+            "error_code": "UNAVAILABLE",
+            "error_data": {
+              "type": "json_rpc_error",
+              "code": -32001,
+              "message": "{ \"error\": \"Insufficient plan\" }",
+              "data": {
+                "x-request-id": "672ab67ecd61fe276a422c207662bc63"
+              }
+            }
+          },
+          "isError": true
+        }
+      }
+    },
+    {
+      "endpoint": "serp-overview",
+      "country": "us",
+      "keyword": "stake",
+      "top_positions": 10,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "McpServerError: { \"error\": \"Insufficient plan\" }"
+          }
+        ],
+        "structuredContent": {
+          "error": "McpServerError: { \"error\": \"Insufficient plan\" }",
+          "error_code": "UNAVAILABLE",
+          "error_data": {
+            "type": "json_rpc_error",
+            "code": -32001,
+            "message": "{ \"error\": \"Insufficient plan\" }",
+            "data": {
+              "x-request-id": "da472f27d6db4cd7e077cf2862eff910"
+            }
+          }
+        },
+        "isError": true
+      }
+    }
+  ],
+  "status": "blocked_insufficient_plan",
+  "volumes_obtained": false,
+  "serp_positions_obtained": false
+}

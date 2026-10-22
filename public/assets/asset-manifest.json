@@ -1,0 +1,156 @@
+[
+  {
+    "entity": "plinko",
+    "source": "https://stake.com/casino/games/plinko",
+    "source_asset": "https://mediumrare.imgix.net/8c1768b783a43931a4ebc8784ce64085e39139d262e6bb50da242b9f3fda70da?auto=format&fit=min&h=400&w=300",
+    "file": "assets/games/plinko.webp",
+    "dimensions": [
+      300,
+      400
+    ],
+    "bytes": 10560
+  },
+  {
+    "entity": "mines",
+    "source": "https://stake.com/casino/games/mines",
+    "source_asset": "https://mediumrare.imgix.net/3b470acf1e794ecb437a535c35a20f12e8f7caf1a1153b6601dab4a2d34607e4?auto=format&fit=min&h=400&w=300",
+    "file": "assets/games/mines.webp",
+    "dimensions": [
+      300,
+      400
+    ],
+    "bytes": 10808
+  },
+  {
+    "entity": "dice",
+    "source": "https://stake.com/casino/games/dice",
+    "source_asset": "https://mediumrare.imgix.net/edfa399c2e46da7e0593a0e543ba66b129e306bdc6c77a8632c320fec8a04bed?auto=format&fit=min&h=400&w=300",
+    "file": "assets/games/dice.webp",
+    "dimensions": [
+      300,
+      400
+    ],
+    "bytes": 13092
+  },
+  {
+    "entity": "crash",
+    "source": "https://stake.com/casino/games/crash",
+    "source_asset": "https://mediumrare.imgix.net/fbf4038ed2862c3503a5d39263d1321e8d9361d730eacfbb2403fd1e5894525c?auto=format&fit=min&h=400&w=300",
+    "file": "assets/games/crash.webp",
+    "dimensions": [
+      300,
+      400
+    ],
+    "bytes": 10744
+  },
+  {
+    "entity": "limbo",
+    "source": "https://stake.com/casino/games/limbo",
+    "source_asset": "https://mediumrare.imgix.net/11caec5df20098884ae9071848e1951b8b34e5ec84a7241f2e7c5afd4b323dfd?auto=format&fit=min&h=400&w=300",
+    "file": "assets/games/limbo.webp",
+    "dimensions": [
+      300,
+      400
+    ],
+    "bytes": 10068
+  },
+  {
+    "entity": "keno",
+    "source": "https://stake.com/casino/games/keno",
+    "source_asset": "https://mediumrare.imgix.net/102cf3d7c840018b939cd787bf013e080b996d80e604f3008f21dddf1f1aa201?auto=format&fit=min&h=400&w=300",
+    "file": "assets/games/keno.webp",
+    "dimensions": [
+      300,
+      400
+    ],
+    "bytes": 10070
+  },
+  {
+    "entity": "gates-of-olympus",
+    "source": "https://stake.com/casino/games/pragmatic-play-gates-of-olympus",
+    "source_asset": "https://mediumrare.imgix.net/f38cea26bce753243bbdbc06ffb7a4b46972bc1254e41f3c79ace5fba9e6aae2?w=300&h=400&fit=min&auto=format",
+    "file": "assets/games/gates-of-olympus.webp",
+    "dimensions": [
+      300,
+      400
+    ],
+    "bytes": 32168
+  },
+  {
+    "entity": "pragmatic-play",
+    "source": "https://stake.com/casino/games/pragmatic-play-gates-of-olympus",
+    "source_asset": "https://mediumrare.imgix.net/bbe0383f83f2e71badab4b10933267b48ea655c522873a74ca22059d36b44220?w=600&h=180&fit=min&auto=format",
+    "file": "assets/providers/pragmatic-play.webp",
+    "dimensions": [
+      567,
+      170
+    ],
+    "bytes": 7726
+  },
+  {
+    "entity": "wanted-dead-or-a-wild",
+    "source": "https://stake.com/casino/games/hacksaw-wanted-dead-or-a-wild",
+    "source_asset": "https://mediumrare.imgix.net/9ff267150fab30e5f0cff7f09456fa2e5e966015c7fe65969104f4c4c442a746?w=300&h=400&fit=min&auto=format",
+    "file": "assets/games/wanted-dead-or-a-wild.webp",
+    "dimensions": [
+      300,
+      400
+    ],
+    "bytes": 44060
+  },
+  {
+    "entity": "hacksaw-gaming",
+    "source": "https://stake.com/casino/games/hacksaw-wanted-dead-or-a-wild",
+    "source_asset": "https://mediumrare.imgix.net/b185f04c52096ac8798edb363111231056e4c17c0bfef6d565095a3ba400b755?w=600&h=180&fit=min&auto=format",
+    "file": "assets/providers/hacksaw-gaming.webp",
+    "dimensions": [
+      400,
+      120
+    ],
+    "bytes": 7138
+  },
+  {
+    "entity": "crazy-time",
+    "source": "https://stake.com/casino/games/evolution-crazy-time",
+    "source_asset": "https://mediumrare.imgix.net/c96913931362bf3c7979b1118049bc427f30bbf8f73483fdb8f678e045613ec4?w=300&h=400&fit=min&auto=format",
+    "file": "assets/games/crazy-time.webp",
+    "dimensions": [
+      300,
+      400
+    ],
+    "bytes": 31288
+  },
+  {
+    "entity": "evolution",
+    "source": "https://stake.com/casino/games/evolution-crazy-time",
+    "source_asset": "https://mediumrare.imgix.net/02f070d01831d4bee283ce3790d1064e205c1f48a9f95d671256b56f88076dff?w=600&h=180&fit=min&auto=format",
+    "file": "assets/providers/evolution.webp",
+    "dimensions": [
+      400,
+      120
+    ],
+    "bytes": 4394
+  },
+  {
+    "entity": "sweet-bonanza",
+    "source": "https://stake.com/casino/games/pragmatic-play-sweet-bonanza",
+    "source_asset": "https://mediumrare.imgix.net/f95b3adf9d28d57496dd8da909c0cb97515104194924c5abb4cc9ad792f35dfe?w=300&h=400&fit=min&auto=format",
+    "file": "assets/games/sweet-bonanza.webp",
+    "dimensions": [
+      300,
+      400
+    ],
+    "bytes": 26888
+  },
+  {
+    "entity": "sugar-rush",
+    "source": "https://stake.com/casino/games/pragmatic-play-sugar-rush",
+    "source_asset": "https://mediumrare.imgix.net/2cef1d4fc88f4f91ab86775d25b4cc3fed042af3ac81d641a559a4c517f3d9ef?w=300&h=400&fit=min&auto=format",
+    "file": "assets/games/sugar-rush.webp",
+    "dimensions": [
+      300,
+      400
+    ],
+    "bytes": 32508
+  }
+]
