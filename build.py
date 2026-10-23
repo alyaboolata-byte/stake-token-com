@@ -1,5 +1,5 @@
 from pathlib import Path
-import sys,json,html,shutil,base64,textwrap,re
+import sys,json,html,shutil,re
 sys.path.insert(0,str(Path(__file__).parent/'src'))
 from locales import UI
 from content import COPY
@@ -16,6 +16,14 @@ E=html.escape
 ROUTES={'casino':'casino','sports':'sports','payments':'payments','registration':'registration','login':'login','mirror':'mirror','bonus':'bonus','vip':'vip','app':'app','pulse':'esports/stake-pulse','high':'casino/high-stakes','fairness':'casino/provably-fair'}
 PROVIDERS={'pragmatic-play':'Pragmatic Play','hacksaw-gaming':'Hacksaw Gaming','evolution':'Evolution'}
 CATEGORY={'originals':'Stake Originals','slots':'Slots','live':'Live Casino'}
+INTERFACE_IMAGES={
+'plinko':'/assets/screens/plinko-interface.webp','mines':'/assets/screens/mines-interface.webp',
+'crash':'/assets/screens/crash-interface.webp','dice':'/assets/screens/dice-interface.webp',
+'keno':'/assets/screens/keno-interface.webp','limbo':'/assets/screens/limbo-interface.webp',
+'sweet-bonanza':'/assets/interfaces/sweet-bonanza.webp',
+'wanted-dead-or-a-wild':'/assets/interfaces/wanted-dead-or-a-wild.webp'}
+BONUS_TEXT={
+'en':'500% on the first crypto deposit','ru':'500% на первый крипто-депозит','pl':'500% na pierwszy depozyt kryptowalutowy','pt':'500% no primeiro depósito em cripto','uk':'500% на перший крипто-депозит','hi':'पहले क्रिप्टो डिपॉज़िट पर 500%','uz':'Birinchi kripto depozitga 500%','kk':'Алғашқы крипто депозитке 500%','tg':'500% ба аввалин пасандози крипто','de':'500% auf die erste Krypto-Einzahlung','it':'500% sul primo deposito crypto','es':'500% en el primer depósito cripto','tr':'İlk kripto yatırımına %500','az':'İlk kripto depozitə 500%','hy':'500% առաջին կրիպտո ավանդի համար','ro-MD':'500% la prima depunere crypto','fr':'500% sur le premier dépôt crypto'}
 CAT_LABELS={
 'en':['Stake Originals','Slots','Live Casino'],'ru':['Stake Originals','Слоты','Live-казино'],'pl':['Stake Originals','Automaty','Kasyno na żywo'],'pt':['Stake Originals','Slots','Casino ao vivo'],'uk':['Stake Originals','Слоти','Live-казино'],'hi':['Stake Originals','स्लॉट','लाइव कैसीनो'],'uz':['Stake Originals','Slotlar','Jonli kazino'],'kk':['Stake Originals','Слоттар','Тікелей казино'],'tg':['Stake Originals','Слотҳо','Казинои зинда'],'de':['Stake Originals','Slots','Live-Casino'],'it':['Stake Originals','Slot','Casinò live'],'es':['Stake Originals','Tragaperras','Casino en vivo'],'tr':['Stake Originals','Slotlar','Canlı casino'],'az':['Stake Originals','Slotlar','Canlı kazino'],'hy':['Stake Originals','Սլոթեր','Ուղիղ կազինո'],'ro-MD':['Stake Originals','Sloturi','Cazinou live'],'fr':['Stake Originals','Machines à sous','Casino en direct']}
 def catlabel(lang,cat):return CAT_LABELS[lang][list(CATEGORY).index(cat)]
@@ -51,7 +59,8 @@ def topic(lang,key):
  u=UI[lang];t=COPY[lang]
  return f'<article class="topic"><h3>{E(heading(u,key))}</h3>{paragraph(t[key])}{a(lang,ROUTES[key],u["details"],"textlink")}{cta(u,cls="card-cta")}</article>'
 def promo(lang):
- return f'<a class="promo" href="{E(AFF)}" target="_blank" rel="sponsored noopener"><picture><source media="(max-width:760px)" srcset="/assets/banners/{lang}-mobile.webp"><img src="/assets/banners/{lang}-desktop.webp" width="1200" height="630" alt="{E(UI[lang]["hero"])} — {E(UI[lang]["register"])}" loading="lazy"></picture></a>'
+ u=UI[lang]
+ return '<section class="bonus-panel"><img src="/assets/bonus-scene.webp" alt="'+E(BONUS_TEXT[lang])+'" width="1600" height="900" loading="lazy"><div class="bonus-copy"><img src="/assets/stake-logo.png" alt="Stake" width="2025" height="1154"><p class="eyebrow">'+E(u['bonus'])+'</p><h2>'+E(BONUS_TEXT[lang])+'</h2>'+cta(u)+'</div></section>'
 def provider_cards(lang):
  u=UI[lang]
  return '<div class="providers">'+''.join('<article class="provider">'+a(lang,'providers/'+slug,f'{name}')+f'<a href="{url(lang,"providers/"+slug)}"><img src="/assets/providers/{slug}.webp" alt="{name}" width="300" height="80" loading="lazy"></a><h3>'+E(name)+'</h3>'+paragraph(' · '.join(g[1] for g in GAMES if g[2]==name))+a(lang,'providers/'+slug,u['details'],'textlink')+'</article>' for slug,name in PROVIDERS.items())+'</div>'
@@ -73,17 +82,18 @@ def document(lang,path,title,h1,description,body,kind='WebPage',faqdata=None):
  schema=[{'@context':'https://schema.org','@type':kind,'name':h1,'description':description,'url':canonical,'inLanguage':lang,'isPartOf':{'@type':'WebSite','name':'Stake','url':DOMAIN+url(lang)}}]
  if path:schema.append({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Stake','item':DOMAIN+url(lang)},{'@type':'ListItem','position':2,'name':h1,'item':canonical}]})
  locales={'en':'en_US','ru':'ru_RU','pl':'pl_PL','pt':'pt_PT','uk':'uk_UA','hi':'hi_IN','uz':'uz_UZ','kk':'kk_KZ','tg':'tg_TJ','de':'de_DE','it':'it_IT','es':'es_ES','tr':'tr_TR','az':'az_AZ','hy':'hy_AM','ro-MD':'ro_MD','fr':'fr_FR'}
- og=DOMAIN+'/assets/banners/'+lang+'-social.webp'
+ og=DOMAIN+'/assets/bonus-scene.webp'
  meta=f'<title>{E(title)}</title><meta name="description" content="{E(description)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{canonical}">{alternates}<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="Stake"><meta property="og:locale" content="{locales[lang]}"><meta property="og:image" content="{og}"><meta property="og:image:type" content="image/webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{E(u["hero"])}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(description)}"><meta name="twitter:image" content="{og}"><meta name="twitter:image:alt" content="{E(u["hero"])}">'+''.join(f'<meta property="og:locale:alternate" content="{v}">' for k,v in locales.items() if k!=lang)
  out='<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+meta+'<link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script><script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False).replace('</', '<' + chr(92) + '/')+'</script></head><body>'+header(lang,path)+'<main id="content">'+body+'</main>'+footer(lang,path)+'</body></html>'
  dest=OUT/lang/path/'index.html';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(out)
  MANIFEST.append({'lang':lang,'path':path,'url':canonical,'title':title,'h1':h1,'description':description,'file':str(dest.relative_to(OUT))})
 def home(lang):
  u=UI[lang];t=COPY[lang]
- hero='<section class="hero-banner"><h1 class="sr-only">'+E(u['hero'])+'</h1><a href="'+E(AFF)+'" target="_blank" rel="sponsored noopener"><picture><source media="(max-width:760px)" srcset="/assets/banners/'+lang+'-mobile.webp"><img src="/assets/banners/'+lang+'-desktop.webp" width="1200" height="630" alt="'+E(u['hero'])+' — '+E(u['register'])+'" fetchpriority="high"></picture></a><div class="wrap hero-description">'+paragraph(u['intro'])+'</div></section>'
+ hero='<section class="hero"><img class="hero-art" src="/assets/screens/plinko-interface.webp" width="1194" height="685" alt="Stake Plinko — English interface" fetchpriority="high"><div class="wrap hero-copy"><h1>'+E(u['hero'])+'</h1>'+paragraph(u['intro'])+'<div class="hero-cta">'+cta(u)+a(lang,'casino/originals','Stake Originals','btn secondary')+'</div></div></section>'
  ribbon='<div class="ribbon"><nav class="wrap">'+''.join(a(lang,p,label) for p,label in [('casino/originals','Stake Originals'),('casino/slots',catlabel(lang,'slots')),('casino/live',catlabel(lang,'live')),('esports/stake-pulse','Stake Pulse'),('casino/high-stakes',u['high'])])+'</nav></div>'
  casino='<section class="section wrap"><div class="section-head"><div><h2>'+E(u['choose'])+'</h2>'+paragraph(t['casino'])+'</div>'+a(lang,'casino',u['allgames'],'textlink')+'</div><label><span class="small">'+E(u['search'])+'</span><input class="search" data-game-search type="search" placeholder="'+E(u['search'])+'"></label><span class="small muted" data-search-status role="status" aria-live="polite"></span>'+cards(lang,[g for g in GAMES if g[3]=='originals'])+'</section>'
- feature='<section class="section feature"><div class="wrap feature-grid"><div><h2>Stake Originals</h2>'+''.join('<h3>'+g[1]+'</h3>'+paragraph(GAME_COPY[lang][g[0]]) for g in GAMES[:2])+'<div class="listlinks">'+''.join(a(lang,'casino/'+k,catlabel(lang,k),'pill') for k in CATEGORY)+'</div>'+cta(u)+'</div><div class="feature-img"><img src="/assets/games/sweet-bonanza.webp" width="300" height="400" alt="Sweet Bonanza — Pragmatic Play" loading="lazy"></div></div></section>'
+ featured=[g for g in GAMES if g[0] in ['plinko','mines','crash','dice','keno','limbo']]
+ feature='<section class="section feature"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Stake Originals</p><h2>'+E(u['how'])+'</h2>'+paragraph(PAGES[lang]['casino'].split('|')[0])+'</div>'+a(lang,'casino/originals',u['details'],'textlink')+'</div><div class="screen-grid">'+''.join('<figure><a href="'+url(lang,'casino/games/'+g[0])+'"><img src="'+INTERFACE_IMAGES[g[0]]+'" alt="Stake '+E(g[1])+' — English interface" loading="lazy"></a><figcaption><strong>'+E(g[1])+'</strong><span>Stake Originals · RTP '+E(FACTS[g[0]]['rtp'])+'</span></figcaption></figure>' for g in featured)+'</div></div></section>'
  slots='<section class="section wrap"><div class="section-head"><h2>'+E(catlabel(lang,'slots'))+' & '+E(catlabel(lang,'live'))+'</h2>'+a(lang,'casino/slots',u['explore'],'textlink')+'</div>'+cards(lang,[g for g in GAMES if g[3] in ['slots','live']])+'</section>'
  sport='<section class="wrap"><div class="sport-box"><div><h2>'+E(u['sports'])+'</h2>'+paragraph(t['sports'])+a(lang,'sports',u['details'],'textlink')+'</div><div><h3>Stake Pulse</h3>'+paragraph(t['pulse'])+a(lang,'esports/stake-pulse',u['details'],'textlink')+'</div></div></section>'
  topics='<section class="section wrap"><h2>'+E(u['about'])+'</h2><div class="topic-grid">'+''.join(topic(lang,k) for k in ['registration','login','payments','bonus','vip','app','mirror','high','fairness'])+'</div></section>'
@@ -119,8 +129,8 @@ def game_page(lang,g):
  slug,name,provider,cat=g;u=UI[lang];labels=LABELS[lang];copy=GAME_COPY[lang][slug];facts=FACTS[slug]
  factrows=[('game',name),('provider',provider),('rtp',facts.get('rtp')),('field',facts.get('field')),('rows',facts.get('rows')),('risk',facts.get('risk')),('mines',facts.get('mines')),('numbers',facts.get('numbers')),('draw',facts.get('draw')),('selected',facts.get('selected')),('lines',facts.get('lines')),('symbols',facts.get('symbols')),('scatter',facts.get('scatter')),('free',facts.get('free')),('multiplier',facts.get('multiplier')),('settings',facts.get('settings')),('features',facts.get('features'))]
  content='<div class="game-info"><img src="/assets/games/'+slug+'.webp" alt="'+E(name)+'" width="300" height="400"><div><h2>'+E(u['how'])+'</h2>'+paragraph(copy)+'<p class="insight">'+E(EXTRA[lang][GAMES.index(g)])+'</p></div></div>'+facts_table(lang,factrows)
- if slug in ['sweet-bonanza','wanted-dead-or-a-wild']:
-  content+='<figure class="interface-shot"><img src="/assets/interfaces/'+slug+'.webp" alt="'+E(name)+' — '+E(labels['features'])+'" loading="lazy"><figcaption>'+E(labels['version'])+'</figcaption></figure>'
+ if slug in INTERFACE_IMAGES:
+  content+='<figure class="interface-shot"><img src="'+INTERFACE_IMAGES[slug]+'" alt="Stake '+E(name)+' — English interface" loading="lazy"><figcaption>'+E(labels['version'])+'</figcaption></figure>'
  if slug in ['mines','dice','limbo']:content+=calculator(lang,'2')
  content+='<section class="faq"><h2>'+E(u['faq'])+'</h2><details open><summary>'+E(name+' — '+labels['question'])+'</summary>'+paragraph(EXTRA[lang][GAMES.index(g)])+'</details></section><p class="source-note">'+E(labels['version'])+': '+f'<a href="{E(SOURCES[slug])}" rel="nofollow noopener" target="_blank">{E(labels["source"])}</a></p><h2>'+E(u['related'])+'</h2>'+cards(lang,[x for x in GAMES if x[3]==cat and x[0]!=slug][:3])
  article(lang,'casino/games/'+slug,name+' — '+provider,copy,content,'/assets/games/'+slug+'.webp')
@@ -134,17 +144,6 @@ def beat_page(lang):
  u=UI[lang];lead=PAGES[lang]['pulse'].split('|')[2]
  content=detail_blocks(lang,'pulse')+'<div class="table-wrap"><table><tr><th>Series</th><td>Stake Pulse</td></tr><tr><th>Edition</th><td>Beat III</td></tr><tr><th>Game</th><td>Counter-Strike 2</td></tr><tr><th>Date</th><td>12–17 October 2026</td></tr><tr><th>Teams</th><td>16</td></tr><tr><th>Prize pool</th><td>80,000 USD</td></tr><tr><th>Match boundary</th><td>BO3 differs from a single-map market</td></tr></table></div><h2>'+E(u['related'])+'</h2>'+a(lang,'esports/stake-pulse','Stake Pulse','textlink')
  article(lang,'esports/stake-pulse/beat-iii-2026','Stake Pulse Beat III — 2026',lead,content)
-def banners():
- dest=ROOT/'public/assets/banners';dest.mkdir(exist_ok=True)
- hero='data:image/png;base64,'+base64.b64encode((ROOT/'public/assets/hero-source.png').read_bytes()).decode()
- logo='data:image/png;base64,'+base64.b64encode((ROOT/'public/assets/stake-logo.png').read_bytes()).decode()
- for lang,u in UI.items():
-  for form,w,h in [('desktop',1200,630),('mobile',720,900),('social',1200,630)]:
-   mobile=form=='mobile';tx=50;ty=135 if not mobile else 135;lines=textwrap.wrap(u['hero'],width=22 if not mobile else 23);font=52 if not mobile else 48
-   headingtext=''.join(f'<tspan x="{tx}" dy="{font*1.12}">{E(line)}</tspan>' for line in lines)
-   # A newly authored vector composition embeds the approved brand asset and artwork.
-   svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}"><defs><linearGradient id="shade"><stop stop-color="#052c34"/><stop offset="1" stop-color="#052c34" stop-opacity="0"/></linearGradient></defs><rect width="100%" height="100%" fill="#052c34"/><image href="{hero}" x="{0 if mobile else 250}" y="{320 if mobile else 0}" width="{720 if mobile else 950}" height="{600 if mobile else 634}" preserveAspectRatio="xMaxYMid slice"/><rect width="{w}" height="{420 if mobile else h}" fill="url(#shade)"/><rect x="50" y="35" width="138" height="75" rx="6" fill="#f5f5ef"/><image href="{logo}" x="65" y="43" width="108" height="59"/><text x="{tx}" y="{ty}" font-family="Arial,Noto Sans,Noto Sans Devanagari,Noto Sans Armenian" font-size="{font}" font-weight="700" fill="#f4f4e7">{headingtext}</text><rect x="50" y="{330 if mobile else 450}" width="{min(570,max(200,len(u['register'])*14))}" height="64" rx="5" fill="#d5f36b"/><text x="76" y="{371 if mobile else 491}" font-family="Arial,Noto Sans,Noto Sans Devanagari,Noto Sans Armenian" font-size="24" font-weight="700" fill="#12392c">{E(u['register'])}</text></svg>'''
-   (dest/f'{lang}-{form}.svg').write_text(svg)
 def main():
  if OUT.exists():shutil.rmtree(OUT)
  OUT.mkdir();shutil.copytree(ROOT/'public',OUT,dirs_exist_ok=True)
@@ -164,6 +163,4 @@ def main():
  (OUT/'404.html').write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 — Stake</title></head><body><h1>404</h1><a href="/en/">Stake</a></body></html>')
  (ROOT/'research/url-manifest.json').write_text(json.dumps(MANIFEST,ensure_ascii=False,indent=2))
  print(f'Built {len(MANIFEST)} localized pages across {len(UI)} locales')
-if __name__=='__main__':
- if '--banners' in sys.argv:banners()
- else:main()
+if __name__=='__main__':main()
