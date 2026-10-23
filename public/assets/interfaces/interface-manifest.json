@@ -1,0 +1,26 @@
+[
+  {
+    "entity": "sweet-bonanza",
+    "source": "https://stake.com/casino/games/pragmatic-play-sweet-bonanza",
+    "source_asset": "https://cdn.sanity.io/images/tdrhge4k/stake-com-production/35989e34659284d3319e180f70fb2f1a5ded1501-1904x1330.png",
+    "file": "assets/interfaces/sweet-bonanza.webp",
+    "dimensions": [
+      1400,
+      978
+    ],
+    "role": "official Stake editorial gameplay illustration; not an account screenshot",
+    "visually_verified": true
+  },
+  {
+    "entity": "wanted-dead-or-a-wild",
+    "source": "https://www.hacksawgaming.com/games/wanted-dead-or-a-wild",
+    "source_asset": "https://www-live.hacksawgaming.com/casino_thumbnails/1067_hero_DESKTOP.png",
+    "file": "assets/interfaces/wanted-dead-or-a-wild.webp",
+    "dimensions": [
+      1400,
+      856
+    ],
+    "role": "official developer press image showing game screen on laptop",
+    "visually_verified": true
+  }
+]

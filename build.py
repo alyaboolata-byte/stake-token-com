@@ -5,6 +5,8 @@ from locales import UI
 from content import COPY
 from games import GAMES,GAME_COPY
 from faq import FAQ
+from editorial import PAGES
+from game_editorial import LABELS,FACTS,SOURCES,EXTRA
 
 ROOT=Path(__file__).parent
 OUT=ROOT/'dist'
@@ -34,6 +36,17 @@ def cards(lang,subset=None):
  u=UI[lang];items=GAMES if subset is None else subset
  return '<div class="games">'+''.join(f'<article class="gamecard" data-game-name="{E(name+" "+provider)}"><a class="gamecover" href="{url(lang,"casino/games/"+slug)}"><img src="/assets/games/{slug}.webp" width="300" height="400" alt="{E(name)} — {E(provider)}" loading="lazy"></a><h3>{a(lang,"casino/games/"+slug,name)}</h3><p>{E(provider)}</p>{a(lang,"casino/games/"+slug,u["details"],"textlink")}{cta(u,cls="card-cta")}</article>' for slug,name,provider,cat in items)+'</div>'
 def paragraph(text):return '<p>'+E(text)+'</p>'
+def detail_blocks(lang,key):
+ parts=PAGES[lang][key].split('|')
+ return '<div class="steps">'+''.join(f'<section class="step"><span>{i:02d}</span>{paragraph(part)}</section>' for i,part in enumerate(parts,1))+'</div>'
+def facts_table(lang,items):
+ labels=LABELS[lang]
+ display={'game':UI[lang]['game'],'provider':UI[lang]['provider']}
+ rows=''.join('<tr><th>'+E(display.get(k,labels.get(k,k)))+'</th><td>'+E(str(v))+'</td></tr>' for k,v in items if v)
+ return '<div class="table-wrap"><table class="facts">'+rows+'</table></div>'
+def calculator(lang,odds='5'):
+ l=LABELS[lang]
+ return '<div class="calculator" data-calculator><h2>'+E(l['example'])+'</h2><div class="calc-grid"><label>'+E(l['stake'])+'<input type="number" min="0" step="0.01" value="20" data-stake></label><label>'+E(l['multiplier'])+'<input type="number" min="0" step="0.01" value="'+odds+'" data-multiplier></label><div><span>'+E(l['return'])+'</span><strong data-return>100.00</strong></div><div><span>'+E(l['profit'])+'</span><strong data-profit>80.00</strong></div></div></div>'
 def topic(lang,key):
  u=UI[lang];t=COPY[lang]
  return f'<article class="topic"><h3>{E(heading(u,key))}</h3>{paragraph(t[key])}{a(lang,ROUTES[key],u["details"],"textlink")}{cta(u,cls="card-cta")}</article>'
@@ -47,7 +60,8 @@ def faq(lang,keys):
  return '<section class="section faq"><h2>'+E(u['faq'])+'</h2>'+''.join('<details><summary>'+E(heading(u,k))+'</summary>'+paragraph(t[k])+a(lang,ROUTES[k],u['details'],'textlink')+'</details>' for k in keys)+'</section>'
 def header(lang,path):
  u=UI[lang]
- return '<a class="skip" href="#content">'+E(u['explore'])+'</a><header class="header"><div class="wrap header-inner"><a class="brand" href="'+url(lang)+'" aria-label="Stake"><img src="/assets/stake-logo.png" width="2025" height="1154" alt="Stake"></a><nav class="nav">'+''.join(a(lang,ROUTES[k],u[k]) for k in ['casino','sports','bonus','payments'])+'</nav><div class="actions">'+language(lang,path)+f'<a class="login small" href="{E(AFF)}" rel="sponsored noopener" target="_blank">{E(u["login"])}</a>'+cta(u)+'</div></div></header>'
+ mobile='<details class="mobile-menu"><summary aria-label="Menu">Menu</summary><nav>'+''.join(a(lang,ROUTES[k],heading(u,k)) for k in ['casino','sports','bonus','payments','registration','login','mirror','vip','app'])+'</nav></details>'
+ return '<a class="skip" href="#content">'+E(u['explore'])+'</a><header class="header"><div class="wrap header-inner"><a class="brand" href="'+url(lang)+'" aria-label="Stake"><img src="/assets/stake-logo.png" width="2025" height="1154" alt="Stake"></a><nav class="nav">'+''.join(a(lang,ROUTES[k],u[k]) for k in ['casino','sports','bonus','payments'])+'</nav><div class="actions">'+mobile+language(lang,path)+f'<a class="login small" href="{E(AFF)}" rel="sponsored noopener" target="_blank">{E(u["login"])}</a>'+cta(u)+'</div></div></header>'
 def footer(lang,path):
  u=UI[lang]
  groups=[['casino','high','fairness'],['sports','pulse','vip'],['registration','login','payments','mirror','app']]
@@ -81,33 +95,45 @@ def article(lang,path,name,lead,content,image=None):
  body='<div class="wrap"><nav class="crumb">'+a(lang,'','Stake')+' / '+E(name)+'</nav><header class="article-head"><h1>'+E(name)+'</h1>'+paragraph(lead)+'</header><div class="article-layout"><article class="article">'+content+'<div class="bottom-cta"><h2>'+E(u['register'])+'</h2>'+cta(u)+'</div></article><aside class="side">'+(f'<img src="{image}" alt="{E(name)}" width="300" height="400">' if image else '')+cta(u)+''.join(a(lang,ROUTES[k],heading(u,k)) for k in ['casino','payments','registration','vip','mirror'])+'</aside></div></div>'
  document(lang,path,name+' — Stake',name,lead,body)
 def category_page(lang,cat):
- u=UI[lang];t=COPY[lang];items=[g for g in GAMES if g[3]==cat]
- content='<h2>'+E(u['choose'])+'</h2>'+cards(lang,items)+'<h2>'+E(u['check'])+'</h2>'+''.join('<h3>'+E(g[1])+'</h3>'+paragraph(GAME_COPY[lang][g[0]]) for g in items)+'<h2>Provably Fair</h2>'+paragraph(t['fairness'])+'<h2>'+E(u['payments'])+'</h2>'+paragraph(t['payments'])
- article(lang,'casino/'+cat,catlabel(lang,cat),t['casino'],content)
+ u=UI[lang];t=COPY[lang];items=[g for g in GAMES if g[3]==cat];labels=LABELS[lang]
+ comparison=[]
+ for slug,name,provider,_ in items:
+  f=FACTS[slug]
+  comparison.append('<tr><td>'+a(lang,'casino/games/'+slug,name)+'</td><td>'+E(provider)+'</td><td>'+E(f.get('rtp','—'))+'</td><td>'+E(f.get('field') or f.get('rows') or f.get('features') or '—')+'</td></tr>')
+ table='<div class="table-wrap"><table><thead><tr><th>'+E(u['game'])+'</th><th>'+E(u['provider'])+'</th><th>RTP</th><th>'+E(labels['features'])+'</th></tr></thead><tbody>'+''.join(comparison)+'</tbody></table></div>'
+ content='<h2>'+E(u['choose'])+'</h2>'+paragraph(t['casino'])+table+cards(lang,items)+'<h2>'+E(u['check'])+'</h2>'+''.join('<section class="compact-review"><h3>'+E(g[1])+'</h3><p class="insight">'+E(EXTRA[lang][GAMES.index(g)])+'</p></section>' for g in items)
+ article(lang,'casino/'+cat,catlabel(lang,cat),PAGES[lang]['casino'].split('|')[0],content)
 def topic_page(lang,key):
- u=UI[lang];t=COPY[lang];name=heading(u,key)
+ u=UI[lang];t=COPY[lang];name=heading(u,key);labels=LABELS[lang]
  sets={'casino':['fairness','high'],'sports':['pulse','high'],'payments':['registration','login'],'registration':['login','payments'],'login':['mirror','registration'],'mirror':['login','app'],'bonus':['vip','registration'],'vip':['bonus','fairness'],'app':['login','mirror'],'pulse':['sports'],'high':['casino','fairness'],'fairness':['casino','high']}
- content=''
- if key=='casino':content=cards(lang)+''.join('<h2>'+E(catlabel(lang,k))+'</h2>'+a(lang,'casino/'+k,u['details'],'textlink') for k in CATEGORY)
- elif key=='pulse':content='<div class="table-wrap"><table><tr><th>Stake Pulse</th><th>Beat III</th></tr><tr><td>CS2</td><td>12–17.10.2026</td></tr><tr><td>USD</td><td>80 000</td></tr></table></div>'+a(lang,'esports/stake-pulse/beat-iii-2026','Stake Pulse Beat III — 2026','textlink')
- elif key=='high':content='<div class="table-wrap"><table><tr><th>'+E(u['game'])+'</th><th>'+E(u['check'])+'</th></tr>'+''.join('<tr><td>'+a(lang,'casino/games/'+g[0],g[1])+'</td><td>'+E(GAME_COPY[lang][g[0]])+'</td></tr>' for g in GAMES[:3])+'</table></div>'
- elif key=='sports':content='<div class="listlinks">'+a(lang,'esports/stake-pulse','Stake Pulse','pill')+'</div>'
- for k in sets[key]:content+='<h2>'+E(heading(u,k))+'</h2>'+paragraph(t[k])+a(lang,ROUTES[k],u['details'],'textlink')
+ content=detail_blocks(lang,key)
+ if key=='casino':content+='<h2>'+E(u['choose'])+'</h2>'+cards(lang)+''.join('<div class="category-link"><h3>'+E(catlabel(lang,k))+'</h3>'+a(lang,'casino/'+k,u['details'],'textlink')+'</div>' for k in CATEGORY)
+ elif key=='pulse':content+='<div class="table-wrap"><table><tr><th>Stake Pulse</th><td>Beat III</td></tr><tr><th>'+E(labels['version'])+'</th><td>12–17.10.2026</td></tr><tr><th>'+E(labels['features'])+'</th><td>16 teams · 80,000 USD · CS2</td></tr></table></div>'+a(lang,'esports/stake-pulse/beat-iii-2026','Stake Pulse Beat III — 2026','textlink')
+ elif key=='high':content+=calculator(lang,'5')+facts_table(lang,[(labels['example'],'20 × 5 = 100'),(labels['profit'],'100 − 20 = 80')])
+ elif key=='sports':content+=calculator(lang,'2.4')+'<div class="listlinks">'+a(lang,'esports/stake-pulse','Stake Pulse','pill')+'</div>'
+ elif key=='vip':content+='<h2>VIP thresholds</h2><div class="table-wrap"><table><tr><th>Bronze</th><td>10,000</td><th>Silver</th><td>50,000</td></tr><tr><th>Gold</th><td>100,000</td><th>Platinum I</th><td>250,000</td></tr><tr><th>Platinum II</th><td>500,000</td><th>Platinum III</th><td>1,000,000</td></tr><tr><th>Diamond I</th><td>25,000,000</td><th>Obsidian</th><td>1,000,000,000</td></tr></table></div>'
+ elif key=='payments':content+='<h2>'+E(u['check'])+'</h2><div class="table-wrap"><table><tr><th>BTC</th><td>Bitcoin</td></tr><tr><th>ETH</th><td>Ethereum / BSC</td></tr><tr><th>USDT</th><td>Ethereum / BSC / Polygon / Tron / Solana</td></tr><tr><th>USDC</th><td>Ethereum / BSC / Polygon / Solana</td></tr><tr><th>XRP</th><td>Ripple + destination tag</td></tr></table></div>'
  content+='<h2>'+E(u['related'])+'</h2><div class="listlinks">'+''.join(a(lang,ROUTES[k],heading(u,k),'pill') for k in sets[key])+'</div>'
  article(lang,ROUTES[key],('Stake '+name if 'Stake' not in name else name),t[key],content)
 def game_page(lang,g):
- slug,name,provider,cat=g;u=UI[lang];t=COPY[lang];copy=GAME_COPY[lang][slug]
- parts=re.split(r'(?<=[.!?।։])\s+',copy,maxsplit=1);lead=parts[0];copy=parts[1] if len(parts)>1 else ''
- content='<div class="game-info"><img src="/assets/games/'+slug+'.webp" alt="'+E(name)+'" width="300" height="400"><div><h2>'+E(u['how'])+'</h2>'+paragraph(copy)+'</div></div><div class="table-wrap"><table><tr><th>'+E(u['game'])+'</th><td>'+E(name)+'</td></tr><tr><th>'+E(u['provider'])+'</th><td>'+E(provider)+'</td></tr><tr><th>'+E(u['casino'])+'</th><td>'+a(lang,'casino/'+cat,catlabel(lang,cat))+'</td></tr></table></div><h2>'+E(u['check'])+'</h2>'+paragraph(t['high'])+'<h2>'+('Provably Fair' if cat=='originals' else E(u['casino']))+'</h2>'+paragraph(t['fairness'] if cat=='originals' else t['casino'])+'<h2>'+E(u['payments'])+'</h2>'+paragraph(t['payments'])+'<h2>'+E(u['related'])+'</h2>'+cards(lang,[x for x in GAMES if x[3]==cat and x[0]!=slug][:3])
- article(lang,'casino/games/'+slug,name+' — '+provider,lead,content)
+ slug,name,provider,cat=g;u=UI[lang];labels=LABELS[lang];copy=GAME_COPY[lang][slug];facts=FACTS[slug]
+ factrows=[('game',name),('provider',provider),('rtp',facts.get('rtp')),('field',facts.get('field')),('rows',facts.get('rows')),('risk',facts.get('risk')),('mines',facts.get('mines')),('numbers',facts.get('numbers')),('draw',facts.get('draw')),('selected',facts.get('selected')),('lines',facts.get('lines')),('symbols',facts.get('symbols')),('scatter',facts.get('scatter')),('free',facts.get('free')),('multiplier',facts.get('multiplier')),('settings',facts.get('settings')),('features',facts.get('features'))]
+ content='<div class="game-info"><img src="/assets/games/'+slug+'.webp" alt="'+E(name)+'" width="300" height="400"><div><h2>'+E(u['how'])+'</h2>'+paragraph(copy)+'<p class="insight">'+E(EXTRA[lang][GAMES.index(g)])+'</p></div></div>'+facts_table(lang,factrows)
+ if slug in ['sweet-bonanza','wanted-dead-or-a-wild']:
+  content+='<figure class="interface-shot"><img src="/assets/interfaces/'+slug+'.webp" alt="'+E(name)+' — '+E(labels['features'])+'" loading="lazy"><figcaption>'+E(labels['version'])+'</figcaption></figure>'
+ if slug in ['mines','dice','limbo']:content+=calculator(lang,'2')
+ content+='<section class="faq"><h2>'+E(u['faq'])+'</h2><details open><summary>'+E(name+' — '+labels['question'])+'</summary>'+paragraph(EXTRA[lang][GAMES.index(g)])+'</details></section><p class="source-note">'+E(labels['version'])+': '+f'<a href="{E(SOURCES[slug])}" rel="nofollow noopener" target="_blank">{E(labels["source"])}</a></p><h2>'+E(u['related'])+'</h2>'+cards(lang,[x for x in GAMES if x[3]==cat and x[0]!=slug][:3])
+ article(lang,'casino/games/'+slug,name+' — '+provider,copy,content,'/assets/games/'+slug+'.webp')
 def provider_page(lang,slug,name):
- u=UI[lang];t=COPY[lang];items=[g for g in GAMES if g[2]==name]
- content='<img src="/assets/providers/'+slug+'.webp" alt="'+E(name)+'" width="300" height="80"><h2>'+E(u['allgames'])+'</h2>'+cards(lang,items)+''.join('<h2>'+E(g[1])+'</h2>'+paragraph(GAME_COPY[lang][g[0]])+a(lang,'casino/games/'+g[0],u['details'],'textlink') for g in items)+'<h2>'+E(u['check'])+'</h2>'+paragraph(t['high'])
- article(lang,'providers/'+slug,name,t['casino'],content)
+ u=UI[lang];items=[g for g in GAMES if g[2]==name];labels=LABELS[lang]
+ rows=''.join('<tr><td>'+a(lang,'casino/games/'+g[0],g[1])+'</td><td>'+E(FACTS[g[0]].get('rtp','—'))+'</td><td>'+E(FACTS[g[0]].get('field') or FACTS[g[0]].get('features') or '—')+'</td></tr>' for g in items)
+ lead=name+': '+', '.join(g[1] for g in items)+'.'
+ content='<img class="provider-logo" src="/assets/providers/'+slug+'.webp" alt="'+E(name)+'" width="300" height="80"><h2>'+E(u['allgames'])+'</h2><div class="table-wrap"><table><tr><th>'+E(u['game'])+'</th><th>RTP</th><th>'+E(labels['features'])+'</th></tr>'+rows+'</table></div>'+cards(lang,items)+'<h2>'+E(u['check'])+'</h2><p>'+E(PAGES[lang]['casino'].split('|')[1])+'</p>'
+ article(lang,'providers/'+slug,name,lead,content)
 def beat_page(lang):
- u=UI[lang];t=COPY[lang]
- content='<div class="table-wrap"><table><tr><th>Stake Pulse</th><td>Beat III</td></tr><tr><th>CS2</th><td>12–17.10.2026</td></tr><tr><th>USD</th><td>80 000</td></tr></table></div><h2>'+E(u['sports'])+'</h2>'+paragraph(t['sports'])+'<h2>'+E(u['related'])+'</h2>'+a(lang,'esports/stake-pulse','Stake Pulse','textlink')
- article(lang,'esports/stake-pulse/beat-iii-2026','Stake Pulse Beat III — 2026',t['pulse'],content)
+ u=UI[lang];lead=PAGES[lang]['pulse'].split('|')[2]
+ content=detail_blocks(lang,'pulse')+'<div class="table-wrap"><table><tr><th>Series</th><td>Stake Pulse</td></tr><tr><th>Edition</th><td>Beat III</td></tr><tr><th>Game</th><td>Counter-Strike 2</td></tr><tr><th>Date</th><td>12–17 October 2026</td></tr><tr><th>Teams</th><td>16</td></tr><tr><th>Prize pool</th><td>80,000 USD</td></tr><tr><th>Match boundary</th><td>BO3 differs from a single-map market</td></tr></table></div><h2>'+E(u['related'])+'</h2>'+a(lang,'esports/stake-pulse','Stake Pulse','textlink')
+ article(lang,'esports/stake-pulse/beat-iii-2026','Stake Pulse Beat III — 2026',lead,content)
 def banners():
  dest=ROOT/'public/assets/banners';dest.mkdir(exist_ok=True)
  hero='data:image/png;base64,'+base64.b64encode((ROOT/'public/assets/hero-source.png').read_bytes()).decode()

@@ -19,3 +19,22 @@ LOCALES = {
 
 KEYS=['name','casino','sports','bonus','payments','register','login','explore','allgames','search','language','details','hero','intro','choose','about','deposit','faq','mobile','vip','account','pulse','high','registration','mirror','app','help','game','provider','how','check','related']
 UI={k:dict(zip(KEYS,v)) for k,v in LOCALES.items()}
+HERO={
+'en':'Stake Casino: games, sports and account access',
+'ru':'Stake Casino: игры, спорт, вход и зеркало',
+'pl':'Stake Casino: gry, sport i dostęp do konta',
+'pt':'Stake Casino: jogos, desporto e acesso à conta',
+'uk':'Stake Casino: ігри, спорт, вхід і доступ',
+'hi':'Stake Casino: गेम, खेल और अकाउंट एक्सेस',
+'uz':'Stake Casino: o‘yinlar, sport va hisobga kirish',
+'kk':'Stake Casino: ойындар, спорт және аккаунтқа кіру',
+'tg':'Stake Casino: бозиҳо, варзиш ва дастрасӣ',
+'de':'Stake Casino: Spiele, Sport und Kontozugang',
+'it':'Stake Casino: giochi, sport e accesso al conto',
+'es':'Stake Casino: juegos, deportes y acceso a la cuenta',
+'tr':'Stake Casino: oyunlar, spor ve hesap erişimi',
+'az':'Stake Casino: oyunlar, idman və hesaba giriş',
+'hy':'Stake Casino՝ խաղեր, սպորտ և հաշվի մուտք',
+'ro-MD':'Stake Casino: jocuri, sport și acces la cont',
+'fr':'Stake Casino : jeux, sport et accès au compte'}
+for locale,title in HERO.items():UI[locale]['hero']=title
