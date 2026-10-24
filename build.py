@@ -35,7 +35,7 @@ def url(lang,path=''):
 def a(lang,path,title,cls=''):
  return f'<a class="{cls}" href="{url(lang,path)}">{E(title)}</a>'
 def cta(u,label=None,cls=''):
- return f'<a class="btn {cls}" href="{E(AFF)}" rel="sponsored noopener" target="_blank">{E(label or u["register"])} <span aria-hidden="true">↗</span></a>'
+ return f'<a class="btn {cls}" href="{E(AFF)}" rel="sponsored noopener" target="_blank">{E(label or u["register"])}</a>'
 def heading(u,k):
  return {'fairness':'Provably Fair'}.get(k,u.get(k,k))
 def language(lang,path):
@@ -204,7 +204,7 @@ def main():
  (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+DOMAIN+'/sitemap.xml\n')
  root='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Stake</title><script>const supported='''+json.dumps(list(UI))+''';let locale='en';for(const raw of navigator.languages||[navigator.language]){let l=raw.toLowerCase();if(l==='en-us'){locale='us';break;}if(l==='en-ca'){locale='ca';break;}if(l==='en-au'){locale='au';break;}if(l.startsWith('ro')){locale='ro-MD';break;}let found=supported.find(x=>x.toLowerCase()===l)||supported.find(x=>x===l.split('-')[0]);if(found){locale=found;break;}}location.replace('/'+locale+'/');</script></head><body><a href="/en/">Stake</a></body></html>'''
  (OUT/'index.html').write_text(root)
- (OUT/'404.html').write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 — Stake</title></head><body><h1>404</h1><a href="/en/">Stake</a></body></html>')
+ (OUT/'404.html').write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 | Stake</title></head><body><h1>404</h1><a href="/en/">Stake</a></body></html>')
  (ROOT/'research/url-manifest.json').write_text(json.dumps(MANIFEST,ensure_ascii=False,indent=2))
  print(f'Built {len(MANIFEST)} localized pages across {len(UI)} locales')
 if __name__=='__main__':main()
