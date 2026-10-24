@@ -41,7 +41,7 @@ h3{font-size:20px}
 .language-panel,.mobile-menu nav{background:#1a2c38;border-color:var(--stake-line);box-shadow:0 14px 40px #0008}
 .language-panel a:hover,.language-panel a[aria-current]{background:#2f4553}
 .product-rail{position:fixed;z-index:30;left:0;top:0;bottom:0;width:var(--stake-rail);padding:86px 14px 18px;background:#1a2c38;border-right:1px solid var(--stake-line);display:flex;flex-direction:column;overflow:auto;box-shadow:2px 0 8px #0004}
-.product-rail:before{content:"Stake";position:absolute;top:18px;left:22px;font-size:27px;line-height:1;font-weight:850;font-style:italic;color:#fff;letter-spacing:-2px}
+.rail-brand{position:absolute;top:13px;left:20px;width:92px;height:48px;display:flex;align-items:center}.rail-brand img{width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(1)}
 .rail-section{border-top:1px solid #2f4553;padding:16px 0;display:flex;flex-direction:column;gap:4px}
 .rail-section a{display:block;padding:10px 12px;border-radius:4px;color:#d5dceb;font-size:13px;font-weight:650}
 .rail-section a:hover{background:#2f4553;color:#fff}
