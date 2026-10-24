@@ -25,7 +25,8 @@ for item in manifest:
  if len(h1s)!=1:issues.append([item['url'],'h1-count',len(h1s)])
  if canon!=[item['url']]:issues.append([item['url'],'canonical',canon])
  alts=[d for tag,d in page.tags if tag=='link' and d.get('rel')=='alternate']
- if len(alts)!=18:issues.append([item['url'],'hreflang-count',len(alts)])
+ expected_alts=(4 if not item.get('path') else 2) if item.get('cluster')=='geo' else 18
+ if len(alts)!=expected_alts:issues.append([item['url'],'hreflang-count',len(alts),expected_alts])
  for tag,d in page.tags:
   for attr in ['href','src','srcset']:
    value=d.get(attr)
@@ -36,14 +37,17 @@ for item in manifest:
     if not target.exists():issues.append([item['url'],'missing-target',value])
     if tag=='a' and '/assets/' not in value and not value.startswith('/'+lang+'/') and not d.get('hreflang') and 'footer' not in str(d):
      # Language links are explicit native-language links; other routes must preserve the current locale.
-     if not any(value.startswith('/'+x+'/') for x in ['en','ru','pl','pt','uk','hi','uz','kk','tg','de','it','es','tr','az','hy','ro-MD','fr']):issues.append([item['url'],'foreign-route',value])
+     allowed=['en','ru','pl','pt','uk','hi','uz','kk','tg','de','it','es','tr','az','hy','ro-MD','fr','us','ca','au']
+     if not any(value.startswith('/'+x+'/') for x in allowed):issues.append([item['url'],'foreign-route',value])
    if tag=='a' and value.startswith('http') and 'sponsored' in d.get('rel','').split():
     if value!='https://r1wbjhb.com/?p=xvb7':issues.append([item['url'],'affiliate-mismatch',value])
  for match in re.finditer(r'<script type="application/ld\+json">(.*?)</script>',raw):
   try:json.loads(match.group(1))
   except Exception as e:issues.append([item['url'],'jsonld',str(e)])
  if re.search('[\U0001f300-\U0001faff]',raw):issues.append([item['url'],'emoji'])
+ if '—' in raw or '–' in raw:issues.append([item['url'],'long-dash'])
  text=' '.join(page.text)
+ if any(re.search(r'\b([A-Za-z]{3,})\s+\1\b',node,re.I) for node in page.text):issues.append([item['url'],'adjacent-duplicate-word'])
  if 'Get offer' in text:issues.append([item['url'],'wrong-cta'])
  metrics.append({'url':item['url'],'words':len(text.split()),'h2':sum(t=='h2' for t,d in page.tags),'images':sum(t=='img' for t,d in page.tags),'tables':sum(t=='table' for t,d in page.tags),'links':sum(t=='a' for t,d in page.tags)})
  for tag,d in page.tags:

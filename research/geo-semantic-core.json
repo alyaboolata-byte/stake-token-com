@@ -1,0 +1,33 @@
+{
+  "scope": "stake-token.com",
+  "method": "Current SERP intent, official Stake product structure and query modifiers. Ahrefs volume data was unavailable on the connected plan, so no search volumes are asserted.",
+  "clusters": {
+    "US": {
+      "primary_page": "/us/",
+      "primary": ["stake us", "stake usa", "stake casino usa", "stake.us"],
+      "games": ["stake us casino", "stake us games", "stake originals usa", "stake plinko usa", "stake mines usa"],
+      "login": ["stake us login", "stake.us login", "stake casino login usa"],
+      "bonus": ["stake us bonus", "stake.us promotions", "stake us promo code"],
+      "mobile": ["stake us app", "stake.us mobile", "stake app usa"],
+      "availability": ["stake us states", "stake.us availability", "is stake available in my state"]
+    },
+    "CA": {
+      "primary_page": "/ca/",
+      "primary": ["stake canada", "stake casino canada", "stake canada login"],
+      "casino": ["stake online casino canada", "stake originals canada", "stake slots canada", "stake live casino canada"],
+      "login": ["stake login canada", "stake casino login canada", "stake account canada"],
+      "bonus": ["stake canada bonus", "stake promo code canada", "stake vip canada"],
+      "payments": ["stake canada deposit", "stake crypto canada", "stake withdrawal canada"],
+      "sports": ["stake sports canada", "stake sportsbook canada", "stake hockey betting", "stake basketball canada"]
+    },
+    "AU": {
+      "primary_page": "/au/",
+      "primary": ["stake australia", "stake casino australia", "stake australia login"],
+      "casino": ["stake online casino australia", "stake originals australia", "stake slots australia", "stake live casino australia"],
+      "login": ["stake login australia", "stake casino login australia", "stake account australia"],
+      "bonus": ["stake australia bonus", "stake promo code australia", "stake vip australia"],
+      "payments": ["stake australia deposit", "stake crypto australia", "stake withdrawal australia"],
+      "sports": ["stake sports australia", "stake sportsbook australia", "stake afl betting", "stake nbl betting"]
+    }
+  }
+}

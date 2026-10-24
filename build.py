@@ -7,6 +7,7 @@ from games import GAMES,GAME_COPY
 from faq import FAQ
 from editorial import PAGES
 from game_editorial import LABELS,FACTS,SOURCES,EXTRA
+from geo import GEO
 
 ROOT=Path(__file__).parent
 OUT=ROOT/'dist'
@@ -85,6 +86,7 @@ def document(lang,path,title,h1,description,body,kind='WebPage',faqdata=None):
  og=DOMAIN+'/assets/bonus-scene.webp'
  meta=f'<title>{E(title)}</title><meta name="description" content="{E(description)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{canonical}">{alternates}<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="Stake"><meta property="og:locale" content="{locales[lang]}"><meta property="og:image" content="{og}"><meta property="og:image:type" content="image/webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{E(u["hero"])}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(description)}"><meta name="twitter:image" content="{og}"><meta name="twitter:image:alt" content="{E(u["hero"])}">'+''.join(f'<meta property="og:locale:alternate" content="{v}">' for k,v in locales.items() if k!=lang)
  out='<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+meta+'<link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script><script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False).replace('</', '<' + chr(92) + '/')+'</script></head><body>'+header(lang,path)+'<main id="content">'+body+'</main>'+footer(lang,path)+'</body></html>'
+ out=out.replace('—','-').replace('–','-')
  dest=OUT/lang/path/'index.html';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(out)
  MANIFEST.append({'lang':lang,'path':path,'url':canonical,'title':title,'h1':h1,'description':description,'file':str(dest.relative_to(OUT))})
 def home(lang):
@@ -98,7 +100,8 @@ def home(lang):
  sport='<section class="wrap"><div class="sport-box"><div><h2>'+E(u['sports'])+'</h2>'+paragraph(t['sports'])+a(lang,'sports',u['details'],'textlink')+'</div><div><h3>Stake Pulse</h3>'+paragraph(t['pulse'])+a(lang,'esports/stake-pulse',u['details'],'textlink')+'</div></div></section>'
  topics='<section class="section wrap"><h2>'+E(u['about'])+'</h2><div class="topic-grid">'+''.join(topic(lang,k) for k in ['registration','login','payments','bonus','vip','app','mirror','high','fairness'])+'</div></section>'
  providers='<section class="section wrap"><h2>'+E(u['provider'])+'</h2>'+provider_cards(lang)+'</section>'
- body=hero+ribbon+casino+feature+slots+sport+topics+'<section class="wrap">'+promo(lang)+'</section>'+providers+'<section class="section wrap faq"><h2>'+E(u['faq'])+'</h2>'+''.join('<details><summary>'+E(q)+'</summary>'+paragraph(ans)+'</details>' for q,ans in FAQ[lang])+'</section>'
+ geos=geo_selector() if lang=='en' else ''
+ body=hero+ribbon+geos+casino+feature+slots+sport+topics+'<section class="wrap">'+promo(lang)+'</section>'+providers+'<section class="section wrap faq"><h2>'+E(u['faq'])+'</h2>'+''.join('<details><summary>'+E(q)+'</summary>'+paragraph(ans)+'</details>' for q,ans in FAQ[lang])+'</section>'
  document(lang,'','Stake — '+u['casino']+', '+u['sports']+' & Originals',u['hero'],u['intro'],body)
 def article(lang,path,name,lead,content,image=None):
  u=UI[lang]
@@ -144,6 +147,45 @@ def beat_page(lang):
  u=UI[lang];lead=PAGES[lang]['pulse'].split('|')[2]
  content=detail_blocks(lang,'pulse')+'<div class="table-wrap"><table><tr><th>Series</th><td>Stake Pulse</td></tr><tr><th>Edition</th><td>Beat III</td></tr><tr><th>Game</th><td>Counter-Strike 2</td></tr><tr><th>Date</th><td>12–17 October 2026</td></tr><tr><th>Teams</th><td>16</td></tr><tr><th>Prize pool</th><td>80,000 USD</td></tr><tr><th>Match boundary</th><td>BO3 differs from a single-map market</td></tr></table></div><h2>'+E(u['related'])+'</h2>'+a(lang,'esports/stake-pulse','Stake Pulse','textlink')
  article(lang,'esports/stake-pulse/beat-iii-2026','Stake Pulse Beat III — 2026',lead,content)
+
+GEO_SCREENS=['plinko','mines','dice','crash','limbo','keno']
+def gurl(geo,path=''):
+ return '/'+geo+'/'+(path.strip('/')+'/' if path else '')
+def geo_selector():
+ return '<section class="geo-selector wrap"><div><p class="eyebrow">Regional editions</p><h2>Choose your Stake region</h2><p>Dedicated pages for the United States, Canada and Australia use separate search intent, terminology and product context.</p></div><div class="geo-choice-grid">'+''.join('<a class="geo-choice geo-'+slug+'" href="'+gurl(slug)+'"><img src="'+data['flag']+'" alt="'+E(data['name'])+' flag" width="96" height="52"><span><strong>'+E(data['primary'])+'</strong><small>'+E(data['name'])+'</small></span></a>' for slug,data in GEO.items())+'</div></section>'
+def geo_switcher(active,path=''):
+ return '<div class="geo-switcher" aria-label="Country editions">'+''.join('<a href="'+gurl(slug,path if path in data['pages'] else '')+'"'+(' aria-current="page"' if slug==active else '')+'><img src="'+data['flag']+'" alt="'+E(data['short'])+'" width="44" height="24"><span>'+E(data['short'])+'</span></a>' for slug,data in GEO.items())+'</div>'
+def geo_header(geo,path):
+ data=GEO[geo]
+ nav='<nav class="nav geo-nav">'+''.join('<a href="'+gurl(geo,slug)+'">'+E(label)+'</a>' for slug,label in data['nav'])+'</nav>'
+ return '<a class="skip" href="#content">Skip to content</a><header class="header"><div class="wrap header-inner"><a class="brand" href="'+gurl(geo)+'" aria-label="Stake"><img src="/assets/stake-logo.png" width="2025" height="1154" alt="Stake"></a>'+nav+'<div class="actions"><a class="region-pill" href="'+gurl(geo)+'"><img src="'+data['flag']+'" alt="" width="34" height="18"><span>'+E(data['short'])+'</span></a><a class="login small" href="'+E(AFF)+'" rel="sponsored noopener" target="_blank">Sign in</a>'+cta(UI['en'])+'</div></div></header>'
+def geo_footer(geo,path):
+ data=GEO[geo]
+ return '<footer class="footer geo-footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="'+gurl(geo)+'"><img src="/assets/stake-logo.png" alt="Stake" width="2025" height="1154"></a><p>stake-token.com</p></div><div><h3>'+E(data['primary'])+'</h3>'+''.join('<a href="'+gurl(geo,slug)+'">'+E(label)+'</a>' for slug,label in data['nav'])+'</div><div><h3>English guides</h3><a href="/en/casino/">Stake Casino</a><a href="/en/casino/originals/">Stake Originals</a><a href="/en/sports/">Stake Sports</a></div><div><h3>Country editions</h3>'+''.join('<a href="'+gurl(slug)+'">'+E(item['primary'])+'</a>' for slug,item in GEO.items())+'</div></div>'+geo_switcher(geo,path)+'</div></footer>'
+def geo_document(geo,path,page,body):
+ data=GEO[geo];canonical=DOMAIN+gurl(geo,path)
+ if not path:
+  alternates=''.join('<link rel="alternate" hreflang="'+item['hreflang']+'" href="'+DOMAIN+gurl(slug)+'">' for slug,item in GEO.items())+'<link rel="alternate" hreflang="x-default" href="'+DOMAIN+'/en/">'
+ else:
+  alternates='<link rel="alternate" hreflang="'+data['hreflang']+'" href="'+canonical+'"><link rel="alternate" hreflang="x-default" href="'+DOMAIN+'/en/">'
+ schema=[{'@context':'https://schema.org','@type':'WebPage','name':page['h1'],'description':page['description'],'url':canonical,'inLanguage':data['hreflang'],'isPartOf':{'@type':'WebSite','name':'Stake','url':DOMAIN+'/en/'}},{'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':data['primary'],'item':DOMAIN+gurl(geo)},{'@type':'ListItem','position':2,'name':page['h1'],'item':canonical}]}]
+ og=DOMAIN+'/assets/bonus-scene.webp'
+ meta='<title>'+E(page['title'])+'</title><meta name="description" content="'+E(page['description'])+'"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="'+canonical+'">'+alternates+'<meta property="og:title" content="'+E(page['title'])+'"><meta property="og:description" content="'+E(page['description'])+'"><meta property="og:type" content="website"><meta property="og:url" content="'+canonical+'"><meta property="og:site_name" content="Stake"><meta property="og:locale" content="'+data['hreflang'].replace('-','_')+'"><meta property="og:image" content="'+og+'"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+E(page['title'])+'"><meta name="twitter:description" content="'+E(page['description'])+'"><meta name="twitter:image" content="'+og+'">'
+ out='<!doctype html><html lang="'+data['hreflang']+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+meta+'<link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script><script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False).replace('</','<'+chr(92)+'/')+'</script></head><body class="geo-document geo-'+geo+'">'+geo_header(geo,path)+'<main id="content">'+body+'</main>'+geo_footer(geo,path)+'</body></html>'
+ out=out.replace('—','-').replace('–','-')
+ dest=OUT/geo/path/'index.html';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(out)
+ MANIFEST.append({'lang':data['hreflang'],'cluster':'geo','geo':geo,'path':path,'url':canonical,'title':page['title'],'h1':page['h1'],'description':page['description'],'file':str(dest.relative_to(OUT))})
+def geo_page(geo,path,page):
+ data=GEO[geo];screen=GEO_SCREENS[list(data['pages']).index(path)%len(GEO_SCREENS)]
+ hero='<section class="geo-hero"><img class="geo-hero-art" src="'+INTERFACE_IMAGES[screen]+'" alt="Real English Stake '+E(screen.title())+' interface" fetchpriority="high"><div class="wrap geo-hero-copy"><div class="geo-kicker"><img src="'+data['flag']+'" alt="'+E(data['name'])+' flag" width="72" height="39"><span>'+E(data['name'])+' edition</span></div><img class="geo-stake-mark" src="/assets/stake-logo.png" alt="Stake" width="2025" height="1154"><h1>'+E(page['h1'])+'</h1>'+paragraph(page['lead'])+'<div class="hero-cta">'+cta(UI['en'])+'<a class="btn secondary" href="/en/casino/originals/">View Stake Originals</a></div></div></section>'
+ nav='<section class="geo-local-nav wrap"><p class="eyebrow">'+E(data['primary'])+'</p><nav>'+''.join('<a href="'+gurl(geo,slug)+'"'+(' aria-current="page"' if slug==path else '')+'>'+E(label)+'</a>' for slug,label in data['nav'])+'</nav></section>'
+ sections='<section class="section wrap geo-copy"><div class="geo-copy-main">'+''.join('<section><h2>'+E(title)+'</h2>'+paragraph(copy)+'</section>' for title,copy in page['sections'])+'</div><aside><img src="'+INTERFACE_IMAGES[GEO_SCREENS[(list(data['pages']).index(path)+1)%len(GEO_SCREENS)]]+'" alt="Real English Stake game screen" width="1194" height="685"><div class="geo-aside-brand"><img src="/assets/stake-logo.png" alt="Stake" width="2025" height="1154"><p>'+E(data['primary'])+'</p></div>'+geo_switcher(geo,path)+'</aside></section>'
+ screens='<section class="section feature"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Real English interfaces</p><h2>Inside Stake Originals</h2><p>These are authentic game screens, not generated charts or decorative mockups.</p></div><a class="textlink" href="/en/casino/originals/">All Originals</a></div><div class="screen-grid">'+''.join('<figure><a href="/en/casino/games/'+slug+'/"><img src="'+INTERFACE_IMAGES[slug]+'" alt="Stake '+slug.title()+' English interface" loading="lazy"></a><figcaption><strong>'+slug.title()+'</strong><span>Stake Originals</span></figcaption></figure>' for slug in GEO_SCREENS[:(6 if not path else 3)])+'</div></div></section>'
+ related='<section class="section wrap"><div class="section-head"><div><p class="eyebrow">'+E(data['name'])+'</p><h2>Continue with the right section</h2></div></div><div class="geo-card-grid">'+''.join('<a href="'+gurl(geo,slug)+'"><span>'+E(label)+'</span><small>'+E(data['primary'])+'</small></a>' for slug,label in data['nav'] if slug!=path)+'</div></section>'
+ faq=''
+ if page.get('faq'):
+  faq='<section class="section wrap faq"><h2>Questions about '+E(data['primary'])+'</h2>'+''.join('<details><summary>'+E(q)+'</summary>'+paragraph(a)+'</details>' for q,a in page['faq'])+'</section>'
+ geo_document(geo,path,page,hero+nav+sections+screens+related+faq)
 def main():
  if OUT.exists():shutil.rmtree(OUT)
  OUT.mkdir();shutil.copytree(ROOT/'public',OUT,dirs_exist_ok=True)
@@ -154,11 +196,13 @@ def main():
   for g in GAMES:game_page(lang,g)
   for slug,name in PROVIDERS.items():provider_page(lang,slug,name)
   beat_page(lang)
+ for geo,data in GEO.items():
+  for path,page in data['pages'].items():geo_page(geo,path,page)
  urls=[x['url'] for x in MANIFEST]
  sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+E(x)+'</loc></url>' for x in urls)+'</urlset>'
  (OUT/'sitemap.xml').write_text(sitemap)
  (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+DOMAIN+'/sitemap.xml\n')
- root='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Stake</title><script>const supported='''+json.dumps(list(UI))+''';let locale='en';for(const raw of navigator.languages||[navigator.language]){let l=raw.toLowerCase();if(l.startsWith('ro')){locale='ro-MD';break;}let found=supported.find(x=>x.toLowerCase()===l)||supported.find(x=>x===l.split('-')[0]);if(found){locale=found;break;}}location.replace('/'+locale+'/');</script></head><body><a href="/en/">Stake</a></body></html>'''
+ root='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Stake</title><script>const supported='''+json.dumps(list(UI))+''';let locale='en';for(const raw of navigator.languages||[navigator.language]){let l=raw.toLowerCase();if(l==='en-us'){locale='us';break;}if(l==='en-ca'){locale='ca';break;}if(l==='en-au'){locale='au';break;}if(l.startsWith('ro')){locale='ro-MD';break;}let found=supported.find(x=>x.toLowerCase()===l)||supported.find(x=>x===l.split('-')[0]);if(found){locale=found;break;}}location.replace('/'+locale+'/');</script></head><body><a href="/en/">Stake</a></body></html>'''
  (OUT/'index.html').write_text(root)
  (OUT/'404.html').write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 — Stake</title></head><body><h1>404</h1><a href="/en/">Stake</a></body></html>')
  (ROOT/'research/url-manifest.json').write_text(json.dumps(MANIFEST,ensure_ascii=False,indent=2))
