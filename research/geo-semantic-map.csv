@@ -1,0 +1,52 @@
+geo,query,intent,target,supporting_terms,required_blocks,volume_status
+US,stake,brand,/us/,stake casino USA;stake us;stake usa,product model;games;login;rewards;redemption,not measured - Ahrefs plan unavailable
+US,stake casino,navigational,/us/,stake casino USA;stake us casino;social casino,GC vs SC;catalogue;account routes,not measured
+US,stake casino USA,brand regional,/us/,stake USA casino;stake social casino,eligibility;mobile;rewards;redemption,not measured
+US,stake us games,game discovery,/us/games/,stake originals USA;stake slots;stake live casino,Originals;slots;live tables;rules,not measured
+US,stake us login,account access,/us/login/,stake login USA;stake us sign in;stake password reset,credentials;recovery;2FA,not measured
+US,stake us register,registration,/us/registration/,stake us sign up;stake account USA,eligibility;form;email;identity,not measured
+US,stake us bonus,promotions,/us/bonus/,stake us promo code;stake daily bonus;stake bonus drop,daily claim;drop code;expiry;qualification,not measured
+US,stake us app,mobile,/us/app/,stake us Android;stake us iPhone;stake mobile casino,browser;shortcut;download identity,not measured
+US,stake us redeem,prize redemption,/us/withdrawals/,stake cash redemption;stake us cash out;stake withdrawal USA,eligible SC;Wallet Redeem;method;status,not measured
+US,stake us verification,identity,/us/verification/,stake us KYC;stake us identity check,identity;email;location;documents,not measured
+US,stake us states,availability,/us/availability/,stake us restricted states;stake us available states,state terms;residence;travel;access,not measured
+US,stake us support,account help,/us/support/,stake us customer service;stake us missing reward,case reference;payment tracing;recovery,not measured
+US,stake plinko USA,game,/en/casino/games/plinko/,stake plinko risk;stake plinko RTP,rows;risk;RTP;GC/SC,not measured
+US,stake mines USA,game,/en/casino/games/mines/,stake mines rules;stake mines RTP,grid;mine count;probability;GC/SC,not measured
+US,stake dice USA,game,/en/casino/games/dice/,stake dice chance;stake dice RTP,target;multiplier;chance;GC/SC,not measured
+US,stake crash USA,game,/en/casino/games/crash/,stake crash auto cashout,round;cashout;RTP;GC/SC,not measured
+US,stake limbo USA,game,/en/casino/games/limbo/,stake limbo multiplier,target;payout;RTP;GC/SC,not measured
+US,stake keno USA,game,/en/casino/games/keno/,stake keno numbers;stake keno risk,selection;draw;paytable;GC/SC,not measured
+CA,stake Canada,brand regional,/ca/,stake casino Canada;stake Canada official site,availability;catalogue;CAD;Interac;sports;account,not measured
+CA,stake casino Canada,casino,/ca/casino/,stake Canada slots;stake Canada originals;live casino Canada,categories;mechanics;paytables,not measured
+CA,stake Canada login,account access,/ca/login/,stake sign in Canada;stake Canada password reset,credentials;2FA;recovery,not measured
+CA,stake Canada registration,registration,/ca/registration/,stake Canada sign up;stake create account Canada,province;identity;email;wallet setup,not measured
+CA,stake Canada bonus,promotions,/ca/bonus/,stake promo code Canada;stake Canada VIP;stake rakeback,activation;eligibility;VIP distinctions,not measured
+CA,stake Interac,deposits,/ca/payments/,stake CAD deposit;stake Canada deposit;stake crypto deposit,CAD activation;method;network;confirmations,not measured
+CA,stake Canada withdrawal,withdrawal,/ca/withdrawals/,stake Interac withdrawal;stake CAD withdrawal;stake withdrawal time,prior method;identity;emails;business days,not measured
+CA,stake Canada app,mobile,/ca/app/,stake Canada iPhone;stake Canada Android,browser;publisher;CAD controls;timezone,not measured
+CA,stake Canada verification,identity,/ca/verification/,stake Canada KYC;stake ID verification,accepted evidence;identity;review;cashier stages,not measured
+CA,stake Ontario,availability,/ca/availability/,stake Alberta;stake Canada available provinces,prohibited provinces;location;account checks,not measured
+CA,stake sports Canada,sports,/ca/sports/,stake NHL;stake NBA;stake hockey betting;stake CFL,regulation vs overtime;period;moneyline;accepted odds,not measured
+CA,stake plinko Canada,game,/en/casino/games/plinko/,stake plinko rules Canada,controls;RTP;wallet asset vs CAD,not measured
+CA,stake mines Canada,game,/en/casino/games/mines/,stake mines risk Canada,grid;probability;RTP;regional account,not measured
+CA,stake dice Canada,game,/en/casino/games/dice/,stake dice rules Canada,chance;target;RTP;CAD context,not measured
+CA,stake crash Canada,game,/en/casino/games/crash/,stake crash rules Canada,cashout;RTP;wallet unit,not measured
+CA,stake limbo Canada,game,/en/casino/games/limbo/,stake limbo target Canada,multiplier;RTP;account context,not measured
+CA,stake keno Canada,game,/en/casino/games/keno/,stake keno paytable Canada,draw;selection;RTP;wallet context,not measured
+AU,stake casino Australia,brand regional,/au/,stake Australia casino;stake casino AU,availability;product identity;games;account;payments,not measured
+AU,stake Australia available,availability,/au/availability/,is stake available in Australia;stake blocked Australia;stake mirror Australia,terms;location;no bypass claims,not measured
+AU,stake Australia login,account access,/au/login/,stake casino login Australia;stake account Australia,existing account;recovery;location distinction,not measured
+AU,stake casino app Australia,mobile identity,/au/app/,stake casino iPhone Australia;stake Android Australia;stake investing app,developer;category;casino vs brokerage,not measured
+AU,stake Australia register,registration eligibility,/au/registration/,stake casino sign up Australia,form vs eligibility;account history;referral scope,not measured
+AU,stake Australia verification,identity,/au/verification/,stake KYC Australia;stake account review,identity vs location;secure evidence;existing requests,not measured
+AU,stake Australia payments,existing balance,/au/payments/,stake AUD deposit;stake Australia withdrawal,AUD display vs availability;transaction reference;support,not measured
+AU,stake Australia bonus,promotion eligibility,/au/bonus/,stake promo code Australia;stake VIP Australia,international vs US tokens;regional eligibility,not measured
+AU,stake casino games Australia,game research,/au/casino/,stake originals Australia;stake slots Australia,mechanics;catalogue;no local access promise,not measured
+AU,stake AFL,sports research,/au/sports/,stake NBL;stake cricket Australia;stake Australian sports,competition country vs customer availability;market boundaries,not measured
+AU,stake plinko Australia,game research,/en/casino/games/plinko/,stake plinko rules Australia,rows;risk;RTP;availability,not measured
+AU,stake mines Australia,game research,/en/casino/games/mines/,stake mines rules Australia,grid;probability;availability,not measured
+AU,stake dice Australia,game research,/en/casino/games/dice/,stake dice odds Australia,chance;multiplier;availability,not measured
+AU,stake crash Australia,game research,/en/casino/games/crash/,stake crash auto cashout Australia,cashout;RTP;availability,not measured
+AU,stake limbo Australia,game research,/en/casino/games/limbo/,stake limbo multiplier Australia,target;RTP;availability,not measured
+AU,stake keno Australia,game research,/en/casino/games/keno/,stake keno numbers Australia,draw;paytable;availability,not measured
