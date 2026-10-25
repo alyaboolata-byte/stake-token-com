@@ -88,6 +88,8 @@ def footer(lang,path):
  return '<footer class="footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="'+url(lang)+'"><img src="/assets/stake-logo.png" alt="Stake" width="2025" height="1154"></a><p>stake-token.com</p></div>'+''.join('<div><h3>'+E(heading(u,g[0]))+'</h3>'+''.join(a(lang,ROUTES[k],heading(u,k)) for k in g)+'</div>' for g in groups)+'</div><div class="footer-languages">'+''.join(a(l,path,v['name']) for l,v in UI.items())+'</div></div></footer>'
 def document(lang,path,title,h1,description,body,kind='WebPage',faqdata=None):
  u=UI[lang];canonical=DOMAIN+url(lang,path)
+ title=f'{title} | {u["name"]}'
+ description=f'{description} ({u["name"]})'
  if path:description=h1+'. '+description
  alternates=''.join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN+url(l,path)}">' for l in UI)+f'<link rel="alternate" hreflang="x-default" href="{DOMAIN+url("en",path)}">'
  for g,d in GEO.items():
