@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 13930)
+Total output lines: 1344
+
 {
   "pages": 558,
   "regional_pages": 31,
@@ -406,376 +409,7 @@
         "https://stake-token.com/uk/esports/stake-pulse/beat-iii-2026/",
         "https://stake-token.com/hi/esports/stake-pulse/beat-iii-2026/",
         "https://stake-token.com/uz/esports/stake-pulse/beat-iii-2026/",
-        "https://stake-token.com/kk/esports/stake-pulse/beat-iii-2026/",
-        "https://stake-token.com/tg/esports/stake-pulse/beat-iii-2026/",
-        "https://stake-token.com/de/esports/stake-pulse/beat-iii-2026/",
-        "https://stake-token.com/it/esports/stake-pulse/beat-iii-2026/",
-        "https://stake-token.com/es/esports/stake-pulse/beat-iii-2026/",
-        "https://stake-token.com/tr/esports/stake-pulse/beat-iii-2026/",
-        "https://stake-token.com/az/esports/stake-pulse/beat-iii-2026/",
-        "https://stake-token.com/hy/esports/stake-pulse/beat-iii-2026/",
-        "https://stake-token.com/ro-MD/esports/stake-pulse/beat-iii-2026/",
-        "https://stake-token.com/fr/esports/stake-pulse/beat-iii-2026/"
-      ]
-    },
-    {
-      "field": "h1",
-      "urls": [
-        "https://stake-token.com/ru/casino/",
-        "https://stake-token.com/uk/casino/",
-        "https://stake-token.com/kk/casino/",
-        "https://stake-token.com/tg/casino/"
-      ]
-    },
-    {
-      "field": "h1",
-      "urls": [
-        "https://stake-token.com/ru/sports/",
-        "https://stake-token.com/uk/sports/",
-        "https://stake-token.com/kk/sports/"
-      ]
-    },
-    {
-      "field": "h1",
-      "urls": [
-        "https://stake-token.com/ru/vip/",
-        "https://stake-token.com/uk/vip/"
-      ]
-    },
-    {
-      "field": "h1",
-      "urls": [
-        "https://stake-token.com/ru/casino/live/",
-        "https://stake-token.com/uk/casino/live/"
-      ]
-    },
-    {
-      "field": "h1",
-      "urls": [
-        "https://stake-token.com/pl/sports/",
-        "https://stake-token.com/uz/sports/",
-        "https://stake-token.com/de/sports/",
-        "https://stake-token.com/it/sports/",
-        "https://stake-token.com/ro-MD/sports/",
-        "https://stake-token.com/fr/sports/"
-      ]
-    },
-    {
-      "field": "h1",
-      "urls": [
-        "https://stake-token.com/uz/casino/",
-        "https://stake-token.com/az/casino/"
-      ]
-    },
-    {
-      "field": "h1",
-      "urls": [
-        "https://stake-token.com/uz/bonus/",
-        "https://stake-token.com/tr/bonus/",
-        "https://stake-token.com/az/bonus/"
-      ]
-    },
-    {
-      "field": "h1",
-      "urls": [
-        "https://stake-token.com/uz/vip/",
-        "https://stake-token.com/az/vip/"
-      ]
-    },
-    {
-      "field": "h1",
-      "urls": [
-        "https://stake-token.com/uz/casino/slots/",
-        "https://stake-token.com/tr/casino/slots/",
-        "https://stake-token.com/az/casino/slots/"
-      ]
-    },
-    {
-      "field": "h1",
-      "urls": [
-        "https://stake-token.com/it/bonus/",
-        "https://stake-token.com/fr/bonus/"
-      ]
-    },
-    {
-      "field": "h1",
-      "urls": [
-        "https://stake-token.com/it/vip/",
-        "https://stake-token.com/es/vip/",
-        "https://stake-token.com/ro-MD/vip/",
-        "https://stake-token.com/fr/vip/"
-      ]
-    },
-    {
-      "field": "title",
-      "urls": [
-        "https://stake-token.com/en/casino/",
-        "https://stake-token.com/pt/casino/",
-        "https://stake-token.com/de/casino/",
-        "https://stake-token.com/es/casino/",
-        "https://stake-token.com/tr/casino/",
-        "https://stake-token.com/fr/casino/"
-      ]
-    },
-    {
-      "field": "title",
-      "urls": [
-        "https://stake-token.com/en/esports/stake-pulse/",
-        "https://stake-token.com/ru/esports/stake-pulse/",
-        "https://stake-token.com/pl/esports/stake-pulse/",
-        "https://stake-token.com/pt/esports/stake-pulse/",
-        "https://stake-token.com/uk/esports/stake-pulse/",
-        "https://stake-token.com/hi/esports/stake-pulse/",
-        "https://stake-token.com/uz/esports/stake-pulse/",
-        "https://stake-token.com/kk/esports/stake-pulse/",
-        "https://stake-token.com/tg/esports/stake-pulse/",
-        "https://stake-token.com/de/esports/stake-pulse/",
-        "https://stake-token.com/it/esports/stake-pulse/",
-        "https://stake-token.com/es/esports/stake-pulse/",
-        "https://stake-token.com/tr/esports/stake-pulse/",
-        "https://stake-token.com/az/esports/stake-pulse/",
-        "https://stake-token.com/hy/esports/stake-pulse/",
-        "https://stake-token.com/ro-MD/esports/stake-pulse/",
-        "https://stake-token.com/fr/esports/stake-pulse/"
-      ]
-    },
-    {
-      "field": "title",
-      "urls": [
-        "https://stake-token.com/en/casino/provably-fair/",
-        "https://stake-token.com/ru/casino/provably-fair/",
-        "https://stake-token.com/pl/casino/provably-fair/",
-        "https://stake-token.com/pt/casino/provably-fair/",
-        "https://stake-token.com/uk/casino/provably-fair/",
-        "https://stake-token.com/hi/casino/provably-fair/",
-        "https://stake-token.com/uz/casino/provably-fair/",
-        "https://stake-token.com/kk/casino/provably-fair/",
-        "https://stake-token.com/tg/casino/provably-fair/",
-        "https://stake-token.com/de/casino/provably-fair/",
-        "https://stake-token.com/it/casino/provably-fair/",
-        "https://stake-token.com/es/casino/provably-fair/",
-        "https://stake-token.com/tr/casino/provably-fair/",
-        "https://stake-token.com/az/casino/provably-fair/",
-        "https://stake-token.com/hy/casino/provably-fair/",
-        "https://stake-token.com/ro-MD/casino/provably-fair/",
-        "https://stake-token.com/fr/casino/provably-fair/"
-      ]
-    },
-    {
-      "field": "title",
-      "urls": [
-        "https://stake-token.com/en/casino/originals/",
-        "https://stake-token.com/ru/casino/originals/",
-        "https://stake-token.com/pl/casino/originals/",
-        "https://stake-token.com/pt/casino/originals/",
-        "https://stake-token.com/uk/casino/originals/",
-        "https://stake-token.com/hi/casino/originals/",
-        "https://stake-token.com/uz/casino/originals/",
-        "https://stake-token.com/kk/casino/originals/",
-        "https://stake-token.com/tg/casino/originals/",
-        "https://stake-token.com/de/casino/originals/",
-        "https://stake-token.com/it/casino/originals/",
-        "https://stake-token.com/es/casino/originals/",
-        "https://stake-token.com/tr/casino/originals/",
-        "https://stake-token.com/az/casino/originals/",
-        "https://stake-token.com/hy/casino/originals/",
-        "https://stake-token.com/ro-MD/casino/originals/",
-        "https://stake-token.com/fr/casino/originals/"
-      ]
-    },
-    {
-      "field": "title",
-      "urls": [
-        "https://stake-token.com/en/casino/slots/",
-        "https://stake-token.com/pt/casino/slots/",
-        "https://stake-token.com/de/casino/slots/"
-      ]
-    },
-    {
-      "field": "title",
-      "urls": [
-        "https://stake-token.com/en/casino/games/plinko/",
-        "https://stake-token.com/ru/casino/games/plinko/",
-        "https://stake-token.com/pl/casino/games/plinko/",
-        "https://stake-token.com/pt/casino/games/plinko/",
-        "https://stake-token.com/uk/casino/games/plinko/",
-        "https://stake-token.com/hi/casino/games/plinko/",
-        "https://stake-token.com/uz/casino/games/plinko/",
-        "https://stake-token.com/kk/casino/games/plinko/",
-        "https://stake-token.com/tg/casino/games/plinko/",
-        "https://stake-token.com/de/casino/games/plinko/",
-        "https://stake-token.com/it/casino/games/plinko/",
-        "https://stake-token.com/es/casino/games/plinko/",
-        "https://stake-token.com/tr/casino/games/plinko/",
-        "https://stake-token.com/az/casino/games/plinko/",
-        "https://stake-token.com/hy/casino/games/plinko/",
-        "https://stake-token.com/ro-MD/casino/games/plinko/",
-        "https://stake-token.com/fr/casino/games/plinko/"
-      ]
-    },
-    {
-      "field": "title",
-      "urls": [
-        "https://stake-token.com/en/casino/games/mines/",
-        "https://stake-token.com/ru/casino/games/mines/",
-        "https://stake-token.com/pl/casino/games/mines/",
-        "https://stake-token.com/pt/casino/games/mines/",
-        "https://stake-token.com/uk/casino/games/mines/",
-        "https://stake-token.com/hi/casino/games/mines/",
-        "https://stake-token.com/uz/casino/games/mines/",
-        "https://stake-token.com/kk/casino/games/mines/",
-        "https://stake-token.com/tg/casino/games/mines/",
-        "https://stake-token.com/de/casino/games/mines/",
-        "https://stake-token.com/it/casino/games/mines/",
-        "https://stake-token.com/es/casino/games/mines/",
-        "https://stake-token.com/tr/casino/games/mines/",
-        "https://stake-token.com/az/casino/games/mines/",
-        "https://stake-token.com/hy/casino/games/mines/",
-        "https://stake-token.com/ro-MD/casino/games/mines/",
-        "https://stake-token.com/fr/casino/games/mines/"
-      ]
-    },
-    {
-      "field": "title",
-      "urls": [
-        "https://stake-token.com/en/casino/games/dice/",
-        "https://stake-token.com/ru/casino/games/dice/",
-        "https://stake-token.com/pl/casino/games/dice/",
-        "https://stake-token.com/pt/casino/games/dice/",
-        "https://stake-token.com/uk/casino/games/dice/",
-        "https://stake-token.com/hi/casino/games/dice/",
-        "https://stake-token.com/uz/casino/games/dice/",
-        "https://stake-token.com/kk/casino/games/dice/",
-        "https://stake-token.com/tg/casino/games/dice/",
-        "https://stake-token.com/de/casino/games/dice/",
-        "https://stake-token.com/it/casino/games/dice/",
-        "https://stake-token.com/es/casino/games/dice/",
-        "https://stake-token.com/tr/casino/games/dice/",
-        "https://stake-token.com/az/casino/games/dice/",
-        "https://stake-token.com/hy/casino/games/dice/",
-        "https://stake-token.com/ro-MD/casino/games/dice/",
-        "https://stake-token.com/fr/casino/games/dice/"
-      ]
-    },
-    {
-      "field": "title",
-      "urls": [
-        "https://stake-token.com/en/casino/games/crash/",
-        "https://stake-token.com/ru/casino/games/crash/",
-        "https://stake-token.com/pl/casino/games/crash/",
-        "https://stake-token.com/pt/casino/games/crash/",
-        "https://stake-token.com/uk/casino/games/crash/",
-        "https://stake-token.com/hi/casino/games/crash/",
-        "https://stake-token.com/uz/casino/games/crash/",
-        "https://stake-token.com/kk/casino/games/crash/",
-        "https://stake-token.com/tg/casino/games/crash/",
-        "https://stake-token.com/de/casino/games/crash/",
-        "https://stake-token.com/it/casino/games/crash/",
-        "https://stake-token.com/es/casino/games/crash/",
-        "https://stake-token.com/tr/casino/games/crash/",
-        "https://stake-token.com/az/casino/games/crash/",
-        "https://stake-token.com/hy/casino/games/crash/",
-        "https://stake-token.com/ro-MD/casino/games/crash/",
-        "https://stake-token.com/fr/casino/games/crash/"
-      ]
-    },
-    {
-      "field": "title",
-      "urls": [
-        "https://stake-token.com/en/casino/games/limbo/",
-        "https://stake-token.com/ru/casino/games/limbo/",
-        "https://stake-token.com/pl/casino/games/limbo/",
-        "https://stake-token.com/pt/casino/games/limbo/",
-        "https://stake-token.com/uk/casino/games/limbo/",
-        "https://stake-token.com/hi/casino/games/limbo/",
-        "https://stake-token.com/uz/casino/games/limbo/",
-        "https://stake-token.com/kk/casino/games/limbo/",
-        "https://stake-token.com/tg/casino/games/limbo/",
-        "https://stake-token.com/de/casino/games/limbo/",
-        "https://stake-token.com/it/casino/games/limbo/",
-        "https://stake-token.com/es/casino/games/limbo/",
-        "https://stake-token.com/tr/casino/games/limbo/",
-        "https://stake-token.com/az/casino/games/limbo/",
-        "https://stake-token.com/hy/casino/games/limbo/",
-        "https://stake-token.com/ro-MD/casino/games/limbo/",
-        "https://stake-token.com/fr/casino/games/limbo/"
-      ]
-    },
-    {
-      "field": "title",
-      "urls": [
-        "https://stake-token.com/en/casino/games/keno/",
-        "https://stake-token.com/ru/casino/games/keno/",
-        "https://stake-token.com/pl/casino/games/keno/",
-        "https://stake-token.com/pt/casino/games/keno/",
-        "https://stake-token.com/uk/casino/games/keno/",
-        "https://stake-token.com/hi/casino/games/keno/",
-        "https://stake-token.com/uz/casino/games/keno/",
-        "https://stake-token.com/kk/casino/games/keno/",
-        "https://stake-token.com/tg/casino/games/keno/",
-        "https://stake-token.com/de/casino/games/keno/",
-        "https://stake-token.com/it/casino/games/keno/",
-        "https://stake-token.com/es/casino/games/keno/",
-        "https://stake-token.com/tr/casino/games/keno/",
-        "https://stake-token.com/az/casino/games/keno/",
-        "https://stake-token.com/hy/casino/games/keno/",
-        "https://stake-token.com/ro-MD/casino/games/keno/",
-        "https://stake-token.com/fr/casino/games/keno/"
-      ]
-    },
-    {
-      "field": "title",
-      "urls": [
-        "https://stake-token.com/en/casino/games/gates-of-olympus/",
-        "https://stake-token.com/ru/casino/games/gates-of-olympus/",
-        "https://stake-token.com/pl/casino/games/gates-of-olympus/",
-        "https://stake-token.com/pt/casino/games/gates-of-olympus/",
-        "https://stake-token.com/uk/casino/games/gates-of-olympus/",
-        "https://stake-token.com/hi/casino/games/gates-of-olympus/",
-        "https://stake-token.com/uz/casino/games/gates-of-olympus/",
-        "https://stake-token.com/kk/casino/games/gates-of-olympus/",
-        "https://stake-token.com/tg/casino/games/gates-of-olympus/",
-        "https://stake-token.com/de/casino/games/gates-of-olympus/",
-        "https://stake-token.com/it/casino/games/gates-of-olympus/",
-        "https://stake-token.com/es/casino/games/gates-of-olympus/",
-        "https://stake-token.com/tr/casino/games/gates-of-olympus/",
-        "https://stake-token.com/az/casino/games/gates-of-olympus/",
-        "https://stake-token.com/hy/casino/games/gates-of-olympus/",
-        "https://stake-token.com/ro-MD/casino/games/gates-of-olympus/",
-        "https://stake-token.com/fr/casino/games/gates-of-olympus/"
-      ]
-    },
-    {
-      "field": "title",
-      "urls": [
-        "https://stake-token.com/en/casino/games/sweet-bonanza/",
-        "https://stake-token.com/ru/casino/games/sweet-bonanza/",
-        "https://stake-token.com/pl/casino/games/sweet-bonanza/",
-        "https://stake-token.com/pt/casino/games/sweet-bonanza/",
-        "https://stake-token.com/uk/casino/games/sweet-bonanza/",
-        "https://stake-token.com/hi/casino/games/sweet-bonanza/",
-        "https://stake-token.com/uz/casino/games/sweet-bonanza/",
-        "https://stake-token.com/kk/casino/games/sweet-bonanza/",
-        "https://stake-token.com/tg/casino/games/sweet-bonanza/",
-        "https://stake-token.com/de/casino/games/sweet-bonanza/",
-        "https://stake-token.com/it/casino/games/sweet-bonanza/",
-        "https://stake-token.com/es/casino/games/sweet-bonanza/",
-        "https://stake-token.com/tr/casino/games/sweet-bonanza/",
-        "https://stake-token.com/az/casino/games/sweet-bonanza/",
-        "https://stake-token.com/hy/casino/games/sweet-bonanza/",
-        "https://stake-token.com/ro-MD/casino/games/sweet-bonanza/",
-        "https://stake-token.com/fr/casino/games/sweet-bonanza/"
-      ]
-    },
-    {
-      "field": "title",
-      "urls": [
-        "https://stake-token.com/en/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/ru/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/pl/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/pt/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/uk/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/hi/casino/games/wanted-dead-or-a-wild/",
+        "https://stake-token.com/k…3930 tokens truncated…oken.com/hi/casino/games/wanted-dead-or-a-wild/",
         "https://stake-token.com/uz/casino/games/wanted-dead-or-a-wild/",
         "https://stake-token.com/kk/casino/games/wanted-dead-or-a-wild/",
         "https://stake-token.com/tg/casino/games/wanted-dead-or-a-wild/",
@@ -1095,249 +729,249 @@
     {
       "url": "https://stake-token.com/us/",
       "h1": "Stake Casino USA",
-      "words": 1285,
-      "images": 24,
-      "internal_links": 103,
-      "alternates": 21
-    },
-    {
-      "url": "https://stake-token.com/us/games/",
-      "h1": "Stake.us Casino Games",
-      "words": 328,
-      "images": 19,
-      "internal_links": 96,
-      "alternates": 21
-    },
-    {
-      "url": "https://stake-token.com/us/login/",
-      "h1": "Stake.us Login",
-      "words": 285,
-      "images": 13,
-      "internal_links": 84,
-      "alternates": 21
-    },
-    {
-      "url": "https://stake-token.com/us/bonus/",
-      "h1": "Stake.us Bonuses and Daily Rewards",
-      "words": 279,
-      "images": 13,
-      "internal_links": 84,
-      "alternates": 21
-    },
-    {
-      "url": "https://stake-token.com/us/app/",
-      "h1": "Stake.us App and Mobile Casino",
-      "words": 276,
-      "images": 13,
-      "internal_links": 84,
-      "alternates": 21
-    },
-    {
-      "url": "https://stake-token.com/us/availability/",
-      "h1": "Stake US Availability by State",
-      "words": 281,
-      "images": 13,
-      "internal_links": 84,
-      "alternates": 4
-    },
-    {
-      "url": "https://stake-token.com/us/registration/",
-      "h1": "Stake.us Registration",
-      "words": 417,
-      "images": 13,
-      "internal_links": 84,
-      "alternates": 21
-    },
-    {
-      "url": "https://stake-token.com/us/withdrawals/",
-      "h1": "Stake.us Prize Redemption",
-      "words": 409,
-      "images": 13,
-      "internal_links": 84,
-      "alternates": 3
-    },
-    {
-      "url": "https://stake-token.com/us/verification/",
-      "h1": "Stake US Identity Verification",
-      "words": 377,
-      "images": 13,
-      "internal_links": 84,
-      "alternates": 4
-    },
-    {
-      "url": "https://stake-token.com/us/support/",
-      "h1": "Stake US Support",
-      "words": 367,
-      "images": 13,
-      "internal_links": 84,
-      "alternates": 2
-    },
-    {
-      "url": "https://stake-token.com/ca/",
-      "h1": "Stake Canada Casino",
-      "words": 1481,
+      "words": 1291,
       "images": 24,
       "internal_links": 106,
       "alternates": 21
     },
     {
+      "url": "https://stake-token.com/us/games/",
+      "h1": "Stake.us Casino Games",
+      "words": 332,
+      "images": 19,
+      "internal_links": 98,
+      "alternates": 21
+    },
+    {
+      "url": "https://stake-token.com/us/login/",
+      "h1": "Stake.us Login",
+      "words": 289,
+      "images": 13,
+      "internal_links": 86,
+      "alternates": 21
+    },
+    {
+      "url": "https://stake-token.com/us/bonus/",
+      "h1": "Stake.us Bonuses and Daily Rewards",
+      "words": 283,
+      "images": 13,
+      "internal_links": 86,
+      "alternates": 21
+    },
+    {
+      "url": "https://stake-token.com/us/app/",
+      "h1": "Stake.us App and Mobile Casino",
+      "words": 280,
+      "images": 13,
+      "internal_links": 86,
+      "alternates": 21
+    },
+    {
+      "url": "https://stake-token.com/us/availability/",
+      "h1": "Stake US Availability by State",
+      "words": 285,
+      "images": 13,
+      "internal_links": 86,
+      "alternates": 4
+    },
+    {
+      "url": "https://stake-token.com/us/registration/",
+      "h1": "Stake.us Registration",
+      "words": 421,
+      "images": 13,
+      "internal_links": 86,
+      "alternates": 21
+    },
+    {
+      "url": "https://stake-token.com/us/withdrawals/",
+      "h1": "Stake.us Prize Redemption",
+      "words": 413,
+      "images": 13,
+      "internal_links": 86,
+      "alternates": 3
+    },
+    {
+      "url": "https://stake-token.com/us/verification/",
+      "h1": "Stake US Identity Verification",
+      "words": 381,
+      "images": 13,
+      "internal_links": 86,
+      "alternates": 4
+    },
+    {
+      "url": "https://stake-token.com/us/support/",
+      "h1": "Stake US Support",
+      "words": 371,
+      "images": 13,
+      "internal_links": 86,
+      "alternates": 2
+    },
+    {
+      "url": "https://stake-token.com/ca/",
+      "h1": "Stake Canada Casino",
+      "words": 1487,
+      "images": 24,
+      "internal_links": 109,
+      "alternates": 21
+    },
+    {
       "url": "https://stake-token.com/ca/casino/",
       "h1": "Stake Casino Canada: Games and Originals",
-      "words": 346,
+      "words": 350,
       "images": 19,
-      "internal_links": 99,
+      "internal_links": 101,
       "alternates": 21
     },
     {
       "url": "https://stake-token.com/ca/login/",
       "h1": "Stake Canada Login",
-      "words": 304,
+      "words": 308,
       "images": 13,
-      "internal_links": 87,
+      "internal_links": 89,
       "alternates": 21
     },
     {
       "url": "https://stake-token.com/ca/bonus/",
       "h1": "Stake Canada Bonus and Promotions",
-      "words": 300,
+      "words": 304,
       "images": 13,
-      "internal_links": 87,
+      "internal_links": 89,
       "alternates": 21
     },
     {
       "url": "https://stake-token.com/ca/payments/",
       "h1": "Stake Canada Deposits: CAD, Interac and Crypto",
-      "words": 362,
+      "words": 366,
       "images": 13,
-      "internal_links": 87,
+      "internal_links": 89,
       "alternates": 20
     },
     {
       "url": "https://stake-token.com/ca/sports/",
       "h1": "Stake Sports Canada and Live Markets",
-      "words": 288,
+      "words": 292,
       "images": 13,
-      "internal_links": 87,
+      "internal_links": 89,
       "alternates": 20
     },
     {
       "url": "https://stake-token.com/ca/registration/",
       "h1": "Stake Canada Registration",
-      "words": 409,
+      "words": 413,
       "images": 13,
-      "internal_links": 87,
+      "internal_links": 89,
       "alternates": 21
     },
     {
       "url": "https://stake-token.com/ca/app/",
       "h1": "Stake Canada App and Mobile Casino",
-      "words": 421,
+      "words": 425,
       "images": 13,
-      "internal_links": 87,
+      "internal_links": 89,
       "alternates": 21
     },
     {
       "url": "https://stake-token.com/ca/availability/",
       "h1": "Stake Canada Availability by Province",
-      "words": 400,
+      "words": 404,
       "images": 13,
-      "internal_links": 87,
+      "internal_links": 89,
       "alternates": 4
     },
     {
       "url": "https://stake-token.com/ca/withdrawals/",
       "h1": "Stake Canada Withdrawals",
-      "words": 411,
+      "words": 415,
       "images": 13,
-      "internal_links": 87,
+      "internal_links": 89,
       "alternates": 3
     },
     {
       "url": "https://stake-token.com/ca/verification/",
       "h1": "Stake Canada Verification",
-      "words": 377,
+      "words": 381,
       "images": 13,
-      "internal_links": 87,
+      "internal_links": 89,
       "alternates": 4
     },
     {
       "url": "https://stake-token.com/au/",
       "h1": "Stake Casino Australia",
-      "words": 1331,
+      "words": 1343,
       "images": 24,
-      "internal_links": 101,
+      "internal_links": 118,
       "alternates": 21
     },
     {
       "url": "https://stake-token.com/au/casino/",
       "h1": "Stake Casino Australia: Games and Originals",
-      "words": 401,
+      "words": 411,
       "images": 19,
-      "internal_links": 94,
+      "internal_links": 109,
       "alternates": 21
     },
     {
       "url": "https://stake-token.com/au/login/",
       "h1": "Stake Australia Login and Account Access",
-      "words": 382,
+      "words": 386,
       "images": 13,
-      "internal_links": 82,
+      "internal_links": 91,
       "alternates": 21
     },
     {
       "url": "https://stake-token.com/au/bonus/",
       "h1": "Stake Australia Bonus and Promotions",
-      "words": 388,
+      "words": 392,
       "images": 13,
-      "internal_links": 82,
+      "internal_links": 91,
       "alternates": 21
     },
     {
       "url": "https://stake-token.com/au/payments/",
       "h1": "Stake Australia Payments and Existing Balances",
-      "words": 377,
+      "words": 381,
       "images": 13,
-      "internal_links": 82,
+      "internal_links": 91,
       "alternates": 20
     },
     {
       "url": "https://stake-token.com/au/sports/",
       "h1": "Stake Sports Australia: AFL, NBL and Access",
-      "words": 400,
+      "words": 404,
       "images": 13,
-      "internal_links": 82,
+      "internal_links": 91,
       "alternates": 20
     },
     {
       "url": "https://stake-token.com/au/availability/",
       "h1": "Stake Australia Casino Availability",
-      "words": 385,
+      "words": 389,
       "images": 13,
-      "internal_links": 82,
+      "internal_links": 91,
       "alternates": 4
     },
     {
       "url": "https://stake-token.com/au/app/",
       "h1": "Stake Australia App: Casino or Investing?",
-      "words": 380,
+      "words": 384,
       "images": 13,
-      "internal_links": 82,
+      "internal_links": 91,
       "alternates": 21
     },
     {
       "url": "https://stake-token.com/au/verification/",
       "h1": "Stake Australia Account Verification",
-      "words": 379,
+      "words": 383,
       "images": 13,
-      "internal_links": 82,
+      "internal_links": 91,
       "alternates": 4
     },
     {
       "url": "https://stake-token.com/au/registration/",
       "h1": "Stake Australia Registration and Eligibility",
-      "words": 386,
+      "words": 390,
       "images": 13,
-      "internal_links": 82,
+      "internal_links": 91,
       "alternates": 21
     }
   ]

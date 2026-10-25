@@ -171,13 +171,19 @@ def geo_selector():
  return '<section class="geo-selector wrap"><div><h2>Stake in the USA, Canada and Australia</h2><p>Compare the US social casino, Canadian account and payment options, and Australian product availability.</p></div><div class="geo-choice-grid">'+''.join('<a class="geo-choice geo-'+slug+'" href="'+gurl(slug)+'"><img src="'+data['flag']+'" alt="'+E(data['name'])+' flag" width="96" height="52"><span><strong>'+E(data['primary'])+'</strong><small>'+E(data['name'])+'</small></span></a>' for slug,data in GEO.items())+'</div></section>'
 def geo_switcher(active,path=''):
  return '<details class="country-select"><summary>'+E(GEO[active]['short'])+'</summary><div>'+''.join('<a href="'+gurl(slug,geo_equivalent(slug,path) or '')+'"'+(' aria-current="page"' if slug==active else '')+'><img src="'+data['flag']+'" alt="" width="44" height="24"><span>'+E(data['short'])+'</span></a>' for slug,data in GEO.items())+'</div></details>'
+def geo_actions(geo,compact=False):
+ if geo=='au':
+  primary='<a class="btn'+(' small' if compact else '')+'" href="'+gurl(geo,'availability')+'">Availability</a>'
+  secondary='<a class="'+('login small' if compact else 'btn secondary')+'" href="'+gurl(geo,'login')+'">Account access</a>'
+  return secondary+primary if compact else primary+secondary
+ return '<a class="login small" href="'+E(AFF)+'" rel="sponsored noopener" target="_blank">Sign in</a>'+cta(UI['en']) if compact else cta(UI['en'])+'<a class="btn secondary" href="'+gurl(geo,'games' if geo=='us' else 'casino')+'">Casino games</a>'
 def geo_header(geo,path):
  data=GEO[geo]
  nav='<nav class="nav geo-nav">'+''.join('<a href="'+gurl(geo,slug)+'">'+E(label)+'</a>' for slug,label in data['nav'])+'</nav>'
  links=[(slug,label) for slug,label in data['nav']]
  langpath=geo_language_path(geo,path)
  mobile='<details class="mobile-menu"><summary aria-label="Open navigation">Menu</summary><nav>'+''.join('<a href="'+gurl(geo,p)+'">'+E(v['h1'])+'</a>' for p,v in data['pages'].items())+'</nav></details>'
- return '<a class="skip" href="#content">Skip to content</a><header class="header"><div class="wrap header-inner"><a class="brand" href="'+gurl(geo)+'" aria-label="Stake"><img src="/assets/stake-logo.png" width="2025" height="1154" alt="Stake"></a>'+nav+'<div class="actions">'+mobile+language('en',langpath)+'<a class="region-pill" href="'+gurl(geo)+'"><img src="'+data['flag']+'" alt="" width="34" height="18"><span>'+E(data['short'])+'</span></a><a class="login small" href="'+E(AFF)+'" rel="sponsored noopener" target="_blank">Sign in</a>'+cta(UI['en'])+'</div></div></header>'+product_rail(gurl(geo),links)
+ return '<a class="skip" href="#content">Skip to content</a><header class="header"><div class="wrap header-inner"><a class="brand" href="'+gurl(geo)+'" aria-label="Stake"><img src="/assets/stake-logo.png" width="2025" height="1154" alt="Stake"></a>'+nav+'<div class="actions">'+mobile+language('en',langpath)+'<a class="region-pill" href="'+gurl(geo)+'"><img src="'+data['flag']+'" alt="" width="34" height="18"><span>'+E(data['short'])+'</span></a>'+geo_actions(geo,True)+'</div></div></header>'+product_rail(gurl(geo),links)
 
 def geo_language_path(geo,path):
  if path.startswith('casino/games/'):return path
@@ -196,12 +202,13 @@ def geo_alternates(geo,path):
  default=DOMAIN+url('en',base) if generic else pairs[0][1]
  return ''.join('<link rel="alternate" hreflang="'+lang+'" href="'+href+'">' for lang,href in pairs)+'<link rel="alternate" hreflang="x-default" href="'+default+'">'
 
-def mobile_actions(lang):
+def mobile_actions(lang,geo=None):
  u=UI[lang]
+ if geo=='au':return '<nav class="mobile-actions" aria-label="Australia access information"><a class="btn secondary" href="'+gurl('au','login')+'">Account access</a><a class="btn" href="'+gurl('au','availability')+'">Availability</a></nav>'
  return '<nav class="mobile-actions" aria-label="'+E(u['login'])+' / '+E(u['register'])+'"><a class="btn secondary" href="'+E(AFF)+'" rel="sponsored noopener" target="_blank">'+E(u['login'])+'</a>'+cta(u)+'</nav>'
 def geo_footer(geo,path):
  data=GEO[geo]
- return '<footer class="footer geo-footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="'+gurl(geo)+'"><img src="/assets/stake-logo.png" alt="Stake" width="2025" height="1154"></a><p>stake-token.com</p></div><div><h3>'+E(data['primary'])+'</h3>'+''.join('<a href="'+gurl(geo,slug)+'">'+E(label)+'</a>' for slug,label in data['nav'])+'</div><div><h3>Account and payments</h3>'+''.join('<a href="'+gurl(geo,p)+'">'+E(v['h1'])+'</a>' for p,v in data['pages'].items() if p in ['registration','verification','withdrawals','support','availability'])+'</div><div><h3>Countries</h3>'+''.join('<a href="'+gurl(slug)+'">'+E(item['primary'])+'</a>' for slug,item in GEO.items())+'</div></div>'+geo_switcher(geo,path)+'</div></footer>'+mobile_actions('en')
+ return '<footer class="footer geo-footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="'+gurl(geo)+'"><img src="/assets/stake-logo.png" alt="Stake" width="2025" height="1154"></a><p>stake-token.com</p></div><div><h3>'+E(data['primary'])+'</h3>'+''.join('<a href="'+gurl(geo,slug)+'">'+E(label)+'</a>' for slug,label in data['nav'])+'</div><div><h3>Account and payments</h3>'+''.join('<a href="'+gurl(geo,p)+'">'+E(v['h1'])+'</a>' for p,v in data['pages'].items() if p in ['registration','verification','withdrawals','support','availability'])+'</div><div><h3>Countries</h3>'+''.join('<a href="'+gurl(slug)+'">'+E(item['primary'])+'</a>' for slug,item in GEO.items())+'</div></div>'+geo_switcher(geo,path)+'</div></footer>'+mobile_actions('en',geo)
 def geo_document(geo,path,page,body):
  data=GEO[geo];canonical=DOMAIN+gurl(geo,path)
  alternates=geo_alternates(geo,path)
@@ -219,7 +226,7 @@ def geo_page(geo,path,page):
  data=GEO[geo]
  catalogue='games' if geo=='us' else 'casino'
  crumb='<nav class="wrap crumb" aria-label="Breadcrumb"><a href="'+gurl(geo)+'">'+E(data['primary'])+'</a>'+(' / '+E(page['h1']) if path else '')+'</nav>'
- hero=crumb+'<section class="geo-hero geo-editorial-hero"><div class="wrap geo-hero-copy"><div class="geo-kicker"><img src="'+data['flag']+'" alt="'+E(data['name'])+' flag" width="72" height="39"><span>'+E(data['name'])+'</span></div><h1>'+E(page['h1'])+'</h1>'+paragraph(page['lead'])+'<div class="hero-cta">'+cta(UI['en'])+'<a class="btn secondary" href="'+gurl(geo,catalogue)+'">Casino games</a></div></div></section>'
+ hero=crumb+'<section class="geo-hero geo-editorial-hero"><div class="wrap geo-hero-copy"><div class="geo-kicker"><img src="'+data['flag']+'" alt="'+E(data['name'])+' flag" width="72" height="39"><span>'+E(data['name'])+'</span></div><h1>'+E(page['h1'])+'</h1>'+paragraph(page['lead'])+'<div class="hero-cta">'+geo_actions(geo)+'</div></div></section>'
  nav='<nav class="geo-toc wrap" aria-label="On this page">'+''.join('<a href="#section-'+str(i)+'">'+E(title)+'</a>' for i,(title,_) in enumerate(page['sections']))+'</nav>'
  blocks=[]
  for i,(title,copy) in enumerate(page['sections']):
@@ -227,7 +234,7 @@ def geo_page(geo,path,page):
   if not path and i<len(GEO_SCREENS):
    slug=GEO_SCREENS[i]
    block+='<figure class="interface-shot"><a href="'+url('en','casino/games/'+slug)+'"><img src="'+INTERFACE_IMAGES[slug]+'" alt="Stake '+slug.title()+' game controls in English" width="1194" height="685" loading="lazy"></a></figure>'
-  if i in [2,6]:block+='<div class="context-cta">'+cta(UI['en'])+'</div>'
+  if i in [2,6]:block+='<div class="context-cta">'+geo_actions(geo)+'</div>'
   block+='</section>';blocks.append(block)
  contents=''.join(blocks)
  if page.get('table'):
@@ -236,11 +243,11 @@ def geo_page(geo,path,page):
  if path:
   shot=page.get('game',GEO_SCREENS[list(data['pages']).index(path)%len(GEO_SCREENS)])
   contents+='<figure class="interface-shot"><a href="'+url('en','casino/games/'+shot)+'"><img src="'+INTERFACE_IMAGES[shot]+'" alt="Stake '+E(shot.title())+' English game interface" width="1194" height="685" loading="lazy"></a></figure>'
- sidebar='<aside><a class="brand" href="'+gurl(geo)+'"><img src="/assets/stake-logo.png" alt="Stake" width="2025" height="1154"></a><nav>'+''.join('<a href="'+gurl(geo,p)+'">'+E(v['h1'])+'</a>' for p,v in data['pages'].items() if p and not p.startswith('casino/games/') and p!=path)+'</nav>'+geo_switcher(geo,path)+cta(UI['en'])+'</aside>'
+ sidebar='<aside><a class="brand" href="'+gurl(geo)+'"><img src="/assets/stake-logo.png" alt="Stake" width="2025" height="1154"></a><nav>'+''.join('<a href="'+gurl(geo,p)+'">'+E(v['h1'])+'</a>' for p,v in data['pages'].items() if p and not p.startswith('casino/games/') and p!=path)+'</nav>'+geo_switcher(geo,path)+geo_actions(geo)+'</aside>'
  sections='<section class="section wrap geo-copy"><div class="geo-copy-main">'+contents+'</div>'+sidebar+'</section>'
  screens=''
  if not path or path==catalogue:
-  screens='<section class="section wrap"><h2>Stake Originals games</h2><div class="games">'+''.join('<article class="gamecard"><a class="gamecover" href="'+url('en','casino/games/'+slug)+'"><img src="/assets/games/'+slug+'.webp" alt="Stake '+slug.title()+'" width="300" height="400" loading="lazy"></a><h3><a href="'+url('en','casino/games/'+slug)+'">'+slug.title()+'</a></h3>'+cta(UI['en'],cls='card-cta')+'</article>' for slug in GEO_SCREENS)+'</div></section>'
+  screens='<section class="section wrap"><h2>Stake Originals games</h2><div class="games">'+''.join('<article class="gamecard"><a class="gamecover" href="'+url('en','casino/games/'+slug)+'"><img src="/assets/games/'+slug+'.webp" alt="Stake '+slug.title()+'" width="300" height="400" loading="lazy"></a><h3><a href="'+url('en','casino/games/'+slug)+'">'+slug.title()+'</a></h3>'+('<a class="textlink" href="'+url('en','casino/games/'+slug)+'">Game guide</a>' if geo=='au' else cta(UI['en'],cls='card-cta'))+'</article>' for slug in GEO_SCREENS)+'</div></section>'
  related='<section class="section wrap"><h2>Account, games and payments</h2><div class="geo-card-grid">'+''.join('<a href="'+gurl(geo,p)+'"><span>'+E(v['h1'])+'</span></a>' for p,v in data['pages'].items() if p and p!=path and not p.startswith('casino/games/'))+'</div></section>'
  faq=''
  if page.get('faq'):
