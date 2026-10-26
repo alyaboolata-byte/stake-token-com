@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 13930)
-Total output lines: 1344
-
 {
   "pages": 558,
   "regional_pages": 31,
@@ -94,309 +91,22 @@ Total output lines: 1344
     {
       "field": "h1",
       "urls": [
-        "https://stake-token.com/en/casino/games/plinko/",
-        "https://stake-token.com/ru/casino/games/plinko/",
-        "https://stake-token.com/pl/casino/games/plinko/",
-        "https://stake-token.com/pt/casino/games/plinko/",
-        "https://stake-token.com/uk/casino/games/plinko/",
-        "https://stake-token.com/hi/casino/games/plinko/",
-        "https://stake-token.com/uz/casino/games/plinko/",
-        "https://stake-token.com/kk/casino/games/plinko/",
-        "https://stake-token.com/tg/casino/games/plinko/",
-        "https://stake-token.com/de/casino/games/plinko/",
-        "https://stake-token.com/it/casino/games/plinko/",
-        "https://stake-token.com/es/casino/games/plinko/",
-        "https://stake-token.com/tr/casino/games/plinko/",
-        "https://stake-token.com/az/casino/games/plinko/",
-        "https://stake-token.com/hy/casino/games/plinko/",
-        "https://stake-token.com/ro-MD/casino/games/plinko/",
-        "https://stake-token.com/fr/casino/games/plinko/"
-      ]
-    },
-    {
-      "field": "h1",
-      "urls": [
-        "https://stake-token.com/en/casino/games/mines/",
-        "https://stake-token.com/ru/casino/games/mines/",
-        "https://stake-token.com/pl/casino/games/mines/",
-        "https://stake-token.com/pt/casino/games/mines/",
-        "https://stake-token.com/uk/casino/games/mines/",
-        "https://stake-token.com/hi/casino/games/mines/",
-        "https://stake-token.com/uz/casino/games/mines/",
-        "https://stake-token.com/kk/casino/games/mines/",
-        "https://stake-token.com/tg/casino/games/mines/",
-        "https://stake-token.com/de/casino/games/mines/",
-        "https://stake-token.com/it/casino/games/mines/",
-        "https://stake-token.com/es/casino/games/mines/",
-        "https://stake-token.com/tr/casino/games/mines/",
-        "https://stake-token.com/az/casino/games/mines/",
-        "https://stake-token.com/hy/casino/games/mines/",
-        "https://stake-token.com/ro-MD/casino/games/mines/",
-        "https://stake-token.com/fr/casino/games/mines/"
-      ]
-    },
-    {
-      "field": "h1",
-      "urls": [
-        "https://stake-token.com/en/casino/games/dice/",
-        "https://stake-token.com/ru/casino/games/dice/",
-        "https://stake-token.com/pl/casino/games/dice/",
-        "https://stake-token.com/pt/casino/games/dice/",
-        "https://stake-token.com/uk/casino/games/dice/",
-        "https://stake-token.com/hi/casino/games/dice/",
-        "https://stake-token.com/uz/casino/games/dice/",
-        "https://stake-token.com/kk/casino/games/dice/",
-        "https://stake-token.com/tg/casino/games/dice/",
-        "https://stake-token.com/de/casino/games/dice/",
-        "https://stake-token.com/it/casino/games/dice/",
-        "https://stake-token.com/es/casino/games/dice/",
-        "https://stake-token.com/tr/casino/games/dice/",
-        "https://stake-token.com/az/casino/games/dice/",
-        "https://stake-token.com/hy/casino/games/dice/",
-        "https://stake-token.com/ro-MD/casino/games/dice/",
-        "https://stake-token.com/fr/casino/games/dice/"
-      ]
-    },
-    {
-      "field": "h1",
-      "urls": [
-        "https://stake-token.com/en/casino/games/crash/",
-        "https://stake-token.com/ru/casino/games/crash/",
-        "https://stake-token.com/pl/casino/games/crash/",
-        "https://stake-token.com/pt/casino/games/crash/",
-        "https://stake-token.com/uk/casino/games/crash/",
-        "https://stake-token.com/hi/casino/games/crash/",
-        "https://stake-token.com/uz/casino/games/crash/",
-        "https://stake-token.com/kk/casino/games/crash/",
-        "https://stake-token.com/tg/casino/games/crash/",
-        "https://stake-token.com/de/casino/games/crash/",
-        "https://stake-token.com/it/casino/games/crash/",
-        "https://stake-token.com/es/casino/games/crash/",
-        "https://stake-token.com/tr/casino/games/crash/",
-        "https://stake-token.com/az/casino/games/crash/",
-        "https://stake-token.com/hy/casino/games/crash/",
-        "https://stake-token.com/ro-MD/casino/games/crash/",
-        "https://stake-token.com/fr/casino/games/crash/"
-      ]
-    },
-    {
-      "field": "h1",
-      "urls": [
-        "https://stake-token.com/en/casino/games/limbo/",
-        "https://stake-token.com/ru/casino/games/limbo/",
-        "https://stake-token.com/pl/casino/games/limbo/",
-        "https://stake-token.com/pt/casino/games/limbo/",
-        "https://stake-token.com/uk/casino/games/limbo/",
-        "https://stake-token.com/hi/casino/games/limbo/",
-        "https://stake-token.com/uz/casino/games/limbo/",
-        "https://stake-token.com/kk/casino/games/limbo/",
-        "https://stake-token.com/tg/casino/games/limbo/",
-        "https://stake-token.com/de/casino/games/limbo/",
-        "https://stake-token.com/it/casino/games/limbo/",
-        "https://stake-token.com/es/casino/games/limbo/",
-        "https://stake-token.com/tr/casino/games/limbo/",
-        "https://stake-token.com/az/casino/games/limbo/",
-        "https://stake-token.com/hy/casino/games/limbo/",
-        "https://stake-token.com/ro-MD/casino/games/limbo/",
-        "https://stake-token.com/fr/casino/games/limbo/"
-      ]
-    },
-    {
-      "field": "h1",
-      "urls": [
-        "https://stake-token.com/en/casino/games/keno/",
-        "https://stake-token.com/ru/casino/games/keno/",
-        "https://stake-token.com/pl/casino/games/keno/",
-        "https://stake-token.com/pt/casino/games/keno/",
-        "https://stake-token.com/uk/casino/games/keno/",
-        "https://stake-token.com/hi/casino/games/keno/",
-        "https://stake-token.com/uz/casino/games/keno/",
-        "https://stake-token.com/kk/casino/games/keno/",
-        "https://stake-token.com/tg/casino/games/keno/",
-        "https://stake-token.com/de/casino/games/keno/",
-        "https://stake-token.com/it/casino/games/keno/",
-        "https://stake-token.com/es/casino/games/keno/",
-        "https://stake-token.com/tr/casino/games/keno/",
-        "https://stake-token.com/az/casino/games/keno/",
-        "https://stake-token.com/hy/casino/games/keno/",
-        "https://stake-token.com/ro-MD/casino/games/keno/",
-        "https://stake-token.com/fr/casino/games/keno/"
-      ]
-    },
-    {
-      "field": "h1",
-      "urls": [
-        "https://stake-token.com/en/casino/games/gates-of-olympus/",
-        "https://stake-token.com/ru/casino/games/gates-of-olympus/",
-        "https://stake-token.com/pl/casino/games/gates-of-olympus/",
-        "https://stake-token.com/pt/casino/games/gates-of-olympus/",
-        "https://stake-token.com/uk/casino/games/gates-of-olympus/",
-        "https://stake-token.com/hi/casino/games/gates-of-olympus/",
-        "https://stake-token.com/uz/casino/games/gates-of-olympus/",
-        "https://stake-token.com/kk/casino/games/gates-of-olympus/",
-        "https://stake-token.com/tg/casino/games/gates-of-olympus/",
-        "https://stake-token.com/de/casino/games/gates-of-olympus/",
-        "https://stake-token.com/it/casino/games/gates-of-olympus/",
-        "https://stake-token.com/es/casino/games/gates-of-olympus/",
-        "https://stake-token.com/tr/casino/games/gates-of-olympus/",
-        "https://stake-token.com/az/casino/games/gates-of-olympus/",
-        "https://stake-token.com/hy/casino/games/gates-of-olympus/",
-        "https://stake-token.com/ro-MD/casino/games/gates-of-olympus/",
-        "https://stake-token.com/fr/casino/games/gates-of-olympus/"
-      ]
-    },
-    {
-      "field": "h1",
-      "urls": [
-        "https://stake-token.com/en/casino/games/sweet-bonanza/",
-        "https://stake-token.com/ru/casino/games/sweet-bonanza/",
-        "https://stake-token.com/pl/casino/games/sweet-bonanza/",
-        "https://stake-token.com/pt/casino/games/sweet-bonanza/",
-        "https://stake-token.com/uk/casino/games/sweet-bonanza/",
-        "https://stake-token.com/hi/casino/games/sweet-bonanza/",
-        "https://stake-token.com/uz/casino/games/sweet-bonanza/",
-        "https://stake-token.com/kk/casino/games/sweet-bonanza/",
-        "https://stake-token.com/tg/casino/games/sweet-bonanza/",
-        "https://stake-token.com/de/casino/games/sweet-bonanza/",
-        "https://stake-token.com/it/casino/games/sweet-bonanza/",
-        "https://stake-token.com/es/casino/games/sweet-bonanza/",
-        "https://stake-token.com/tr/casino/games/sweet-bonanza/",
-        "https://stake-token.com/az/casino/games/sweet-bonanza/",
-        "https://stake-token.com/hy/casino/games/sweet-bonanza/",
-        "https://stake-token.com/ro-MD/casino/games/sweet-bonanza/",
-        "https://stake-token.com/fr/casino/games/sweet-bonanza/"
-      ]
-    },
-    {
-      "field": "h1",
-      "urls": [
-        "https://stake-token.com/en/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/ru/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/pl/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/pt/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/uk/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/hi/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/uz/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/kk/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/tg/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/de/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/it/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/es/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/tr/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/az/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/hy/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/ro-MD/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/fr/casino/games/wanted-dead-or-a-wild/"
-      ]
-    },
-    {
-      "field": "h1",
-      "urls": [
-        "https://stake-token.com/en/casino/games/sugar-rush/",
-        "https://stake-token.com/ru/casino/games/sugar-rush/",
-        "https://stake-token.com/pl/casino/games/sugar-rush/",
-        "https://stake-token.com/pt/casino/games/sugar-rush/",
-        "https://stake-token.com/uk/casino/games/sugar-rush/",
-        "https://stake-token.com/hi/casino/games/sugar-rush/",
-        "https://stake-token.com/uz/casino/games/sugar-rush/",
-        "https://stake-token.com/kk/casino/games/sugar-rush/",
-        "https://stake-token.com/tg/casino/games/sugar-rush/",
-        "https://stake-token.com/de/casino/games/sugar-rush/",
-        "https://stake-token.com/it/casino/games/sugar-rush/",
-        "https://stake-token.com/es/casino/games/sugar-rush/",
-        "https://stake-token.com/tr/casino/games/sugar-rush/",
-        "https://stake-token.com/az/casino/games/sugar-rush/",
-        "https://stake-token.com/hy/casino/games/sugar-rush/",
-        "https://stake-token.com/ro-MD/casino/games/sugar-rush/",
-        "https://stake-token.com/fr/casino/games/sugar-rush/"
-      ]
-    },
-    {
-      "field": "h1",
-      "urls": [
-        "https://stake-token.com/en/casino/games/crazy-time/",
-        "https://stake-token.com/ru/casino/games/crazy-time/",
-        "https://stake-token.com/pl/casino/games/crazy-time/",
-        "https://stake-token.com/pt/casino/games/crazy-time/",
-        "https://stake-token.com/uk/casino/games/crazy-time/",
-        "https://stake-token.com/hi/casino/games/crazy-time/",
-        "https://stake-token.com/uz/casino/games/crazy-time/",
-        "https://stake-token.com/kk/casino/games/crazy-time/",
-        "https://stake-token.com/tg/casino/games/crazy-time/",
-        "https://stake-token.com/de/casino/games/crazy-time/",
-        "https://stake-token.com/it/casino/games/crazy-time/",
-        "https://stake-token.com/es/casino/games/crazy-time/",
-        "https://stake-token.com/tr/casino/games/crazy-time/",
-        "https://stake-token.com/az/casino/games/crazy-time/",
-        "https://stake-token.com/hy/casino/games/crazy-time/",
-        "https://stake-token.com/ro-MD/casino/games/crazy-time/",
-        "https://stake-token.com/fr/casino/games/crazy-time/"
-      ]
-    },
-    {
-      "field": "h1",
-      "urls": [
         "https://stake-token.com/en/providers/pragmatic-play/",
-        "https://stake-token.com/ru/providers/pragmatic-play/",
-        "https://stake-token.com/pl/providers/pragmatic-play/",
-        "https://stake-token.com/pt/providers/pragmatic-play/",
-        "https://stake-token.com/uk/providers/pragmatic-play/",
-        "https://stake-token.com/hi/providers/pragmatic-play/",
-        "https://stake-token.com/uz/providers/pragmatic-play/",
-        "https://stake-token.com/kk/providers/pragmatic-play/",
-        "https://stake-token.com/tg/providers/pragmatic-play/",
-        "https://stake-token.com/de/providers/pragmatic-play/",
-        "https://stake-token.com/it/providers/pragmatic-play/",
-        "https://stake-token.com/es/providers/pragmatic-play/",
-        "https://stake-token.com/tr/providers/pragmatic-play/",
-        "https://stake-token.com/az/providers/pragmatic-play/",
-        "https://stake-token.com/hy/providers/pragmatic-play/",
-        "https://stake-token.com/ro-MD/providers/pragmatic-play/",
-        "https://stake-token.com/fr/providers/pragmatic-play/"
+        "https://stake-token.com/it/providers/pragmatic-play/"
       ]
     },
     {
       "field": "h1",
       "urls": [
         "https://stake-token.com/en/providers/hacksaw-gaming/",
-        "https://stake-token.com/ru/providers/hacksaw-gaming/",
-        "https://stake-token.com/pl/providers/hacksaw-gaming/",
-        "https://stake-token.com/pt/providers/hacksaw-gaming/",
-        "https://stake-token.com/uk/providers/hacksaw-gaming/",
-        "https://stake-token.com/hi/providers/hacksaw-gaming/",
-        "https://stake-token.com/uz/providers/hacksaw-gaming/",
-        "https://stake-token.com/kk/providers/hacksaw-gaming/",
-        "https://stake-token.com/tg/providers/hacksaw-gaming/",
-        "https://stake-token.com/de/providers/hacksaw-gaming/",
-        "https://stake-token.com/it/providers/hacksaw-gaming/",
-        "https://stake-token.com/es/providers/hacksaw-gaming/",
-        "https://stake-token.com/tr/providers/hacksaw-gaming/",
-        "https://stake-token.com/az/providers/hacksaw-gaming/",
-        "https://stake-token.com/hy/providers/hacksaw-gaming/",
-        "https://stake-token.com/ro-MD/providers/hacksaw-gaming/",
-        "https://stake-token.com/fr/providers/hacksaw-gaming/"
+        "https://stake-token.com/it/providers/hacksaw-gaming/"
       ]
     },
     {
       "field": "h1",
       "urls": [
         "https://stake-token.com/en/providers/evolution/",
-        "https://stake-token.com/ru/providers/evolution/",
-        "https://stake-token.com/pl/providers/evolution/",
-        "https://stake-token.com/pt/providers/evolution/",
-        "https://stake-token.com/uk/providers/evolution/",
-        "https://stake-token.com/hi/providers/evolution/",
-        "https://stake-token.com/uz/providers/evolution/",
-        "https://stake-token.com/kk/providers/evolution/",
-        "https://stake-token.com/tg/providers/evolution/",
-        "https://stake-token.com/de/providers/evolution/",
-        "https://stake-token.com/it/providers/evolution/",
-        "https://stake-token.com/es/providers/evolution/",
-        "https://stake-token.com/tr/providers/evolution/",
-        "https://stake-token.com/az/providers/evolution/",
-        "https://stake-token.com/hy/providers/evolution/",
-        "https://stake-token.com/ro-MD/providers/evolution/",
-        "https://stake-token.com/fr/providers/evolution/"
+        "https://stake-token.com/it/providers/evolution/"
       ]
     },
     {
@@ -409,128 +119,258 @@ Total output lines: 1344
         "https://stake-token.com/uk/esports/stake-pulse/beat-iii-2026/",
         "https://stake-token.com/hi/esports/stake-pulse/beat-iii-2026/",
         "https://stake-token.com/uz/esports/stake-pulse/beat-iii-2026/",
-        "https://stake-token.com/k…3930 tokens truncated…oken.com/hi/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/uz/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/kk/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/tg/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/de/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/it/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/es/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/tr/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/az/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/hy/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/ro-MD/casino/games/wanted-dead-or-a-wild/",
-        "https://stake-token.com/fr/casino/games/wanted-dead-or-a-wild/"
+        "https://stake-token.com/kk/esports/stake-pulse/beat-iii-2026/",
+        "https://stake-token.com/tg/esports/stake-pulse/beat-iii-2026/",
+        "https://stake-token.com/de/esports/stake-pulse/beat-iii-2026/",
+        "https://stake-token.com/it/esports/stake-pulse/beat-iii-2026/",
+        "https://stake-token.com/es/esports/stake-pulse/beat-iii-2026/",
+        "https://stake-token.com/tr/esports/stake-pulse/beat-iii-2026/",
+        "https://stake-token.com/az/esports/stake-pulse/beat-iii-2026/",
+        "https://stake-token.com/hy/esports/stake-pulse/beat-iii-2026/",
+        "https://stake-token.com/ro-MD/esports/stake-pulse/beat-iii-2026/",
+        "https://stake-token.com/fr/esports/stake-pulse/beat-iii-2026/"
+      ]
+    },
+    {
+      "field": "h1",
+      "urls": [
+        "https://stake-token.com/ru/casino/",
+        "https://stake-token.com/uk/casino/",
+        "https://stake-token.com/kk/casino/",
+        "https://stake-token.com/tg/casino/"
+      ]
+    },
+    {
+      "field": "h1",
+      "urls": [
+        "https://stake-token.com/ru/sports/",
+        "https://stake-token.com/uk/sports/",
+        "https://stake-token.com/kk/sports/"
+      ]
+    },
+    {
+      "field": "h1",
+      "urls": [
+        "https://stake-token.com/ru/vip/",
+        "https://stake-token.com/uk/vip/"
+      ]
+    },
+    {
+      "field": "h1",
+      "urls": [
+        "https://stake-token.com/ru/casino/live/",
+        "https://stake-token.com/uk/casino/live/"
+      ]
+    },
+    {
+      "field": "h1",
+      "urls": [
+        "https://stake-token.com/ru/providers/pragmatic-play/",
+        "https://stake-token.com/uk/providers/pragmatic-play/",
+        "https://stake-token.com/kk/providers/pragmatic-play/",
+        "https://stake-token.com/tg/providers/pragmatic-play/"
+      ]
+    },
+    {
+      "field": "h1",
+      "urls": [
+        "https://stake-token.com/ru/providers/hacksaw-gaming/",
+        "https://stake-token.com/uk/providers/hacksaw-gaming/",
+        "https://stake-token.com/kk/providers/hacksaw-gaming/",
+        "https://stake-token.com/tg/providers/hacksaw-gaming/"
+      ]
+    },
+    {
+      "field": "h1",
+      "urls": [
+        "https://stake-token.com/ru/providers/evolution/",
+        "https://stake-token.com/uk/providers/evolution/",
+        "https://stake-token.com/kk/providers/evolution/",
+        "https://stake-token.com/tg/providers/evolution/"
+      ]
+    },
+    {
+      "field": "h1",
+      "urls": [
+        "https://stake-token.com/pl/sports/",
+        "https://stake-token.com/uz/sports/",
+        "https://stake-token.com/de/sports/",
+        "https://stake-token.com/it/sports/",
+        "https://stake-token.com/ro-MD/sports/",
+        "https://stake-token.com/fr/sports/"
+      ]
+    },
+    {
+      "field": "h1",
+      "urls": [
+        "https://stake-token.com/uz/casino/",
+        "https://stake-token.com/az/casino/"
+      ]
+    },
+    {
+      "field": "h1",
+      "urls": [
+        "https://stake-token.com/uz/bonus/",
+        "https://stake-token.com/tr/bonus/",
+        "https://stake-token.com/az/bonus/"
+      ]
+    },
+    {
+      "field": "h1",
+      "urls": [
+        "https://stake-token.com/uz/vip/",
+        "https://stake-token.com/az/vip/"
+      ]
+    },
+    {
+      "field": "h1",
+      "urls": [
+        "https://stake-token.com/uz/casino/slots/",
+        "https://stake-token.com/tr/casino/slots/",
+        "https://stake-token.com/az/casino/slots/"
+      ]
+    },
+    {
+      "field": "h1",
+      "urls": [
+        "https://stake-token.com/uz/providers/pragmatic-play/",
+        "https://stake-token.com/az/providers/pragmatic-play/"
+      ]
+    },
+    {
+      "field": "h1",
+      "urls": [
+        "https://stake-token.com/uz/providers/hacksaw-gaming/",
+        "https://stake-token.com/az/providers/hacksaw-gaming/"
+      ]
+    },
+    {
+      "field": "h1",
+      "urls": [
+        "https://stake-token.com/uz/providers/evolution/",
+        "https://stake-token.com/az/providers/evolution/"
+      ]
+    },
+    {
+      "field": "h1",
+      "urls": [
+        "https://stake-token.com/it/bonus/",
+        "https://stake-token.com/fr/bonus/"
+      ]
+    },
+    {
+      "field": "h1",
+      "urls": [
+        "https://stake-token.com/it/vip/",
+        "https://stake-token.com/es/vip/",
+        "https://stake-token.com/ro-MD/vip/",
+        "https://stake-token.com/fr/vip/"
       ]
     },
     {
       "field": "title",
       "urls": [
-        "https://stake-token.com/en/casino/games/sugar-rush/",
-        "https://stake-token.com/ru/casino/games/sugar-rush/",
-        "https://stake-token.com/pl/casino/games/sugar-rush/",
-        "https://stake-token.com/pt/casino/games/sugar-rush/",
-        "https://stake-token.com/uk/casino/games/sugar-rush/",
-        "https://stake-token.com/hi/casino/games/sugar-rush/",
-        "https://stake-token.com/uz/casino/games/sugar-rush/",
-        "https://stake-token.com/kk/casino/games/sugar-rush/",
-        "https://stake-token.com/tg/casino/games/sugar-rush/",
-        "https://stake-token.com/de/casino/games/sugar-rush/",
-        "https://stake-token.com/it/casino/games/sugar-rush/",
-        "https://stake-token.com/es/casino/games/sugar-rush/",
-        "https://stake-token.com/tr/casino/games/sugar-rush/",
-        "https://stake-token.com/az/casino/games/sugar-rush/",
-        "https://stake-token.com/hy/casino/games/sugar-rush/",
-        "https://stake-token.com/ro-MD/casino/games/sugar-rush/",
-        "https://stake-token.com/fr/casino/games/sugar-rush/"
+        "https://stake-token.com/en/casino/",
+        "https://stake-token.com/pt/casino/",
+        "https://stake-token.com/de/casino/",
+        "https://stake-token.com/es/casino/",
+        "https://stake-token.com/tr/casino/",
+        "https://stake-token.com/fr/casino/"
       ]
     },
     {
       "field": "title",
       "urls": [
-        "https://stake-token.com/en/casino/games/crazy-time/",
-        "https://stake-token.com/ru/casino/games/crazy-time/",
-        "https://stake-token.com/pl/casino/games/crazy-time/",
-        "https://stake-token.com/pt/casino/games/crazy-time/",
-        "https://stake-token.com/uk/casino/games/crazy-time/",
-        "https://stake-token.com/hi/casino/games/crazy-time/",
-        "https://stake-token.com/uz/casino/games/crazy-time/",
-        "https://stake-token.com/kk/casino/games/crazy-time/",
-        "https://stake-token.com/tg/casino/games/crazy-time/",
-        "https://stake-token.com/de/casino/games/crazy-time/",
-        "https://stake-token.com/it/casino/games/crazy-time/",
-        "https://stake-token.com/es/casino/games/crazy-time/",
-        "https://stake-token.com/tr/casino/games/crazy-time/",
-        "https://stake-token.com/az/casino/games/crazy-time/",
-        "https://stake-token.com/hy/casino/games/crazy-time/",
-        "https://stake-token.com/ro-MD/casino/games/crazy-time/",
-        "https://stake-token.com/fr/casino/games/crazy-time/"
+        "https://stake-token.com/en/esports/stake-pulse/",
+        "https://stake-token.com/ru/esports/stake-pulse/",
+        "https://stake-token.com/pl/esports/stake-pulse/",
+        "https://stake-token.com/pt/esports/stake-pulse/",
+        "https://stake-token.com/uk/esports/stake-pulse/",
+        "https://stake-token.com/hi/esports/stake-pulse/",
+        "https://stake-token.com/uz/esports/stake-pulse/",
+        "https://stake-token.com/kk/esports/stake-pulse/",
+        "https://stake-token.com/tg/esports/stake-pulse/",
+        "https://stake-token.com/de/esports/stake-pulse/",
+        "https://stake-token.com/it/esports/stake-pulse/",
+        "https://stake-token.com/es/esports/stake-pulse/",
+        "https://stake-token.com/tr/esports/stake-pulse/",
+        "https://stake-token.com/az/esports/stake-pulse/",
+        "https://stake-token.com/hy/esports/stake-pulse/",
+        "https://stake-token.com/ro-MD/esports/stake-pulse/",
+        "https://stake-token.com/fr/esports/stake-pulse/"
+      ]
+    },
+    {
+      "field": "title",
+      "urls": [
+        "https://stake-token.com/en/casino/provably-fair/",
+        "https://stake-token.com/ru/casino/provably-fair/",
+        "https://stake-token.com/pl/casino/provably-fair/",
+        "https://stake-token.com/pt/casino/provably-fair/",
+        "https://stake-token.com/uk/casino/provably-fair/",
+        "https://stake-token.com/hi/casino/provably-fair/",
+        "https://stake-token.com/uz/casino/provably-fair/",
+        "https://stake-token.com/kk/casino/provably-fair/",
+        "https://stake-token.com/tg/casino/provably-fair/",
+        "https://stake-token.com/de/casino/provably-fair/",
+        "https://stake-token.com/it/casino/provably-fair/",
+        "https://stake-token.com/es/casino/provably-fair/",
+        "https://stake-token.com/tr/casino/provably-fair/",
+        "https://stake-token.com/az/casino/provably-fair/",
+        "https://stake-token.com/hy/casino/provably-fair/",
+        "https://stake-token.com/ro-MD/casino/provably-fair/",
+        "https://stake-token.com/fr/casino/provably-fair/"
+      ]
+    },
+    {
+      "field": "title",
+      "urls": [
+        "https://stake-token.com/en/casino/originals/",
+        "https://stake-token.com/ru/casino/originals/",
+        "https://stake-token.com/pl/casino/originals/",
+        "https://stake-token.com/pt/casino/originals/",
+        "https://stake-token.com/uk/casino/originals/",
+        "https://stake-token.com/hi/casino/originals/",
+        "https://stake-token.com/uz/casino/originals/",
+        "https://stake-token.com/kk/casino/originals/",
+        "https://stake-token.com/tg/casino/originals/",
+        "https://stake-token.com/de/casino/originals/",
+        "https://stake-token.com/it/casino/originals/",
+        "https://stake-token.com/es/casino/originals/",
+        "https://stake-token.com/tr/casino/originals/",
+        "https://stake-token.com/az/casino/originals/",
+        "https://stake-token.com/hy/casino/originals/",
+        "https://stake-token.com/ro-MD/casino/originals/",
+        "https://stake-token.com/fr/casino/originals/"
+      ]
+    },
+    {
+      "field": "title",
+      "urls": [
+        "https://stake-token.com/en/casino/slots/",
+        "https://stake-token.com/pt/casino/slots/",
+        "https://stake-token.com/de/casino/slots/"
       ]
     },
     {
       "field": "title",
       "urls": [
         "https://stake-token.com/en/providers/pragmatic-play/",
-        "https://stake-token.com/ru/providers/pragmatic-play/",
-        "https://stake-token.com/pl/providers/pragmatic-play/",
-        "https://stake-token.com/pt/providers/pragmatic-play/",
-        "https://stake-token.com/uk/providers/pragmatic-play/",
-        "https://stake-token.com/hi/providers/pragmatic-play/",
-        "https://stake-token.com/uz/providers/pragmatic-play/",
-        "https://stake-token.com/kk/providers/pragmatic-play/",
-        "https://stake-token.com/tg/providers/pragmatic-play/",
-        "https://stake-token.com/de/providers/pragmatic-play/",
-        "https://stake-token.com/it/providers/pragmatic-play/",
-        "https://stake-token.com/es/providers/pragmatic-play/",
-        "https://stake-token.com/tr/providers/pragmatic-play/",
-        "https://stake-token.com/az/providers/pragmatic-play/",
-        "https://stake-token.com/hy/providers/pragmatic-play/",
-        "https://stake-token.com/ro-MD/providers/pragmatic-play/",
-        "https://stake-token.com/fr/providers/pragmatic-play/"
+        "https://stake-token.com/it/providers/pragmatic-play/"
       ]
     },
     {
       "field": "title",
       "urls": [
         "https://stake-token.com/en/providers/hacksaw-gaming/",
-        "https://stake-token.com/ru/providers/hacksaw-gaming/",
-        "https://stake-token.com/pl/providers/hacksaw-gaming/",
-        "https://stake-token.com/pt/providers/hacksaw-gaming/",
-        "https://stake-token.com/uk/providers/hacksaw-gaming/",
-        "https://stake-token.com/hi/providers/hacksaw-gaming/",
-        "https://stake-token.com/uz/providers/hacksaw-gaming/",
-        "https://stake-token.com/kk/providers/hacksaw-gaming/",
-        "https://stake-token.com/tg/providers/hacksaw-gaming/",
-        "https://stake-token.com/de/providers/hacksaw-gaming/",
-        "https://stake-token.com/it/providers/hacksaw-gaming/",
-        "https://stake-token.com/es/providers/hacksaw-gaming/",
-        "https://stake-token.com/tr/providers/hacksaw-gaming/",
-        "https://stake-token.com/az/providers/hacksaw-gaming/",
-        "https://stake-token.com/hy/providers/hacksaw-gaming/",
-        "https://stake-token.com/ro-MD/providers/hacksaw-gaming/",
-        "https://stake-token.com/fr/providers/hacksaw-gaming/"
+        "https://stake-token.com/it/providers/hacksaw-gaming/"
       ]
     },
     {
       "field": "title",
       "urls": [
         "https://stake-token.com/en/providers/evolution/",
-        "https://stake-token.com/ru/providers/evolution/",
-        "https://stake-token.com/pl/providers/evolution/",
-        "https://stake-token.com/pt/providers/evolution/",
-        "https://stake-token.com/uk/providers/evolution/",
-        "https://stake-token.com/hi/providers/evolution/",
-        "https://stake-token.com/uz/providers/evolution/",
-        "https://stake-token.com/kk/providers/evolution/",
-        "https://stake-token.com/tg/providers/evolution/",
-        "https://stake-token.com/de/providers/evolution/",
-        "https://stake-token.com/it/providers/evolution/",
-        "https://stake-token.com/es/providers/evolution/",
-        "https://stake-token.com/tr/providers/evolution/",
-        "https://stake-token.com/az/providers/evolution/",
-        "https://stake-token.com/hy/providers/evolution/",
-        "https://stake-token.com/ro-MD/providers/evolution/",
-        "https://stake-token.com/fr/providers/evolution/"
+        "https://stake-token.com/it/providers/evolution/"
       ]
     },
     {
@@ -597,6 +437,33 @@ Total output lines: 1344
     {
       "field": "title",
       "urls": [
+        "https://stake-token.com/ru/providers/pragmatic-play/",
+        "https://stake-token.com/uk/providers/pragmatic-play/",
+        "https://stake-token.com/kk/providers/pragmatic-play/",
+        "https://stake-token.com/tg/providers/pragmatic-play/"
+      ]
+    },
+    {
+      "field": "title",
+      "urls": [
+        "https://stake-token.com/ru/providers/hacksaw-gaming/",
+        "https://stake-token.com/uk/providers/hacksaw-gaming/",
+        "https://stake-token.com/kk/providers/hacksaw-gaming/",
+        "https://stake-token.com/tg/providers/hacksaw-gaming/"
+      ]
+    },
+    {
+      "field": "title",
+      "urls": [
+        "https://stake-token.com/ru/providers/evolution/",
+        "https://stake-token.com/uk/providers/evolution/",
+        "https://stake-token.com/kk/providers/evolution/",
+        "https://stake-token.com/tg/providers/evolution/"
+      ]
+    },
+    {
+      "field": "title",
+      "urls": [
         "https://stake-token.com/pl/sports/",
         "https://stake-token.com/uz/sports/",
         "https://stake-token.com/de/sports/",
@@ -638,6 +505,27 @@ Total output lines: 1344
     {
       "field": "title",
       "urls": [
+        "https://stake-token.com/uz/providers/pragmatic-play/",
+        "https://stake-token.com/az/providers/pragmatic-play/"
+      ]
+    },
+    {
+      "field": "title",
+      "urls": [
+        "https://stake-token.com/uz/providers/hacksaw-gaming/",
+        "https://stake-token.com/az/providers/hacksaw-gaming/"
+      ]
+    },
+    {
+      "field": "title",
+      "urls": [
+        "https://stake-token.com/uz/providers/evolution/",
+        "https://stake-token.com/az/providers/evolution/"
+      ]
+    },
+    {
+      "field": "title",
+      "urls": [
         "https://stake-token.com/de/",
         "https://stake-token.com/fr/"
       ]
@@ -656,72 +544,6 @@ Total output lines: 1344
         "https://stake-token.com/es/vip/",
         "https://stake-token.com/ro-MD/vip/",
         "https://stake-token.com/fr/vip/"
-      ]
-    },
-    {
-      "field": "desc",
-      "urls": [
-        "https://stake-token.com/en/providers/pragmatic-play/",
-        "https://stake-token.com/ru/providers/pragmatic-play/",
-        "https://stake-token.com/pl/providers/pragmatic-play/",
-        "https://stake-token.com/pt/providers/pragmatic-play/",
-        "https://stake-token.com/uk/providers/pragmatic-play/",
-        "https://stake-token.com/hi/providers/pragmatic-play/",
-        "https://stake-token.com/uz/providers/pragmatic-play/",
-        "https://stake-token.com/kk/providers/pragmatic-play/",
-        "https://stake-token.com/tg/providers/pragmatic-play/",
-        "https://stake-token.com/de/providers/pragmatic-play/",
-        "https://stake-token.com/it/providers/pragmatic-play/",
-        "https://stake-token.com/es/providers/pragmatic-play/",
-        "https://stake-token.com/tr/providers/pragmatic-play/",
-        "https://stake-token.com/az/providers/pragmatic-play/",
-        "https://stake-token.com/hy/providers/pragmatic-play/",
-        "https://stake-token.com/ro-MD/providers/pragmatic-play/",
-        "https://stake-token.com/fr/providers/pragmatic-play/"
-      ]
-    },
-    {
-      "field": "desc",
-      "urls": [
-        "https://stake-token.com/en/providers/hacksaw-gaming/",
-        "https://stake-token.com/ru/providers/hacksaw-gaming/",
-        "https://stake-token.com/pl/providers/hacksaw-gaming/",
-        "https://stake-token.com/pt/providers/hacksaw-gaming/",
-        "https://stake-token.com/uk/providers/hacksaw-gaming/",
-        "https://stake-token.com/hi/providers/hacksaw-gaming/",
-        "https://stake-token.com/uz/providers/hacksaw-gaming/",
-        "https://stake-token.com/kk/providers/hacksaw-gaming/",
-        "https://stake-token.com/tg/providers/hacksaw-gaming/",
-        "https://stake-token.com/de/providers/hacksaw-gaming/",
-        "https://stake-token.com/it/providers/hacksaw-gaming/",
-        "https://stake-token.com/es/providers/hacksaw-gaming/",
-        "https://stake-token.com/tr/providers/hacksaw-gaming/",
-        "https://stake-token.com/az/providers/hacksaw-gaming/",
-        "https://stake-token.com/hy/providers/hacksaw-gaming/",
-        "https://stake-token.com/ro-MD/providers/hacksaw-gaming/",
-        "https://stake-token.com/fr/providers/hacksaw-gaming/"
-      ]
-    },
-    {
-      "field": "desc",
-      "urls": [
-        "https://stake-token.com/en/providers/evolution/",
-        "https://stake-token.com/ru/providers/evolution/",
-        "https://stake-token.com/pl/providers/evolution/",
-        "https://stake-token.com/pt/providers/evolution/",
-        "https://stake-token.com/uk/providers/evolution/",
-        "https://stake-token.com/hi/providers/evolution/",
-        "https://stake-token.com/uz/providers/evolution/",
-        "https://stake-token.com/kk/providers/evolution/",
-        "https://stake-token.com/tg/providers/evolution/",
-        "https://stake-token.com/de/providers/evolution/",
-        "https://stake-token.com/it/providers/evolution/",
-        "https://stake-token.com/es/providers/evolution/",
-        "https://stake-token.com/tr/providers/evolution/",
-        "https://stake-token.com/az/providers/evolution/",
-        "https://stake-token.com/hy/providers/evolution/",
-        "https://stake-token.com/ro-MD/providers/evolution/",
-        "https://stake-token.com/fr/providers/evolution/"
       ]
     }
   ],

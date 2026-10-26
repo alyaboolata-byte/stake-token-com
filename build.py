@@ -15,6 +15,7 @@ ROOT=Path(__file__).parent
 OUT=ROOT/'dist'
 DOMAIN='https://stake-token.com'
 AFF='https://r1wbjhb.com/?p=xvb7'
+CLARITY_ID='z3qz3to7bx'
 E=html.escape
 ROUTES={'casino':'casino','sports':'sports','payments':'payments','registration':'registration','login':'login','mirror':'mirror','bonus':'bonus','vip':'vip','app':'app','pulse':'esports/stake-pulse','high':'casino/high-stakes','fairness':'casino/provably-fair'}
 PROVIDERS={'pragmatic-play':'Pragmatic Play','hacksaw-gaming':'Hacksaw Gaming','evolution':'Evolution'}
@@ -38,6 +39,8 @@ def a(lang,path,title,cls=''):
  return f'<a class="{cls}" href="{url(lang,path)}">{E(title)}</a>'
 def cta(u,label=None,cls=''):
  return f'<a class="btn {cls}" href="{E(AFF)}" rel="sponsored noopener" target="_blank">{E(label or u["register"])}</a>'
+def clarity_tag():
+ return '<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","'+CLARITY_ID+'");</script>'
 def heading(u,k):
  return {'fairness':'Provably Fair'}.get(k,u.get(k,k))
 def language(lang,path):
@@ -63,7 +66,7 @@ def topic(lang,key):
  return f'<article class="topic"><h3>{E(heading(u,key))}</h3>{paragraph(t[key])}{a(lang,ROUTES[key],u["details"],"textlink")}{cta(u,cls="card-cta")}</article>'
 def promo(lang):
  u=UI[lang]
- return '<section class="bonus-panel"><img src="/assets/bonus-scene.webp" alt="'+E(BONUS_TEXT[lang])+'" width="1600" height="900" loading="lazy"><div class="bonus-copy"><img src="/assets/stake-logo.png" alt="Stake" width="2025" height="1154"><p class="eyebrow">'+E(u['bonus'])+'</p><h2>'+E(BONUS_TEXT[lang])+'</h2>'+cta(u)+'</div></section>'
+ return '<a class="promo" href="'+E(AFF)+'" rel="sponsored noopener" target="_blank" aria-label="'+E(u['register'])+'"><img src="/assets/stake-social-preview-v2.webp" alt="Stake '+E(u['casino'])+'" width="1200" height="630" loading="lazy"></a>'
 def provider_cards(lang):
  u=UI[lang]
  return '<div class="providers">'+''.join('<article class="provider">'+a(lang,'providers/'+slug,f'{name}')+f'<a href="{url(lang,"providers/"+slug)}"><img src="/assets/providers/{slug}.webp" alt="{name}" width="300" height="80" loading="lazy"></a><h3>'+E(name)+'</h3>'+paragraph(' · '.join(g[1] for g in GAMES if g[2]==name))+a(lang,'providers/'+slug,u['details'],'textlink')+'</article>' for slug,name in PROVIDERS.items())+'</div>'
@@ -88,8 +91,6 @@ def footer(lang,path):
  return '<footer class="footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="'+url(lang)+'"><img src="/assets/stake-logo.png" alt="Stake" width="2025" height="1154"></a><p>stake-token.com</p></div>'+''.join('<div><h3>'+E(heading(u,g[0]))+'</h3>'+''.join(a(lang,ROUTES[k],heading(u,k)) for k in g)+'</div>' for g in groups)+'</div><div class="footer-languages">'+''.join(a(l,path,v['name']) for l,v in UI.items())+'</div></div></footer>'
 def document(lang,path,title,h1,description,body,kind='WebPage',faqdata=None):
  u=UI[lang];canonical=DOMAIN+url(lang,path)
- title=f'{title} | {u["name"]}'
- description=f'{description} ({u["name"]})'
  if path:description=h1+'. '+description
  alternates=''.join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN+url(l,path)}">' for l in UI)+f'<link rel="alternate" hreflang="x-default" href="{DOMAIN+url("en",path)}">'
  for g,d in GEO.items():
@@ -98,9 +99,9 @@ def document(lang,path,title,h1,description,body,kind='WebPage',faqdata=None):
  schema=[{'@context':'https://schema.org','@type':kind,'name':h1,'description':description,'url':canonical,'inLanguage':lang,'isPartOf':{'@type':'WebSite','name':'Stake','url':DOMAIN+url(lang)}}]
  if path:schema.append({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Stake','item':DOMAIN+url(lang)},{'@type':'ListItem','position':2,'name':h1,'item':canonical}]})
  locales={'en':'en_US','ru':'ru_RU','pl':'pl_PL','pt':'pt_PT','uk':'uk_UA','hi':'hi_IN','uz':'uz_UZ','kk':'kk_KZ','tg':'tg_TJ','de':'de_DE','it':'it_IT','es':'es_ES','tr':'tr_TR','az':'az_AZ','hy':'hy_AM','ro-MD':'ro_MD','fr':'fr_FR'}
- og=DOMAIN+'/assets/bonus-scene.webp'
+ og=DOMAIN+'/assets/stake-social-preview-v2.webp'
  meta=f'<title>{E(title)}</title><meta name="description" content="{E(description)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{canonical}">{alternates}<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="Stake"><meta property="og:locale" content="{locales[lang]}"><meta property="og:image" content="{og}"><meta property="og:image:type" content="image/webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{E(u["hero"])}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(description)}"><meta name="twitter:image" content="{og}"><meta name="twitter:image:alt" content="{E(u["hero"])}">'+''.join(f'<meta property="og:locale:alternate" content="{v}">' for k,v in locales.items() if k!=lang)
- out='<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+meta+'<link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/assets/site.css?v=geo-v7-20261025"><script src="/assets/site.js" defer></script><script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False).replace('</', '<' + chr(92) + '/')+'</script></head><body>'+header(lang,path)+'<main id="content">'+body+'</main>'+footer(lang,path)+'</body></html>'
+ out='<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+meta+'<link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/assets/site.css?v=geo-v7-20261026"><script src="/assets/site.js" defer></script>'+clarity_tag()+'<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False).replace('</', '<' + chr(92) + '/')+'</script></head><body>'+header(lang,path)+'<main id="content">'+body+'</main>'+footer(lang,path)+'</body></html>'
  out=re.sub(r'<p class="source-note">.*?</p>','',out)
  out=out.replace('</body>',mobile_actions(lang)+'</body>')
  out=out.replace('—','-').replace('–','-')
@@ -154,13 +155,13 @@ def game_page(lang,g):
   content+='<figure class="interface-shot"><img src="'+INTERFACE_IMAGES[slug]+'" alt="Stake '+E(name)+' — English interface" loading="lazy"></figure>'
  if slug in ['mines','dice','limbo']:content+=calculator(lang,'2')
  content+='<section class="faq"><h2>'+E(u['faq'])+'</h2><details open><summary>'+E(name+' — '+labels['question'])+'</summary>'+paragraph(EXTRA[lang][GAMES.index(g)])+'</details></section><p class="source-note">'+E(labels['version'])+': '+f'<a href="{E(SOURCES[slug])}" rel="nofollow noopener" target="_blank">{E(labels["source"])}</a></p><h2>'+E(u['related'])+'</h2>'+cards(lang,[x for x in GAMES if x[3]==cat and x[0]!=slug][:3])
- article(lang,'casino/games/'+slug,name+' — '+provider,copy,content,'/assets/games/'+slug+'.webp')
+ article(lang,'casino/games/'+slug,name+': '+u['how']+' - '+provider,copy,content,'/assets/games/'+slug+'.webp')
 def provider_page(lang,slug,name):
  u=UI[lang];items=[g for g in GAMES if g[2]==name];labels=LABELS[lang]
  rows=''.join('<tr><td>'+a(lang,'casino/games/'+g[0],g[1])+'</td><td>'+E(FACTS[g[0]].get('rtp','—'))+'</td><td>'+E(FACTS[g[0]].get('field') or FACTS[g[0]].get('features') or '—')+'</td></tr>' for g in items)
- lead=name+': '+', '.join(g[1] for g in items)+'.'
+ lead=name+': '+', '.join(g[1] for g in items)+'. '+COPY[lang]['casino']
  content='<img class="provider-logo" src="/assets/providers/'+slug+'.webp" alt="'+E(name)+'" width="300" height="80"><h2>'+E(u['allgames'])+'</h2><div class="table-wrap"><table><tr><th>'+E(u['game'])+'</th><th>RTP</th><th>'+E(labels['features'])+'</th></tr>'+rows+'</table></div>'+cards(lang,items)+'<h2>'+E(u['check'])+'</h2><p>'+E(PAGES[lang]['casino'].split('|')[1])+'</p>'
- article(lang,'providers/'+slug,name,lead,content)
+ article(lang,'providers/'+slug,name+': '+u['provider'],lead,content)
 def beat_page(lang):
  u=UI[lang];lead=PAGES[lang]['pulse'].split('|')[2]
  content=detail_blocks(lang,'pulse')+'<div class="table-wrap"><table><tr><th>Series</th><td>Stake Pulse</td></tr><tr><th>Edition</th><td>Beat III</td></tr><tr><th>Game</th><td>Counter-Strike 2</td></tr><tr><th>Date</th><td>12–17 October 2026</td></tr><tr><th>Teams</th><td>16</td></tr><tr><th>Prize pool</th><td>80,000 USD</td></tr><tr><th>Match boundary</th><td>BO3 differs from a single-map market</td></tr></table></div><h2>'+E(u['related'])+'</h2>'+a(lang,'esports/stake-pulse','Stake Pulse','textlink')
@@ -218,9 +219,9 @@ def geo_document(geo,path,page,body):
  schema[0]['spatialCoverage']={'@type':'Country','name':data['name']}
  if page.get('faq'):
   schema.append({'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':answer}} for q,answer in page['faq']]})
- og=DOMAIN+'/assets/bonus-scene.webp'
- meta='<title>'+E(page['title'])+'</title><meta name="description" content="'+E(page['description'])+'"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="'+canonical+'">'+alternates+'<meta property="og:title" content="'+E(page['title'])+'"><meta property="og:description" content="'+E(page['description'])+'"><meta property="og:type" content="website"><meta property="og:url" content="'+canonical+'"><meta property="og:site_name" content="Stake"><meta property="og:locale" content="'+data['hreflang'].replace('-','_')+'"><meta property="og:image" content="'+og+'"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+E(page['title'])+'"><meta name="twitter:description" content="'+E(page['description'])+'"><meta name="twitter:image" content="'+og+'">'
- out='<!doctype html><html lang="'+data['hreflang']+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+meta+'<link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/assets/site.css?v=geo-v7-20261025"><script src="/assets/site.js" defer></script><script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False).replace('</','<'+chr(92)+'/')+'</script></head><body class="geo-document geo-'+geo+'">'+geo_header(geo,path)+'<main id="content">'+body+'</main>'+geo_footer(geo,path)+'</body></html>'
+ og=DOMAIN+'/assets/stake-social-preview-v2.webp'
+ meta='<title>'+E(page['title'])+'</title><meta name="description" content="'+E(page['description'])+'"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="'+canonical+'">'+alternates+'<meta property="og:title" content="'+E(page['title'])+'"><meta property="og:description" content="'+E(page['description'])+'"><meta property="og:type" content="website"><meta property="og:url" content="'+canonical+'"><meta property="og:site_name" content="Stake"><meta property="og:locale" content="'+data['hreflang'].replace('-','_')+'"><meta property="og:image" content="'+og+'"><meta property="og:image:type" content="image/webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="'+E(page['h1'])+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+E(page['title'])+'"><meta name="twitter:description" content="'+E(page['description'])+'"><meta name="twitter:image" content="'+og+'"><meta name="twitter:image:alt" content="'+E(page['h1'])+'">'
+ out='<!doctype html><html lang="'+data['hreflang']+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+meta+'<link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/assets/site.css?v=geo-v7-20261026"><script src="/assets/site.js" defer></script>'+clarity_tag()+'<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False).replace('</','<'+chr(92)+'/')+'</script></head><body class="geo-document geo-'+geo+'">'+geo_header(geo,path)+'<main id="content">'+body+'</main>'+geo_footer(geo,path)+'</body></html>'
  out=out.replace('—','-').replace('–','-')
  dest=OUT/geo/path/'index.html';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(out)
  MANIFEST.append({'lang':data['hreflang'],'cluster':'geo','geo':geo,'path':path,'url':canonical,'title':page['title'],'h1':page['h1'],'description':page['description'],'file':str(dest.relative_to(OUT))})

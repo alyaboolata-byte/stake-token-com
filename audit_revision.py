@@ -45,6 +45,11 @@ def main():
    if len(val)!=1:issues.append((row['file'],key,len(val)))
   if p.canon!=[row['url']]:issues.append((row['file'],'canonical mismatch'))
   if not p.schemas or None in p.schemas:issues.append((row['file'],'invalid schema'))
+  if 'https://www.clarity.ms/tag/' not in raw or 'z3qz3to7bx' not in raw:issues.append((row['file'],'clarity missing'))
+  for marker in ['property="og:image:type"','property="og:image:width"','property="og:image:height"','property="og:image:alt"','name="twitter:image:alt"','/assets/stake-social-preview-v2.webp']:
+   if marker not in raw:issues.append((row['file'],'social metadata missing',marker))
+  for asset in p.assets:
+   if asset.startswith('/') and not (OUT/asset.lstrip('/')).is_file():issues.append((row['file'],'missing asset',asset))
   bad=[c for c in raw if c in '—–' or 0x1f300<=ord(c)<=0x1faff]
   if bad:issues.append((row['file'],'forbidden characters',sorted(set(bad))))
  for url,p in pages.items():
