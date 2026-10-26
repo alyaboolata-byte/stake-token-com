@@ -1,27 +1,36 @@
 # stake-token.com
 
-Исходники сайта на 17 языках. Статический генератор без зависимостей Python.
+Production-сайт Stake под приоритетные GEO США, Канада и Австралия.
+
+## Статус
+
+Завершён и опубликован 26 октября 2026 года.
+
+- Production: https://stake-token.com/
+- Vercel project: `stake-token-com`
+- GitHub: `alyaboolata-byte/stake-token-com`
+- Sitemap: 558 canonical URL
+- Основные локали: 17 языков
+- Приоритетные региональные хабы: `en-US`, `en-CA`, `en-AU`
+- Microsoft Clarity: установлен
+- Google и Яндекс verification-файлы: опубликованы
+- Последний полный live-аудит: 558 из 558 URL отвечают 200, ошибок release gate нет
+
+Корень домена служит только для определения языка, закрыт от индексации и переводит пользователя на подходящую локаль. Английская версия используется по умолчанию.
 
 ## Сборка
 
 ```sh
 python3 build.py
 python3 check.py
+python3 audit_revision.py
 ```
 
-Готовые страницы создаются в `dist/`. Исходники текстов находятся в `src/`; локальные официальные ассеты — в `public/assets/`. Партнёрская ссылка задана только для этого домена в `build.py`.
-
-Для повторной отрисовки баннеров: `python3 build.py --banners`, затем `node render-banners.cjs` с установленным `sharp`. Экспортированные баннеры уже включены в исходники, поэтому обычная сборка не требует рендерера.
-
-## Статус
-
-Это рабочая сборка, не завершённый production-релиз. Открытые пункты указаны в `research/release-status.md` и `research/technical-audit.json`. Техническая успешная сборка не подтверждает индексацию, позиции или завершённую редакторскую приёмку.
+Готовые страницы создаются в `dist/`. Исходники текстов находятся в `src/`, ассеты в `public/assets/`. Партнёрская ссылка этого домена задаётся в `build.py`.
 
 ## Инфраструктура
 
-- GitHub: `alyaboolata-byte/stake-token-com`, закрытый репозиторий.
-- Vercel: `stake-token-com`, `prj_GV2otaqRYKImD3WklPFKplPS1XhH`.
-- Team: `team_r0IuCpQ56lXi60vMn9wDIEpR`.
-- Домен `stake-token.com` добавлен и подтверждён в Vercel. Публичный production-деплой не выполнялся.
-
-Секретов и ключей доступа в исходниках нет.
+- Vercel project ID: `prj_GV2otaqRYKImD3WklPFKplPS1XhH`
+- Vercel team ID: `team_r0IuCpQ56lXi60vMn9wDIEpR`
+- `stake-token.com` подтверждён и обслуживается production-деплоем
+- `www.stake-token.com` подтверждён и перенаправляется на основной домен кодом 308
