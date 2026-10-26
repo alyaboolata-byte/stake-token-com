@@ -178,3 +178,11 @@ td,th{border-color:var(--stake-line)}
  .geo-selector{padding-left:14px;padding-right:14px}
 }
 
+
+/* mobile hero composition 2026-10-26 */
+@media(max-width:760px){
+  .hero{display:flex;flex-direction:column;min-height:0;padding-bottom:18px}
+  .hero:before{background:linear-gradient(180deg,#052c34 0%,#052c34 46%,#052c34cc 60%,#052c3400 82%);pointer-events:none}
+  .hero-copy{order:1;width:calc(100% - 32px);padding:38px 0 28px}
+  .hero-art{position:relative;order:2;right:auto;top:auto;width:calc(100% - 32px);height:auto;aspect-ratio:1194/685;margin:0 16px;border:1px solid #31505b;border-radius:10px;object-fit:contain;object-position:center bottom;box-shadow:0 16px 36px #0006;display:block}
+}
