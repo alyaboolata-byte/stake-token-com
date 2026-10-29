@@ -16,6 +16,7 @@ OUT=ROOT/'dist'
 DOMAIN='https://stake-token.com'
 AFF='https://r1wbjhb.com/?p=xvb7'
 CLARITY_ID='z3qz3to7bx'
+LASTMOD='2026-10-29'
 E=html.escape
 ROUTES={'casino':'casino','sports':'sports','payments':'payments','registration':'registration','login':'login','mirror':'mirror','bonus':'bonus','vip':'vip','app':'app','pulse':'esports/stake-pulse','high':'casino/high-stakes','fairness':'casino/provably-fair'}
 PROVIDERS={'pragmatic-play':'Pragmatic Play','hacksaw-gaming':'Hacksaw Gaming','evolution':'Evolution'}
@@ -26,10 +27,49 @@ INTERFACE_IMAGES={
 'keno':'/assets/screens/keno-interface.webp','limbo':'/assets/screens/limbo-interface.webp',
 'sweet-bonanza':'/assets/interfaces/sweet-bonanza.webp',
 'wanted-dead-or-a-wild':'/assets/interfaces/wanted-dead-or-a-wild.webp'}
-BONUS_TEXT={
-'en':'500% on the first crypto deposit','ru':'500% на первый крипто-депозит','pl':'500% na pierwszy depozyt kryptowalutowy','pt':'500% no primeiro depósito em cripto','uk':'500% на перший крипто-депозит','hi':'पहले क्रिप्टो डिपॉज़िट पर 500%','uz':'Birinchi kripto depozitga 500%','kk':'Алғашқы крипто депозитке 500%','tg':'500% ба аввалин пасандози крипто','de':'500% auf die erste Krypto-Einzahlung','it':'500% sul primo deposito crypto','es':'500% en el primer depósito cripto','tr':'İlk kripto yatırımına %500','az':'İlk kripto depozitə 500%','hy':'500% առաջին կրիպտո ավանդի համար','ro-MD':'500% la prima depunere crypto','fr':'500% sur le premier dépôt crypto'}
 CAT_LABELS={
 'en':['Stake Originals','Slots','Live Casino'],'ru':['Stake Originals','Слоты','Live-казино'],'pl':['Stake Originals','Automaty','Kasyno na żywo'],'pt':['Stake Originals','Slots','Casino ao vivo'],'uk':['Stake Originals','Слоти','Live-казино'],'hi':['Stake Originals','स्लॉट','लाइव कैसीनो'],'uz':['Stake Originals','Slotlar','Jonli kazino'],'kk':['Stake Originals','Слоттар','Тікелей казино'],'tg':['Stake Originals','Слотҳо','Казинои зинда'],'de':['Stake Originals','Slots','Live-Casino'],'it':['Stake Originals','Slot','Casinò live'],'es':['Stake Originals','Tragaperras','Casino en vivo'],'tr':['Stake Originals','Slotlar','Canlı casino'],'az':['Stake Originals','Slotlar','Canlı kazino'],'hy':['Stake Originals','Սլոթեր','Ուղիղ կազինո'],'ro-MD':['Stake Originals','Sloturi','Cazinou live'],'fr':['Stake Originals','Machines à sous','Casino en direct']}
+TOKEN_INFO={
+'en':('Stake token: coin, network and balance are different','Stake does not publish a native casino cryptocurrency called Stake Token. The international wallet accepts specific cryptocurrencies on specific networks. Stake Cash is a separate promotional balance used by Stake.us, not a blockchain asset. Never send a coin or token merely because its name contains Stake.','Does Stake have an official crypto token?','The current official crypto guidance lists supported assets and networks but does not identify a native Stake Token. Stake Cash belongs to the separate US promotional product and is not a cryptocurrency.'),
+'ru':('Stake token: монета, сеть и баланс отличаются','Stake не публикует собственную криптовалюту казино под названием Stake Token. Международный кошелёк принимает конкретные криптовалюты в конкретных сетях. Stake Cash является отдельным промобалансом Stake.us, а не блокчейн-активом. Не отправляй монету или токен только из-за слова Stake в названии.','Есть ли у Stake официальный криптотокен?','В актуальной официальной справке перечислены поддерживаемые активы и сети, но собственного Stake Token там нет. Stake Cash относится к отдельному продукту США и не является криптовалютой.'),
+'pl':('Stake token: moneta, sieć i saldo to różne rzeczy','Stake nie publikuje własnej kryptowaluty kasyna o nazwie Stake Token. Portfel międzynarodowy przyjmuje określone kryptowaluty w określonych sieciach. Stake Cash to osobne saldo promocyjne Stake.us, a nie aktywo blockchain.','Czy Stake ma oficjalny token kryptowalutowy?','Aktualna oficjalna pomoc wymienia obsługiwane aktywa i sieci, ale nie wskazuje własnego Stake Token. Stake Cash należy do osobnego produktu w USA i nie jest kryptowalutą.'),
+'pt':('Stake token: moeda, rede e saldo são diferentes','A Stake não publica uma criptomoeda nativa de casino chamada Stake Token. A carteira internacional aceita criptomoedas específicas em redes específicas. Stake Cash é um saldo promocional separado da Stake.us, não um ativo blockchain.','A Stake tem um token cripto oficial?','A ajuda oficial atual lista ativos e redes suportados, mas não identifica um Stake Token nativo. Stake Cash pertence ao produto promocional separado dos EUA e não é criptomoeda.'),
+'uk':('Stake token: монета, мережа та баланс відрізняються','Stake не публікує власну криптовалюту казино під назвою Stake Token. Міжнародний гаманець приймає конкретні криптовалюти в конкретних мережах. Stake Cash є окремим промобалансом Stake.us, а не блокчейн-активом.','Чи має Stake офіційний криптотокен?','Актуальна офіційна довідка перелічує підтримувані активи й мережі, але власного Stake Token там немає. Stake Cash належить до окремого продукту США і не є криптовалютою.'),
+'hi':('Stake token: सिक्का, नेटवर्क और बैलेंस अलग हैं','Stake, Stake Token नाम की कोई मूल कैसीनो क्रिप्टोकरेंसी प्रकाशित नहीं करता। अंतरराष्ट्रीय वॉलेट केवल तय क्रिप्टोकरेंसी और तय नेटवर्क स्वीकार करता है। Stake Cash, Stake.us का अलग प्रचार बैलेंस है, ब्लॉकचेन संपत्ति नहीं।','क्या Stake का आधिकारिक क्रिप्टो टोकन है?','मौजूदा आधिकारिक सहायता समर्थित संपत्तियाँ और नेटवर्क बताती है, लेकिन किसी मूल Stake Token को नहीं। Stake Cash अलग अमेरिकी प्रचार उत्पाद है और क्रिप्टोकरेंसी नहीं है।'),
+'uz':('Stake token: tanga, tarmoq va balans boshqa tushunchalar','Stake Stake Token nomli o‘z kazino kriptovalyutasini e’lon qilmagan. Xalqaro hamyon faqat ko‘rsatilgan kriptovalyuta va tarmoqlarni qabul qiladi. Stake Cash Stake.us uchun alohida reklama balansi, blokcheyn aktivi emas.','Stake rasmiy kripto tokeniga egami?','Amaldagi rasmiy yordam qo‘llab-quvvatlanadigan aktiv va tarmoqlarni sanaydi, lekin mahalliy Stake Tokenni ko‘rsatmaydi. Stake Cash AQShdagi alohida reklama mahsuloti va kriptovalyuta emas.'),
+'kk':('Stake token: монета, желі және баланс бөлек','Stake Stake Token деп аталатын жеке казино криптовалютасын жарияламайды. Халықаралық әмиян нақты криптовалюталарды нақты желілерде қабылдайды. Stake Cash Stake.us жүйесіндегі бөлек промобаланс, блокчейн активі емес.','Stake ресми криптотокені бар ма?','Қазіргі ресми анықтамада қолдау көрсетілетін активтер мен желілер бар, бірақ жеке Stake Token көрсетілмеген. Stake Cash АҚШ-тағы бөлек промоөнім және криптовалюта емес.'),
+'tg':('Stake token: танга, шабака ва баланс фарқ доранд','Stake криптовалютаи худии казино бо номи Stake Token нашр намекунад. Ҳамёни байналмилалӣ танҳо дороиҳо ва шабакаҳои муайянро қабул мекунад. Stake Cash баланси алоҳидаи таблиғотии Stake.us аст, на дороии блокчейн.','Оё Stake токени расмии крипто дорад?','Роҳнамои расмӣ дороиҳо ва шабакаҳои дастгиришавандаро меорад, аммо Stake Token-и худиро нишон намедиҳад. Stake Cash маҳсулоти алоҳидаи ИМА аст ва криптовалюта нест.'),
+'de':('Stake Token: Coin, Netzwerk und Guthaben sind verschieden','Stake veröffentlicht keine eigene Casino-Kryptowährung namens Stake Token. Die internationale Wallet akzeptiert bestimmte Kryptowährungen in bestimmten Netzwerken. Stake Cash ist ein separates Aktionsguthaben von Stake.us und kein Blockchain-Asset.','Hat Stake einen offiziellen Krypto-Token?','Die aktuelle offizielle Hilfe nennt unterstützte Assets und Netzwerke, aber keinen eigenen Stake Token. Stake Cash gehört zum separaten US-Aktionsprodukt und ist keine Kryptowährung.'),
+'it':('Stake token: moneta, rete e saldo sono diversi','Stake non pubblica una criptovaluta nativa del casinò chiamata Stake Token. Il wallet internazionale accetta criptovalute specifiche su reti specifiche. Stake Cash è un saldo promozionale separato di Stake.us, non un asset blockchain.','Stake ha un token crypto ufficiale?','La guida ufficiale attuale elenca asset e reti supportati, ma non identifica uno Stake Token nativo. Stake Cash appartiene al prodotto promozionale separato degli USA e non è una criptovaluta.'),
+'es':('Stake token: moneda, red y saldo son distintos','Stake no publica una criptomoneda nativa del casino llamada Stake Token. El monedero internacional acepta criptomonedas concretas en redes concretas. Stake Cash es un saldo promocional separado de Stake.us, no un activo blockchain.','¿Stake tiene un token cripto oficial?','La ayuda oficial actual enumera activos y redes admitidos, pero no identifica un Stake Token nativo. Stake Cash pertenece al producto promocional separado de EE. UU. y no es una criptomoneda.'),
+'tr':('Stake token: coin, ağ ve bakiye farklıdır','Stake, Stake Token adlı yerel bir casino kripto parası yayımlamaz. Uluslararası cüzdan yalnızca belirli kripto paraları belirli ağlarda kabul eder. Stake Cash, Stake.us için ayrı bir promosyon bakiyesidir ve blockchain varlığı değildir.','Stake’in resmi bir kripto tokeni var mı?','Güncel resmi yardım desteklenen varlıkları ve ağları listeler, ancak yerel bir Stake Token belirtmez. Stake Cash ayrı ABD promosyon ürününe aittir ve kripto para değildir.'),
+'az':('Stake token: sikkə, şəbəkə və balans fərqlidir','Stake Stake Token adlı yerli kazino kriptovalyutası dərc etmir. Beynəlxalq pulqabı yalnız müəyyən kriptovalyutaları müəyyən şəbəkələrdə qəbul edir. Stake Cash Stake.us üçün ayrıca promo balansıdır, blokçeyn aktivi deyil.','Stake-in rəsmi kripto tokeni varmı?','Cari rəsmi yardım dəstəklənən aktiv və şəbəkələri sadalayır, amma yerli Stake Token göstərmir. Stake Cash ayrıca ABŞ promo məhsuludur və kriptovalyuta deyil.'),
+'hy':('Stake token. մետաղադրամը, ցանցը և հաշվեկշիռը տարբեր են','Stake-ը չի հրապարակում Stake Token անունով սեփական կազինո կրիպտոարժույթ։ Միջազգային դրամապանակն ընդունում է որոշակի կրիպտոարժույթներ որոշակի ցանցերում։ Stake Cash-ը Stake.us-ի առանձին խթանային հաշվեկշիռ է, ոչ բլոկչեյն ակտիվ։','Stake-ն ունի՞ պաշտոնական կրիպտո թոքեն։','Գործող պաշտոնական օգնությունը թվարկում է աջակցվող ակտիվներն ու ցանցերը, բայց սեփական Stake Token չի նշում։ Stake Cash-ը ԱՄՆ-ի առանձին խթանային արտադրանք է և կրիպտոարժույթ չէ։'),
+'ro-MD':('Stake token: moneda, rețeaua și soldul sunt diferite','Stake nu publică o criptomonedă nativă de cazinou numită Stake Token. Portofelul internațional acceptă criptomonede precise pe rețele precise. Stake Cash este un sold promoțional separat al Stake.us, nu un activ blockchain.','Stake are un token cripto oficial?','Ajutorul oficial actual enumeră activele și rețelele acceptate, dar nu identifică un Stake Token nativ. Stake Cash aparține produsului promoțional separat din SUA și nu este criptomonedă.'),
+'fr':('Stake token : monnaie, réseau et solde sont différents','Stake ne publie pas de cryptomonnaie native de casino appelée Stake Token. Le portefeuille international accepte des cryptomonnaies précises sur des réseaux précis. Stake Cash est un solde promotionnel séparé de Stake.us, pas un actif blockchain.','Stake possède-t-il un token crypto officiel ?','L’aide officielle actuelle répertorie les actifs et réseaux pris en charge, mais aucun Stake Token natif. Stake Cash appartient au produit promotionnel américain séparé et n’est pas une cryptomonnaie.')
+}
+NETWORK_WARNING={
+'en':'Use only the asset and network currently shown in the account wallet. Supported routes, minimums and withdrawal fees can change. Check the withdrawal screen before approving a transfer; this table is not a fixed fee quote.',
+'ru':'Используй только актив и сеть, которые сейчас показаны в кошельке аккаунта. Маршруты, минимумы и комиссии на вывод могут меняться. Перед подтверждением проверь экран вывода: эта таблица не является фиксированным тарифом.',
+'pl':'Używaj tylko aktywa i sieci widocznych obecnie w portfelu konta. Trasy, minima i opłaty za wypłatę mogą się zmieniać. Przed zatwierdzeniem sprawdź ekran wypłaty; tabela nie jest stałym cennikiem.',
+'pt':'Usa apenas o ativo e a rede mostrados na carteira da conta. Rotas, mínimos e taxas de levantamento podem mudar. Confirma o ecrã de levantamento antes da transferência; a tabela não é uma tarifa fixa.',
+'uk':'Використовуй лише актив і мережу, які зараз показані в гаманці акаунта. Маршрути, мінімуми та комісії на виведення можуть змінюватися. Перед підтвердженням перевір екран виведення.',
+'hi':'केवल वही संपत्ति और नेटवर्क उपयोग करें जो खाते के वॉलेट में अभी दिख रहे हैं। मार्ग, न्यूनतम राशि और निकासी शुल्क बदल सकते हैं। स्वीकृति से पहले निकासी स्क्रीन जाँचें; यह तालिका तय शुल्क नहीं है।',
+'uz':'Faqat hisob hamyonida hozir ko‘rsatilgan aktiv va tarmoqdan foydalaning. Yo‘nalishlar, minimumlar va yechish to‘lovlari o‘zgarishi mumkin. Tasdiqlashdan oldin yechish oynasini tekshiring.',
+'kk':'Тек аккаунт әмиянында қазір көрсетілген актив пен желіні пайдалан. Бағыттар, минимумдар және шығару комиссиялары өзгеруі мүмкін. Растау алдында шығару экранын тексер.',
+'tg':'Танҳо дороӣ ва шабакаеро истифода бар, ки ҳоло дар ҳамёни ҳисоб нишон дода шудааст. Роҳҳо, минимумҳо ва ҳаққи барориш метавонанд тағйир ёбанд. Пеш аз тасдиқ экрани бароришро санҷ.',
+'de':'Nutze nur Asset und Netzwerk, die aktuell in der Konto-Wallet angezeigt werden. Routen, Mindestbeträge und Auszahlungsgebühren können sich ändern. Prüfe vor der Freigabe den Auszahlungsbildschirm; die Tabelle ist kein Festpreis.',
+'it':'Usa solo asset e rete mostrati al momento nel wallet dell’account. Reti, minimi e commissioni di prelievo possono cambiare. Controlla la schermata di prelievo prima di approvare; la tabella non è una tariffa fissa.',
+'es':'Usa solo el activo y la red que aparecen en ese momento en el monedero de la cuenta. Las rutas, los mínimos y las comisiones de retiro pueden cambiar. Revisa la pantalla de retiro antes de aprobar.',
+'tr':'Yalnızca hesap cüzdanında o anda gösterilen varlık ve ağı kullan. Yollar, minimumlar ve çekim ücretleri değişebilir. Onaylamadan önce çekim ekranını kontrol et; tablo sabit ücret değildir.',
+'az':'Yalnız hesabın pulqabısında hazırda göstərilən aktiv və şəbəkədən istifadə et. Marşrutlar, minimumlar və çıxarış haqları dəyişə bilər. Təsdiqdən əvvəl çıxarış ekranını yoxla.',
+'hy':'Օգտագործիր միայն այն ակտիվն ու ցանցը, որոնք տվյալ պահին ցուցադրված են հաշվի դրամապանակում։ Ուղիները, նվազագույնները և ելքի վճարները կարող են փոխվել։ Հաստատելուց առաջ ստուգիր ելքի էկրանը։',
+'ro-MD':'Folosește doar activul și rețeaua afișate în acel moment în portofelul contului. Rutele, minimele și comisioanele de retragere se pot schimba. Verifică ecranul de retragere înainte de aprobare.',
+'fr':'Utilise uniquement l’actif et le réseau affichés actuellement dans le portefeuille du compte. Les routes, minimums et frais de retrait peuvent changer. Vérifie l’écran de retrait avant de valider.'
+}
+NETWORK_HEADERS={
+'en':('Asset','Networks in the current official list','Important field'),'ru':('Актив','Сети в актуальном официальном списке','Важное поле'),'pl':('Aktywo','Sieci w aktualnej oficjalnej liście','Ważne pole'),'pt':('Ativo','Redes na lista oficial atual','Campo importante'),'uk':('Актив','Мережі в актуальному офіційному списку','Важливе поле'),'hi':('संपत्ति','मौजूदा आधिकारिक सूची के नेटवर्क','महत्वपूर्ण फ़ील्ड'),'uz':('Aktiv','Joriy rasmiy ro‘yxatdagi tarmoqlar','Muhim maydon'),'kk':('Актив','Қазіргі ресми тізімдегі желілер','Маңызды өріс'),'tg':('Дороӣ','Шабакаҳои рӯйхати расмии ҷорӣ','Майдони муҳим'),'de':('Asset','Netzwerke der aktuellen offiziellen Liste','Wichtiges Feld'),'it':('Asset','Reti nell’elenco ufficiale attuale','Campo importante'),'es':('Activo','Redes en la lista oficial actual','Campo importante'),'tr':('Varlık','Güncel resmi listedeki ağlar','Önemli alan'),'az':('Aktiv','Cari rəsmi siyahıdakı şəbəkələr','Vacib sahə'),'hy':('Ակտիվ','Գործող պաշտոնական ցանկի ցանցեր','Կարևոր դաշտ'),'ro-MD':('Activ','Rețele din lista oficială actuală','Câmp important'),'fr':('Actif','Réseaux de la liste officielle actuelle','Champ important')
+}
 def catlabel(lang,cat):return CAT_LABELS[lang][list(CATEGORY).index(cat)]
 MANIFEST=[]
 
@@ -98,6 +138,7 @@ def document(lang,path,title,h1,description,body,kind='WebPage',faqdata=None):
   if match is not None:alternates+='<link rel="alternate" hreflang="'+d['hreflang']+'" href="'+DOMAIN+gurl(g,match)+'">'
  schema=[{'@context':'https://schema.org','@type':kind,'name':h1,'description':description,'url':canonical,'inLanguage':lang,'isPartOf':{'@type':'WebSite','name':'Stake','url':DOMAIN+url(lang)}}]
  if path:schema.append({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Stake','item':DOMAIN+url(lang)},{'@type':'ListItem','position':2,'name':h1,'item':canonical}]})
+ if faqdata:schema.append({'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':answer}} for q,answer in faqdata]})
  locales={'en':'en_US','ru':'ru_RU','pl':'pl_PL','pt':'pt_PT','uk':'uk_UA','hi':'hi_IN','uz':'uz_UZ','kk':'kk_KZ','tg':'tg_TJ','de':'de_DE','it':'it_IT','es':'es_ES','tr':'tr_TR','az':'az_AZ','hy':'hy_AM','ro-MD':'ro_MD','fr':'fr_FR'}
  og=DOMAIN+'/assets/stake-social-preview-v2.webp'
  meta=f'<title>{E(title)}</title><meta name="description" content="{E(description)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{canonical}">{alternates}<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="Stake"><meta property="og:locale" content="{locales[lang]}"><meta property="og:image" content="{og}"><meta property="og:image:type" content="image/webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{E(u["hero"])}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(description)}"><meta name="twitter:image" content="{og}"><meta name="twitter:image:alt" content="{E(u["hero"])}">'+''.join(f'<meta property="og:locale:alternate" content="{v}">' for k,v in locales.items() if k!=lang)
@@ -106,7 +147,7 @@ def document(lang,path,title,h1,description,body,kind='WebPage',faqdata=None):
  out=out.replace('</body>',mobile_actions(lang)+'</body>')
  out=out.replace('—','-').replace('–','-')
  dest=OUT/lang/path/'index.html';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(out)
- MANIFEST.append({'lang':lang,'path':path,'url':canonical,'title':title,'h1':h1,'description':description,'file':str(dest.relative_to(OUT))})
+ MANIFEST.append({'lang':lang,'path':path,'url':canonical,'lastmod':LASTMOD,'title':title,'h1':h1,'description':description,'file':str(dest.relative_to(OUT))})
 def home(lang):
  u=UI[lang];t=COPY[lang]
  u={**u,'hero':{'en':'Stake Casino and Sports Betting','ru':'Stake: казино и ставки на спорт','pl':'Stake: kasyno i zakłady sportowe','pt':'Stake: casino e apostas desportivas','uk':'Stake: казино та ставки на спорт','hi':'Stake कैसीनो और स्पोर्ट्स बेटिंग','uz':'Stake kazino va sportga stavkalar','kk':'Stake казино және спортқа ставкалар','tg':'Stake казино ва шартҳои варзишӣ','de':'Stake Casino und Sportwetten','it':'Stake casinò e scommesse sportive','es':'Stake casino y apuestas deportivas','tr':'Stake casino ve spor bahisleri','az':'Stake kazino və idman mərcləri','hy':'Stake կազինո և սպորտային խաղադրույքներ','ro-MD':'Stake cazinou și pariuri sportive','fr':'Stake casino et paris sportifs'}[lang]}
@@ -121,11 +162,11 @@ def home(lang):
  providers='<section class="section wrap"><h2>'+E(u['provider'])+'</h2>'+provider_cards(lang)+'</section>'
  geos=geo_selector() if lang=='en' else ''
  body=hero+ribbon+geos+casino+feature+slots+sport+topics+'<section class="wrap">'+promo(lang)+'</section>'+providers+'<section class="section wrap faq"><h2>'+E(u['faq'])+'</h2>'+''.join('<details><summary>'+E(q)+'</summary>'+paragraph(ans)+'</details>' for q,ans in FAQ[lang])+'</section>'
- document(lang,'','Stake — '+u['casino']+', '+u['sports']+' & Originals',u['hero'],u['intro'],body)
-def article(lang,path,name,lead,content,image=None):
+ document(lang,'','Stake - '+u['casino']+', '+u['sports']+' & Originals',u['hero'],u['intro'],body,faqdata=FAQ[lang])
+def article(lang,path,name,lead,content,image=None,faqdata=None):
  u=UI[lang]
  body='<div class="wrap"><nav class="crumb">'+a(lang,'','Stake')+' / '+E(name)+'</nav><header class="article-head"><h1>'+E(name)+'</h1>'+paragraph(lead)+'</header><div class="article-layout"><article class="article">'+content+'<div class="bottom-cta"><h2>'+E(u['register'])+'</h2>'+cta(u)+'</div></article><aside class="side">'+(f'<img src="{image}" alt="{E(name)}" width="300" height="400">' if image else '')+cta(u)+''.join(a(lang,ROUTES[k],heading(u,k)) for k in ['casino','payments','registration','vip','mirror'])+'</aside></div></div>'
- document(lang,path,name+' — Stake',name,lead,body)
+ document(lang,path,name+' - Stake',name,lead,body,faqdata=faqdata)
 def category_page(lang,cat):
  u=UI[lang];t=COPY[lang];items=[g for g in GAMES if g[3]==cat];labels=LABELS[lang]
  comparison=[]
@@ -144,9 +185,12 @@ def topic_page(lang,key):
  elif key=='high':content+=calculator(lang,'5')+facts_table(lang,[(labels['example'],'20 × 5 = 100'),(labels['profit'],'100 − 20 = 80')])
  elif key=='sports':content+=calculator(lang,'2.4')+'<div class="listlinks">'+a(lang,'esports/stake-pulse','Stake Pulse','pill')+'</div>'
  elif key=='vip':content+='<h2>VIP thresholds</h2><div class="table-wrap"><table><tr><th>Bronze</th><td>10,000</td><th>Silver</th><td>50,000</td></tr><tr><th>Gold</th><td>100,000</td><th>Platinum I</th><td>250,000</td></tr><tr><th>Platinum II</th><td>500,000</td><th>Platinum III</th><td>1,000,000</td></tr><tr><th>Diamond I</th><td>25,000,000</td><th>Obsidian</th><td>1,000,000,000</td></tr></table></div>'
- elif key=='payments':content+='<h2>'+E(u['check'])+'</h2><div class="table-wrap"><table><tr><th>BTC</th><td>Bitcoin</td></tr><tr><th>ETH</th><td>Ethereum / BSC</td></tr><tr><th>USDT</th><td>Ethereum / BSC / Polygon / Tron / Solana</td></tr><tr><th>USDC</th><td>Ethereum / BSC / Polygon / Solana</td></tr><tr><th>XRP</th><td>Ripple + destination tag</td></tr></table></div>'
+ elif key=='payments':
+  token_title,token_copy,token_q,token_a=TOKEN_INFO[lang]
+  nh=NETWORK_HEADERS[lang]
+  content+='<h2>'+E(u['check'])+'</h2><div class="table-wrap" role="region" aria-label="'+E(nh[1])+'" tabindex="0"><table class="network-table"><thead><tr><th>'+E(nh[0])+'</th><th>'+E(nh[1])+'</th><th>'+E(nh[2])+'</th></tr></thead><tbody><tr><td>BTC</td><td>Bitcoin native</td><td>Wallet address</td></tr><tr><td>ETH</td><td>Ethereum ERC20, BSC BEP20</td><td>Network</td></tr><tr><td>USDT</td><td>Ethereum ERC20, BSC BEP20, Polygon, Tron TRC20, Solana</td><td>Network</td></tr><tr><td>USDC</td><td>Ethereum ERC20, BSC BEP20, Polygon, Solana</td><td>Network</td></tr><tr><td>XRP</td><td>Ripple</td><td>Destination tag</td></tr><tr><td>EOS</td><td>EOS</td><td>Memo</td></tr></tbody></table></div><p class="insight">'+E(NETWORK_WARNING[lang])+'</p><section class="token-clarity"><h2>'+E(token_title)+'</h2>'+paragraph(token_copy)+'</section><section class="faq"><h2>'+E(u['faq'])+'</h2><details><summary>'+E(token_q)+'</summary>'+paragraph(token_a)+'</details></section>'
  content+='<h2>'+E(u['related'])+'</h2><div class="listlinks">'+''.join(a(lang,ROUTES[k],heading(u,k),'pill') for k in sets[key])+'</div>'
- article(lang,ROUTES[key],('Stake '+name if 'Stake' not in name else name),t[key],content)
+ article(lang,ROUTES[key],('Stake '+name if 'Stake' not in name else name),t[key],content,faqdata=[TOKEN_INFO[lang][2:]] if key=='payments' else None)
 def game_page(lang,g):
  slug,name,provider,cat=g;u=UI[lang];labels=LABELS[lang];copy=GAME_COPY[lang][slug];facts=FACTS[slug]
  factrows=[('game',name),('provider',provider),('rtp',facts.get('rtp')),('field',facts.get('field')),('rows',facts.get('rows')),('risk',facts.get('risk')),('mines',facts.get('mines')),('numbers',facts.get('numbers')),('draw',facts.get('draw')),('selected',facts.get('selected')),('lines',facts.get('lines')),('symbols',facts.get('symbols')),('scatter',facts.get('scatter')),('free',facts.get('free')),('multiplier',facts.get('multiplier')),('settings',facts.get('settings')),('features',facts.get('features'))]
@@ -224,9 +268,11 @@ def geo_document(geo,path,page,body):
  out='<!doctype html><html lang="'+data['hreflang']+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+meta+'<link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/assets/site.css?v=mobile-hero-20261026"><script src="/assets/site.js" defer></script>'+clarity_tag()+'<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False).replace('</','<'+chr(92)+'/')+'</script></head><body class="geo-document geo-'+geo+'">'+geo_header(geo,path)+'<main id="content">'+body+'</main>'+geo_footer(geo,path)+'</body></html>'
  out=out.replace('—','-').replace('–','-')
  dest=OUT/geo/path/'index.html';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(out)
- MANIFEST.append({'lang':data['hreflang'],'cluster':'geo','geo':geo,'path':path,'url':canonical,'title':page['title'],'h1':page['h1'],'description':page['description'],'file':str(dest.relative_to(OUT))})
+ MANIFEST.append({'lang':data['hreflang'],'cluster':'geo','geo':geo,'path':path,'url':canonical,'lastmod':LASTMOD,'title':page['title'],'h1':page['h1'],'description':page['description'],'file':str(dest.relative_to(OUT))})
 def geo_page(geo,path,page):
  data=GEO[geo]
+ if path=='payments' and TOKEN_INFO['en'][2] not in [q for q,_ in page.get('faq',[])]:
+  page={**page,'faq':[ *page.get('faq',[]), (TOKEN_INFO['en'][2],TOKEN_INFO['en'][3]) ]}
  catalogue='games' if geo=='us' else 'casino'
  crumb='<nav class="wrap crumb" aria-label="Breadcrumb"><a href="'+gurl(geo)+'">'+E(data['primary'])+'</a>'+(' / '+E(page['h1']) if path else '')+'</nav>'
  hero=crumb+'<section class="geo-hero geo-editorial-hero"><div class="wrap geo-hero-copy"><div class="geo-kicker"><img src="'+data['flag']+'" alt="'+E(data['name'])+' flag" width="72" height="39"><span>'+E(data['name'])+'</span></div><h1>'+E(page['h1'])+'</h1>'+paragraph(page['lead'])+'<div class="hero-cta">'+geo_actions(geo)+'</div></div></section>'
@@ -243,6 +289,9 @@ def geo_page(geo,path,page):
  if page.get('table'):
   rows=page['table'];contents+='<section><h2>'+E(page['table_title'])+'</h2><div class="table-wrap"><table><thead><tr>'+''.join('<th scope="col">'+E(x)+'</th>' for x in rows[0])+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<td>'+E(x)+'</td>' for x in row)+'</tr>' for row in rows[1:])+'</tbody></table></div></section>'
  if page.get('facts'):contents+=facts_table('en',page['facts'])
+ if path=='payments':
+  token_title,token_copy,_,_=TOKEN_INFO['en']
+  contents+='<section><h2>Cryptocurrency networks and changing fees</h2><div class="table-wrap" role="region" aria-label="Networks in the current official list" tabindex="0"><table class="network-table"><thead><tr><th>Asset</th><th>Networks in the current official list</th><th>Important field</th></tr></thead><tbody><tr><td>BTC</td><td>Bitcoin native</td><td>Wallet address</td></tr><tr><td>ETH</td><td>Ethereum ERC20, BSC BEP20</td><td>Network</td></tr><tr><td>USDT</td><td>Ethereum ERC20, BSC BEP20, Polygon, Tron TRC20, Solana</td><td>Network</td></tr><tr><td>USDC</td><td>Ethereum ERC20, BSC BEP20, Polygon, Solana</td><td>Network</td></tr><tr><td>XRP</td><td>Ripple</td><td>Destination tag</td></tr><tr><td>EOS</td><td>EOS</td><td>Memo</td></tr></tbody></table></div><p class="insight">'+E(NETWORK_WARNING['en'])+'</p></section><section class="token-clarity"><h2>'+E(token_title)+'</h2>'+paragraph(token_copy)+'</section>'
  if path:
   shot=page.get('game',GEO_SCREENS[list(data['pages']).index(path)%len(GEO_SCREENS)])
   contents+='<figure class="interface-shot"><a href="'+url('en','casino/games/'+shot)+'"><img src="'+INTERFACE_IMAGES[shot]+'" alt="Stake '+E(shot.title())+' English game interface" width="1194" height="685" loading="lazy"></a></figure>'
@@ -270,13 +319,57 @@ def main():
  for geo,data in GEO.items():
   for path,page in data['pages'].items():geo_page(geo,path,page)
  urls=[x['url'] for x in MANIFEST]
- sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+E(x)+'</loc></url>' for x in urls)+'</urlset>'
+ sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+E(x)+'</loc><lastmod>'+LASTMOD+'</lastmod></url>' for x in urls)+'</urlset>'
  (OUT/'sitemap.xml').write_text(sitemap)
  (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+DOMAIN+'/sitemap.xml\n')
+ llms='''# stake-token.com
+
+> A multilingual reference to Stake casino games, sports, account access and cryptocurrency payment checks, with separate United States, Canada and Australia sections.
+
+## Important scope
+
+- The name stake-token.com does not identify or issue a cryptocurrency.
+- The current official payment guidance lists supported cryptocurrencies and blockchain networks, but it does not identify a native casino coin called Stake Token.
+- Stake Cash is a promotional balance of the separate Stake.us social-casino product, not a blockchain token.
+- Networks, withdrawal minimums and fees can change. The current account wallet and withdrawal screen are the final checks before a transfer.
+- Availability and account eligibility depend on the country and current product terms.
+
+## Primary pages
+
+- [English home](https://stake-token.com/en/)
+- [Casino catalogue](https://stake-token.com/en/casino/)
+- [Stake Originals](https://stake-token.com/en/casino/originals/)
+- [Sports betting](https://stake-token.com/en/sports/)
+- [Crypto payments and networks](https://stake-token.com/en/payments/)
+- [Account registration](https://stake-token.com/en/registration/)
+- [Account login](https://stake-token.com/en/login/)
+- [Promotions and eligibility](https://stake-token.com/en/bonus/)
+- [VIP levels](https://stake-token.com/en/vip/)
+- [Provably fair games](https://stake-token.com/en/casino/provably-fair/)
+
+## Regional sections
+
+- [Stake Casino USA](https://stake-token.com/us/)
+- [Stake Canada Casino](https://stake-token.com/ca/)
+- [Stake Casino Australia availability](https://stake-token.com/au/)
+
+## Languages
+
+English, Russian, Polish, Portuguese, Ukrainian, Hindi, Uzbek, Kazakh, Tajik, German, Italian, Spanish, Turkish, Azerbaijani, Armenian, Romanian for Moldova and French.
+
+## Machine-readable discovery
+
+- [XML sitemap](https://stake-token.com/sitemap.xml)
+- [Robots policy](https://stake-token.com/robots.txt)
+
+Last content update: 2026-10-29
+'''
+ (OUT/'llms.txt').write_text(llms)
  root='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Stake</title><script>const supported='''+json.dumps(list(UI))+''';let locale='en';for(const raw of navigator.languages||[navigator.language]){let l=raw.toLowerCase();if(l==='en-us'){locale='us';break;}if(l==='en-ca'){locale='ca';break;}if(l==='en-au'){locale='au';break;}if(l.startsWith('ro')){locale='ro-MD';break;}let found=supported.find(x=>x.toLowerCase()===l)||supported.find(x=>x===l.split('-')[0]);if(found){locale=found;break;}}location.replace('/'+locale+'/');</script></head><body><a href="/en/">Stake</a></body></html>'''
  (OUT/'index.html').write_text(root)
  (OUT/'404.html').write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 | Stake</title></head><body><h1>404</h1><a href="/en/">Stake</a></body></html>')
  (ROOT/'research/url-manifest.json').write_text(json.dumps(MANIFEST,ensure_ascii=False,indent=2))
  print(f'Built {len(MANIFEST)} localized pages across {len(UI)} locales')
 if __name__=='__main__':main()
+
 

@@ -3,6 +3,7 @@ from collections import Counter
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 import json,re,sys
+from xml.etree import ElementTree as ET
 
 ROOT=Path(__file__).parent
 OUT=ROOT/'dist'
@@ -46,6 +47,8 @@ def main():
   if p.canon!=[row['url']]:issues.append((row['file'],'canonical mismatch'))
   if not p.schemas or None in p.schemas:issues.append((row['file'],'invalid schema'))
   if 'https://www.clarity.ms/tag/' not in raw or 'z3qz3to7bx' not in raw:issues.append((row['file'],'clarity missing'))
+  if row['path']=='' and not any(isinstance(s,list) and any(x.get('@type')=='FAQPage' for x in s if isinstance(x,dict)) for s in p.schemas):issues.append((row['file'],'homepage FAQ schema missing'))
+  if '500% on the first crypto deposit' in raw:issues.append((row['file'],'unverified bonus claim'))
   for marker in ['property="og:image:type"','property="og:image:width"','property="og:image:height"','property="og:image:alt"','name="twitter:image:alt"','/assets/stake-social-preview-v2.webp']:
    if marker not in raw:issues.append((row['file'],'social metadata missing',marker))
   for asset in p.assets:
@@ -78,8 +81,21 @@ def main():
   if row.get('cluster')!='geo':continue
   p=pages[row['url']];txt=' '.join(p.maintext)
   regional.append({'url':row['url'],'h1':p.h1[0],'words':len(txt.split()),'images':len(p.assets),'internal_links':sum(x.startswith('/') for x in p.links),'alternates':len(p.alts)})
+ sitemap=ET.parse(OUT/'sitemap.xml').getroot();ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+ entries=sitemap.findall('s:url',ns)
+ if len(entries)!=len(manifest):issues.append(('sitemap','URL count mismatch',len(entries),len(manifest)))
+ for entry in entries:
+  lastmod=entry.find('s:lastmod',ns)
+  if lastmod is None or not re.fullmatch(r'\d{4}-\d{2}-\d{2}',lastmod.text or ''):issues.append(('sitemap','invalid lastmod'))
+ llms=(OUT/'llms.txt').read_text()
+ for marker in ['# stake-token.com','## Important scope','Stake Cash','not a blockchain token','https://stake-token.com/sitemap.xml']:
+  if marker not in llms:issues.append(('llms.txt','missing marker',marker))
+ css=(OUT/'assets/site.css').read_text()
+ for marker in ['.table-wrap table:not(.facts){min-width:620px}','-webkit-overflow-scrolling:touch','.network-table th:first-child']:
+  if marker not in css:issues.append(('mobile tables','missing CSS',marker))
  result={'pages':len(pages),'regional_pages':len(regional),'issues':issues,'equivalent_cross_language_labels':equivalent_labels,'regional':regional}
  (ROOT/'research/geo-audit.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
  print(json.dumps({'pages':len(pages),'regional_pages':len(regional),'issues':len(issues),'issue_sample':issues[:12],'homes':[r for r in regional if len(urlsplit(r['url']).path.strip('/').split('/'))==1]},indent=2))
  return int(bool(issues))
 if __name__=='__main__':sys.exit(main())
+
