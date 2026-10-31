@@ -14,7 +14,7 @@ GEO=enhance(GEO)
 ROOT=Path(__file__).parent
 OUT=ROOT/'dist'
 DOMAIN='https://stake-token.com'
-AFF='https://r1wbjhb.com/?p=xvb7'
+AFF='https://go.apswatchbracelet.com/stake-token-com'
 CLARITY_ID='z3qz3to7bx'
 LASTMOD='2026-10-29'
 E=html.escape
