@@ -220,9 +220,9 @@ def geo_switcher(active,path=''):
  return '<details class="country-select"><summary>'+E(GEO[active]['short'])+'</summary><div>'+''.join('<a href="'+gurl(slug,geo_equivalent(slug,path) or '')+'"'+(' aria-current="page"' if slug==active else '')+'><img src="'+data['flag']+'" alt="" width="44" height="24"><span>'+E(data['short'])+'</span></a>' for slug,data in GEO.items())+'</div></details>'
 def geo_actions(geo,compact=False):
  if geo=='au':
-  primary='<a class="btn'+(' small' if compact else '')+'" href="'+gurl(geo,'availability')+'">Availability</a>'
-  secondary='<a class="'+('login small' if compact else 'btn secondary')+'" href="'+gurl(geo,'login')+'">Account access</a>'
-  return secondary+primary if compact else primary+secondary
+  direct='<a class="btn'+(' small' if compact else '')+'" href="'+E(AFF)+'" rel="sponsored noopener" target="_blank">Visit Stake</a>'
+  info='<a class="'+('login small' if compact else 'btn secondary')+'" href="'+gurl(geo,'availability')+'">Availability</a>'
+  return info+direct if compact else direct+info
  return '<a class="login small" href="'+E(AFF)+'" rel="sponsored noopener" target="_blank">Sign in</a>'+cta(UI['en']) if compact else cta(UI['en'])+'<a class="btn secondary" href="'+gurl(geo,'games' if geo=='us' else 'casino')+'">Casino games</a>'
 def geo_header(geo,path):
  data=GEO[geo]
@@ -251,7 +251,7 @@ def geo_alternates(geo,path):
 
 def mobile_actions(lang,geo=None):
  u=UI[lang]
- if geo=='au':return '<nav class="mobile-actions" aria-label="Australia access information"><a class="btn secondary" href="'+gurl('au','login')+'">Account access</a><a class="btn" href="'+gurl('au','availability')+'">Availability</a></nav>'
+ if geo=='au':return '<nav class="mobile-actions" aria-label="Australia access information"><a class="btn secondary" href="'+gurl('au','availability')+'">Availability</a><a class="btn" href="'+E(AFF)+'" rel="sponsored noopener" target="_blank">Visit Stake</a></nav>'
  return '<nav class="mobile-actions" aria-label="'+E(u['login'])+' / '+E(u['register'])+'"><a class="btn secondary" href="'+E(AFF)+'" rel="sponsored noopener" target="_blank">'+E(u['login'])+'</a>'+cta(u)+'</nav>'
 def geo_footer(geo,path):
  data=GEO[geo]
